@@ -21,7 +21,8 @@ import {
   ArrowRight,
   Store,
   RefreshCw,
-  Users
+  Users,
+  MapPin
 } from 'lucide-react';
 import InventoryView from '../components/inventory/InventoryView';
 import MealPlanView from '../components/mealplan/MealPlanView';
@@ -197,7 +198,6 @@ export default function HomePage() {
       setCurrentUser(session.user);
     } else {
       // Standard: La brukeren starte med Alex Nordmann (Styrke & Sykkel) som standard demo-profil
-      // så appen er umiddelbart interaktiv og utforskbar uten tvungen sperre!
       const defaultDemo = DEMO_GOOGLE_ACCOUNTS[0];
       setCurrentUser(defaultDemo);
     }
@@ -309,7 +309,7 @@ export default function HomePage() {
       }).then((ready) => {
         if (ready && googleButtonContainerRef.current) {
           renderGoogleSignInButton(googleButtonContainerRef.current, {
-            theme: 'filled_black',
+            theme: 'outline',
             shape: 'pill',
             size: 'large'
           });
@@ -365,8 +365,8 @@ export default function HomePage() {
 
   if (!authInitialized) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">
-        <RefreshCw className="w-8 h-8 animate-spin text-emerald-500" />
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center text-[#5C544B]">
+        <RefreshCw className="w-8 h-8 animate-spin text-[#4E6E58]" />
       </div>
     );
   }
@@ -374,17 +374,17 @@ export default function HomePage() {
   // 4. INNLOGGINGSSKJERM DERSOM INGEN BRUKER ER VALGT
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 selection:bg-emerald-500 selection:text-slate-950">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center">
+      <div className="min-h-screen bg-[#FAF7F2] text-[#26221E] flex flex-col justify-center items-center p-4 selection:bg-[#EBF1EC] selection:text-[#26221E]">
+        <div className="max-w-md w-full bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-6 sm:p-8 shadow-soft-card space-y-6 text-center">
           {/* Logo & Tittel */}
           <div className="flex flex-col items-center">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 text-slate-950 font-black mb-3">
-              <UtensilsCrossed className="w-8 h-8 text-slate-950" />
+            <div className="w-14 h-14 rounded-2xl bg-[#EBF1EC] border border-[#C9DEC9] flex items-center justify-center text-[#4E6E58] mb-3">
+              <UtensilsCrossed className="w-7 h-7 text-[#4E6E58]" />
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight">
+            <h1 className="text-2xl font-serif font-medium text-[#26221E] tracking-tight">
               Matplan & Tilbuds-Radar
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#5C544B] mt-1">
               100% Vegansk • 100% Peanøttfri • Dynamiske Makroer • Rute-radar for 7 kjeder
             </p>
           </div>
@@ -393,8 +393,8 @@ export default function HomePage() {
           <div ref={googleButtonContainerRef} className="flex justify-center min-h-[44px]" />
 
           {/* 1-klikks valg av Google Demo-kontoer */}
-          <div className="space-y-3 pt-2 border-t border-slate-800">
-            <span className="text-xs font-semibold text-slate-400 block">
+          <div className="space-y-3 pt-2 border-t border-[#E6DFD3]">
+            <span className="text-xs font-semibold text-[#5C544B] block">
               Eller velg en ferdig Google-demoprofil:
             </span>
             <div className="space-y-2">
@@ -406,26 +406,26 @@ export default function HomePage() {
                     const session = switchDemoAccount(acc.id);
                     setCurrentUser(session.user);
                   }}
-                  className="w-full p-3.5 rounded-2xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-all flex items-center gap-3 text-left min-h-[48px]"
+                  className="w-full p-3.5 rounded-2xl bg-[#FAF7F2] hover:bg-[#F2EDE4] border border-[#E6DFD3] transition-all flex items-center gap-3 text-left min-h-[48px]"
                 >
                   <img
                     src={acc.pictureUrl}
                     alt={acc.name}
-                    className="w-9 h-9 rounded-full border border-slate-700 object-cover shrink-0"
+                    className="w-9 h-9 rounded-full border border-[#D4CBB9] object-cover shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <span className="font-bold text-xs text-white block truncate">{acc.name}</span>
-                    <span className="text-[10px] text-slate-400 block truncate">{acc.dietaryFocus}</span>
+                    <span className="font-semibold text-xs text-[#26221E] block truncate">{acc.name}</span>
+                    <span className="text-[10px] text-[#665D53] block truncate">{acc.dietaryFocus}</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-[#665D53] shrink-0" />
                 </button>
               ))}
             </div>
           </div>
 
           {/* Manuell innlogging med egen e-post */}
-          <form onSubmit={handleCustomLogin} className="pt-2 border-t border-slate-800 space-y-2">
-            <span className="text-xs font-semibold text-slate-400 block text-left">
+          <form onSubmit={handleCustomLogin} className="pt-2 border-t border-[#E6DFD3] space-y-2">
+            <span className="text-xs font-semibold text-[#5C544B] block text-left">
               Eller logg inn med din egen e-post:
             </span>
             <input
@@ -433,12 +433,12 @@ export default function HomePage() {
               value={customEmail}
               onChange={(e) => setCustomEmail(e.target.value)}
               placeholder="din.epost@example.com"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 min-h-[48px]"
+              className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3.5 py-2.5 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[48px]"
               required
             />
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors min-h-[48px]"
+              className="w-full py-3 rounded-xl bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] font-medium text-xs transition-colors min-h-[48px] shadow-sm"
             >
               Fortsett med e-post
             </button>
@@ -452,9 +452,9 @@ export default function HomePage() {
   const activeMacroTargets = userDashboard?.macroTargets;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-slate-950">
-      {/* 1. TOPP-HEADER (Rolig og stilren) */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 border-b border-slate-800/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#26221E] flex flex-col selection:bg-[#EBF1EC] selection:text-[#26221E]">
+      {/* 1. TOPP-HEADER (Rolig og stilren i Nordisk Salvie & Alabaster) */}
+      <header className="sticky top-0 z-40 bg-[#FAF7F2]/90 border-b border-[#E6DFD3] backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
             {/* Logo */}
@@ -462,25 +462,25 @@ export default function HomePage() {
               onClick={() => setActiveTab('MEALPLAN')}
               className="flex items-center gap-3 cursor-pointer select-none"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-slate-950 font-black shrink-0">
-                <UtensilsCrossed className="w-5 h-5 text-slate-950" />
+              <div className="w-10 h-10 rounded-xl bg-[#EBF1EC] text-[#4E6E58] border border-[#C9DEC9] flex items-center justify-center shrink-0">
+                <UtensilsCrossed className="w-5 h-5 text-[#4E6E58]" />
               </div>
               <div>
-                <h1 className="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
+                <h1 className="text-base sm:text-lg font-serif font-medium tracking-tight text-[#26221E] leading-tight">
                   Matplan
                 </h1>
               </div>
             </div>
 
             {/* Desktop Topp-navigasjon (De 4 fanene) */}
-            <nav className="hidden md:flex items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-2xl">
+            <nav className="hidden md:flex items-center gap-1.5 p-1 bg-[#F2EDE4] border border-[#E6DFD3] rounded-2xl">
               <button
                 type="button"
                 onClick={() => setActiveTab('MEALPLAN')}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[44px] ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                   activeTab === 'MEALPLAN'
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#FFFDF9] text-[#26221E] shadow-sm'
+                    : 'text-[#5C544B] hover:text-[#26221E]'
                 }`}
               >
                 <UtensilsCrossed className="w-4 h-4" />
@@ -490,16 +490,16 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('RADAR')}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[44px] ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                   activeTab === 'RADAR'
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#FFFDF9] text-[#26221E] shadow-sm'
+                    : 'text-[#5C544B] hover:text-[#26221E]'
                 }`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Handleliste</span>
                 {shoppingListCount > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-md bg-amber-950 text-[10px] font-extrabold text-amber-300 border border-amber-800/50">
+                  <span className="ml-0.5 px-1.5 py-0.2 rounded-md bg-[#F9ECE7] text-[10px] font-bold text-[#8F3F29] border border-[#E8CEC5]">
                     {shoppingListCount}
                   </span>
                 )}
@@ -508,15 +508,15 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('INVENTORY')}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[44px] ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                   activeTab === 'INVENTORY'
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#FFFDF9] text-[#26221E] shadow-sm'
+                    : 'text-[#5C544B] hover:text-[#26221E]'
                 }`}
               >
                 <Boxes className="w-4 h-4" />
                 <span>Kjøkkenskap</span>
-                <span className="ml-0.5 px-1.5 py-0.2 rounded-md bg-slate-950/60 text-[10px] font-extrabold text-emerald-300">
+                <span className="ml-0.5 px-1.5 py-0.2 rounded-md bg-[#EBF1EC] text-[10px] font-bold text-[#36513F] border border-[#C9DEC9]">
                   {inStockCount}/{totalItemsCount}
                 </span>
               </button>
@@ -524,10 +524,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('PREFERENCES')}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[44px] ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                   activeTab === 'PREFERENCES'
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#FFFDF9] text-[#26221E] shadow-sm'
+                    : 'text-[#5C544B] hover:text-[#26221E]'
                 }`}
               >
                 <SlidersHorizontal className="w-4 h-4" />
@@ -535,19 +535,19 @@ export default function HomePage() {
               </button>
             </nav>
 
-            {/* Header-handlinger: Kart-knapp & Brukerprofil */}
+            {/* Header-handlinger: Kart-knapp, Sky-synk & Brukerprofil */}
             <div className="flex items-center gap-2">
               {/* Rute & Kart-knapp (rent, diskret ikon i headeren i stedet for svevende boble på mobil) */}
               <button
                 type="button"
                 onClick={() => setIsGlobalMapModalOpen(true)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-xs font-bold text-white transition-all min-h-[44px]"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-full bg-[#FFFDF9] hover:bg-[#F2EDE4] border border-[#E6DFD3] text-xs font-medium text-[#26221E] transition-all min-h-[44px]"
                 title="Åpne butikk-rute og tilbudskart"
               >
-                <span className="text-base leading-none">🗺️</span>
-                <span className="hidden sm:inline text-xs font-semibold text-slate-300">Kart</span>
+                <MapPin className="w-3.5 h-3.5 text-[#4A6B7C]" />
+                <span className="hidden sm:inline text-xs font-medium text-[#5C544B]">Kart</span>
                 {estimatedSavingsNok > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-slate-950">
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F9ECE7] text-[#8F3F29] border border-[#E8CEC5]">
                     Spar {Math.round(estimatedSavingsNok)} kr
                   </span>
                 )}
@@ -557,31 +557,31 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleForceSync}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-300 transition-all min-h-[44px]"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FFFDF9] hover:bg-[#F2EDE4] border border-[#E6DFD3] text-xs font-medium text-[#5C544B] transition-all min-h-[44px]"
                 title={`Sky-status: ${cloudSyncStatus.message} · Klikk for å tvinge oppdatering`}
               >
                 {cloudSyncStatus.state === 'SYNCED' && (
                   <>
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="hidden sm:inline text-emerald-400 text-[11px] font-semibold">☁️ Synket</span>
+                    <span className="w-2 h-2 rounded-full bg-[#4E6E58]" />
+                    <span className="hidden sm:inline text-[#36513F] text-[11px] font-medium">Synket</span>
                   </>
                 )}
                 {cloudSyncStatus.state === 'SYNCING' && (
                   <>
-                    <RefreshCw className="w-3 h-3 text-cyan-400 animate-spin" />
-                    <span className="hidden sm:inline text-cyan-300 text-[11px] font-semibold">Synker...</span>
+                    <RefreshCw className="w-3 h-3 text-[#4A6B7C] animate-spin" />
+                    <span className="hidden sm:inline text-[#35515F] text-[11px] font-medium">Synker...</span>
                   </>
                 )}
                 {cloudSyncStatus.state === 'LOCAL_ONLY' && (
                   <>
-                    <span className="w-2 h-2 rounded-full bg-amber-400" />
-                    <span className="hidden sm:inline text-amber-400 text-[11px] font-semibold">Lokal</span>
+                    <span className="w-2 h-2 rounded-full bg-[#A64E36]" />
+                    <span className="hidden sm:inline text-[#8F3F29] text-[11px] font-medium">Lokal</span>
                   </>
                 )}
                 {cloudSyncStatus.state === 'ERROR' && (
                   <>
-                    <span className="w-2 h-2 rounded-full bg-rose-400" />
-                    <span className="hidden sm:inline text-rose-400 text-[11px] font-semibold">Synk-feil</span>
+                    <span className="w-2 h-2 rounded-full bg-[#A84448]" />
+                    <span className="hidden sm:inline text-[#8B3337] text-[11px] font-medium">Synk-feil</span>
                   </>
                 )}
               </button>
@@ -590,33 +590,33 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('PREFERENCES')}
-                  className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-800/80 text-xs font-bold text-purple-200 hover:border-purple-600 transition-colors min-h-[44px]"
+                  className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EDF2] border border-[#DFD0DC] text-xs font-medium text-[#5E445A] hover:bg-[#EAE1E9] transition-colors min-h-[44px]"
                   title={`Felles husstand: ${userDashboard.household.name}`}
                 >
-                  <Users className="w-3.5 h-3.5 text-purple-400" />
+                  <Users className="w-3.5 h-3.5 text-[#7A5C75]" />
                   <span className="max-w-[140px] truncate">{userDashboard.household.name.split('(')[0].trim()}</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-0.5" title="Sanntidssynk aktiv" />
+                  <span className="w-2 h-2 rounded-full bg-[#4E6E58] ml-0.5" title="Sanntidssynk aktiv" />
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => setActiveTab('PREFERENCES')}
-                className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors min-h-[44px]"
+                className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-[#FFFDF9] border border-[#E6DFD3] hover:bg-[#F2EDE4] transition-colors min-h-[44px]"
                 title="Gå til Preferanser & Google SSO"
               >
                 {currentUser.pictureUrl ? (
                   <img
                     src={currentUser.pictureUrl}
                     alt={currentUser.name}
-                    className="w-7 h-7 rounded-full border border-emerald-500 object-cover"
+                    className="w-7 h-7 rounded-full border border-[#D4CBB9] object-cover"
                   />
                 ) : (
-                  <div className="w-7 h-7 rounded-full bg-emerald-950 border border-emerald-500 flex items-center justify-center text-xs font-bold text-emerald-400">
+                  <div className="w-7 h-7 rounded-full bg-[#EBF1EC] border border-[#C9DEC9] flex items-center justify-center text-xs font-semibold text-[#4E6E58]">
                     {currentUser.name.charAt(0)}
                   </div>
                 )}
-                <span className="text-xs font-bold text-white hidden sm:inline-block max-w-[110px] truncate">
+                <span className="text-xs font-medium text-[#26221E] hidden sm:inline-block max-w-[110px] truncate">
                   {currentUser.givenName || currentUser.name.split(' ')[0]}
                 </span>
               </button>
@@ -624,7 +624,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleLogOut}
-                className="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-slate-900 transition-colors min-h-[44px] hidden sm:flex items-center justify-center"
+                className="p-2 rounded-xl text-[#665D53] hover:text-[#A84448] hover:bg-[#FBEFEF] transition-colors min-h-[44px] hidden sm:flex items-center justify-center"
                 title="Logg ut"
               >
                 <LogOut className="w-4 h-4" />
@@ -679,12 +679,12 @@ export default function HomePage() {
       </main>
 
       {/* 3. MOBIL BUNN-NAVIGASJON (iPhone iOS HIG Bottom Tab Bar, min-h-[56px], safe-area) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 border-t border-slate-800 backdrop-blur-xl px-2 py-1.5 flex items-center justify-around shadow-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9]/95 border-t border-[#E6DFD3] backdrop-blur-xl px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_-6px_rgba(38,34,30,0.06)] pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <button
           type="button"
           onClick={() => setActiveTab('MEALPLAN')}
           className={`flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-2xl transition-all min-h-[48px] flex-1 ${
-            activeTab === 'MEALPLAN' ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'MEALPLAN' ? 'text-[#4E6E58] font-semibold' : 'text-[#665D53] hover:text-[#26221E]'
           }`}
         >
           <UtensilsCrossed className="w-5 h-5" />
@@ -695,13 +695,13 @@ export default function HomePage() {
           type="button"
           onClick={() => setActiveTab('RADAR')}
           className={`flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-2xl transition-all min-h-[48px] flex-1 relative ${
-            activeTab === 'RADAR' ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'RADAR' ? 'text-[#4E6E58] font-semibold' : 'text-[#665D53] hover:text-[#26221E]'
           }`}
         >
           <ShoppingBag className="w-5 h-5" />
           <span className="text-[10px]">Handleliste</span>
           {shoppingListCount > 0 && (
-            <span className="absolute top-0.5 right-3 px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-500 text-slate-950">
+            <span className="absolute top-0.5 right-3 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[#A64E36] text-[#FFFDF9]">
               {shoppingListCount}
             </span>
           )}
@@ -711,7 +711,7 @@ export default function HomePage() {
           type="button"
           onClick={() => setActiveTab('INVENTORY')}
           className={`flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-2xl transition-all min-h-[48px] flex-1 ${
-            activeTab === 'INVENTORY' ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'INVENTORY' ? 'text-[#4E6E58] font-semibold' : 'text-[#665D53] hover:text-[#26221E]'
           }`}
         >
           <Boxes className="w-5 h-5" />
@@ -722,7 +722,7 @@ export default function HomePage() {
           type="button"
           onClick={() => setActiveTab('PREFERENCES')}
           className={`flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-2xl transition-all min-h-[48px] flex-1 ${
-            activeTab === 'PREFERENCES' ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'PREFERENCES' ? 'text-[#4E6E58] font-semibold' : 'text-[#665D53] hover:text-[#26221E]'
           }`}
         >
           <SlidersHorizontal className="w-5 h-5" />
@@ -730,7 +730,7 @@ export default function HomePage() {
         </button>
       </nav>
 
-      {/* 4. GLOBALT FLYTENDE KART-BOBLE (Synlig på ALLE faner: Ukemeny, Handleliste, Kjøkkenskap, Preferanser!) */}
+      {/* 4. GLOBALT FLYTENDE KART-BOBLE (Synlig på ALLE faner) */}
       <FloatingRouteMapButton
         routeData={globalRouteData}
         estimatedSavingsNok={estimatedSavingsNok}
@@ -742,20 +742,20 @@ export default function HomePage() {
       {planStatus.state !== 'idle' && (
         <div className="fixed bottom-20 md:bottom-6 left-4 z-40 max-w-[calc(100vw-2rem)] md:max-w-md pointer-events-auto">
           {planStatus.state === 'working' ? (
-            <div className="flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-slate-900/95 backdrop-blur-xl ring-1 ring-amber-400/50 text-amber-300 shadow-xl shadow-amber-950/40 text-xs font-bold animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#FFFDF9]/95 backdrop-blur-xl ring-1 ring-[#D4CBB9] text-[#8F3F29] shadow-floating text-xs font-semibold animate-in fade-in slide-in-from-bottom-2 duration-300">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A64E36] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#A64E36]"></span>
               </span>
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-400 shrink-0" />
-              <span className="truncate">⏳ {planStatus.message}</span>
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A64E36] shrink-0" />
+              <span className="truncate">{planStatus.message}</span>
             </div>
           ) : (
-            <div className="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-slate-900/95 backdrop-blur-xl ring-1 ring-emerald-400/50 text-emerald-300 shadow-xl shadow-emerald-950/40 text-xs font-bold animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#FFFDF9]/95 backdrop-blur-xl ring-1 ring-[#C9DEC9] text-[#36513F] shadow-floating text-xs font-semibold animate-in fade-in slide-in-from-bottom-2 duration-300">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4E6E58]"></span>
               </span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#4E6E58] shrink-0" />
               <span className="truncate">{planStatus.message}</span>
             </div>
           )}

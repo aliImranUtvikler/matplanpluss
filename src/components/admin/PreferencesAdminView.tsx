@@ -459,10 +459,10 @@ export default function PreferencesAdminView({
     <div className={`max-w-4xl mx-auto space-y-6 pb-12 ${className}`}>
       {/* 1. Topplinje med tittel */}
       <div className="pb-1">
-        <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#26221E] tracking-tight">
           Preferanser & Administrasjon
         </h2>
-        <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+        <p className="text-xs sm:text-sm text-[#5C544B] mt-0.5">
           Kokkens modus, matstil og dine personlige makromål.
         </p>
 
@@ -473,11 +473,11 @@ export default function PreferencesAdminView({
             onClick={() => setActiveQuickPanel(activeQuickPanel === 'ACCOUNT' ? 'NONE' : 'ACCOUNT')}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[40px] border ${
               activeQuickPanel === 'ACCOUNT'
-                ? 'bg-emerald-950/80 border-emerald-500 text-emerald-300 shadow-sm'
-                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                ? 'bg-[#EBF1EC] border-[#4E6E58] text-[#36513F] shadow-sm'
+                : 'bg-[#F2EDE4] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:bg-[#EAE3D7]'
             }`}
           >
-            <User className="w-3.5 h-3.5 text-emerald-400" />
+            <User className="w-3.5 h-3.5 text-[#4E6E58]" />
             <span>Konto: {currentUser.givenName || currentUser.name.split(' ')[0]}</span>
           </button>
 
@@ -486,14 +486,14 @@ export default function PreferencesAdminView({
             onClick={() => setActiveQuickPanel(activeQuickPanel === 'PARTNER' ? 'NONE' : 'PARTNER')}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[40px] border ${
               activeQuickPanel === 'PARTNER'
-                ? 'bg-purple-950/80 border-purple-500 text-purple-300 shadow-sm'
-                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                ? 'bg-[#F3EDF2] border-[#7A5C75] text-[#5E445A] shadow-sm'
+                : 'bg-[#F2EDE4] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:bg-[#EAE3D7]'
             }`}
           >
-            <Users2 className="w-3.5 h-3.5 text-purple-400" />
+            <Users2 className="w-3.5 h-3.5 text-[#7A5C75]" />
             <span>{dashboard.household ? 'Husstand' : 'Partnerdeling'}</span>
             {dashboard.household && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4E6E58] animate-pulse" />
             )}
           </button>
 
@@ -502,11 +502,11 @@ export default function PreferencesAdminView({
             onClick={() => setActiveQuickPanel(activeQuickPanel === 'LOCATION' ? 'NONE' : 'LOCATION')}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[40px] border ${
               activeQuickPanel === 'LOCATION'
-                ? 'bg-sky-950/80 border-sky-500 text-sky-300 shadow-sm'
-                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                ? 'bg-[#EAF0F3] border-[#4A6B7C] text-[#35515F] shadow-sm'
+                : 'bg-[#F2EDE4] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:bg-[#EAE3D7]'
             }`}
           >
-            <MapPin className="w-3.5 h-3.5 text-sky-400" />
+            <MapPin className="w-3.5 h-3.5 text-[#4A6B7C]" />
             <span>Lokasjon ({preferredLocation.label.split(',')[0].trim()})</span>
           </button>
 
@@ -515,11 +515,11 @@ export default function PreferencesAdminView({
             onClick={() => setActiveQuickPanel(activeQuickPanel === 'DATA' ? 'NONE' : 'DATA')}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[40px] border ${
               activeQuickPanel === 'DATA'
-                ? 'bg-amber-950/80 border-amber-500 text-amber-300 shadow-sm'
-                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                ? 'bg-[#F9ECE7] border-[#A64E36] text-[#8F3F29] shadow-sm'
+                : 'bg-[#F2EDE4] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:bg-[#EAE3D7]'
             }`}
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-[#A64E36]" />
             <span>Data & CSV-synk</span>
           </button>
         </div>
@@ -527,26 +527,26 @@ export default function PreferencesAdminView({
 
       {/* QUICK PANEL 1: KONTO */}
       {activeQuickPanel === 'ACCOUNT' && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-2xl p-4 sm:p-5 shadow-soft-card space-y-3 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E6DFD3]">
             <div className="flex items-center gap-2.5 min-w-0">
               {currentUser.pictureUrl ? (
                 <img
                   src={currentUser.pictureUrl}
                   alt={currentUser.name}
-                  className="w-10 h-10 rounded-full border border-emerald-500 object-cover shrink-0"
+                  className="w-10 h-10 rounded-full border border-[#4E6E58] object-cover shrink-0"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-500 flex items-center justify-center font-bold text-emerald-400 text-sm shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#EBF1EC] border border-[#4E6E58] flex items-center justify-center font-bold text-[#36513F] text-sm shrink-0">
                   {currentUser.name.charAt(0).toUpperCase()}
                 </div>
               )}
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-extrabold text-sm sm:text-base text-white truncate">{currentUser.name}</h3>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Aktiv innlogget profil" />
+                  <h3 className="font-extrabold text-sm sm:text-base text-[#26221E] truncate">{currentUser.name}</h3>
+                  <span className="w-2 h-2 rounded-full bg-[#4E6E58] shrink-0" title="Aktiv innlogget profil" />
                 </div>
-                <p className="text-xs text-slate-400 truncate">{currentUser.email}</p>
+                <p className="text-xs text-[#5C544B] truncate">{currentUser.email}</p>
               </div>
             </div>
 
@@ -554,7 +554,7 @@ export default function PreferencesAdminView({
               <button
                 type="button"
                 onClick={onLoggedOut}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-300 hover:text-white bg-rose-950/40 hover:bg-rose-900 border border-rose-800/40 transition-colors shrink-0 min-h-[36px]"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#8B3337] hover:text-[#5c1c20] bg-[#FBEFEF] hover:bg-[#F7E4E4] border border-[#E8C5C7] transition-colors shrink-0 min-h-[36px]"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Logg ut</span>
@@ -562,7 +562,7 @@ export default function PreferencesAdminView({
               <button
                 type="button"
                 onClick={() => setActiveQuickPanel('NONE')}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+                className="p-1.5 rounded-lg text-[#665D53] hover:text-[#26221E] hover:bg-[#F2EDE4] transition-colors"
                 title="Lukk panel"
               >
                 <XCircle className="w-4 h-4" />
@@ -574,7 +574,7 @@ export default function PreferencesAdminView({
             <button
               type="button"
               onClick={() => setShowDemoProfiles(!showDemoProfiles)}
-              className="text-[11px] text-slate-400 hover:text-slate-200 flex items-center gap-1 transition-colors py-1 cursor-pointer"
+              className="text-[11px] text-[#5C544B] hover:text-[#26221E] flex items-center gap-1 transition-colors py-1 cursor-pointer"
             >
               <span>{showDemoProfiles ? 'Skjul testprofiler ▴' : 'Bytt til en test-/demoprofil ▾'}</span>
             </button>
@@ -593,18 +593,18 @@ export default function PreferencesAdminView({
                       }}
                       className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
                         isCurrent
-                          ? 'bg-emerald-950/60 border-emerald-500'
-                          : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05]'
+                          ? 'bg-[#EBF1EC] border-[#4E6E58]'
+                          : 'bg-[#FAF7F2] border-[#E6DFD3] hover:bg-[#F2EDE4]'
                       }`}
                     >
                       <img
                         src={acc.pictureUrl}
                         alt={acc.name}
-                        className="w-7 h-7 rounded-full border border-slate-700 object-cover shrink-0"
+                        className="w-7 h-7 rounded-full border border-[#D4CBB9] object-cover shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <span className="font-bold text-xs text-white block truncate">{acc.name}</span>
-                        <span className="text-[10px] text-slate-400 block truncate">{acc.dietaryFocus}</span>
+                        <span className="font-bold text-xs text-[#26221E] block truncate">{acc.name}</span>
+                        <span className="text-[10px] text-[#5C544B] block truncate">{acc.dietaryFocus}</span>
                       </div>
                     </button>
                   );
@@ -617,16 +617,16 @@ export default function PreferencesAdminView({
 
       {/* QUICK PANEL 2: PARTNERDELING */}
       {activeQuickPanel === 'PARTNER' && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-2xl p-4 sm:p-5 shadow-soft-card space-y-4 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E6DFD3]">
             <div className="flex items-center gap-2">
-              <Users2 className="w-4 h-4 text-purple-400" />
-              <h3 className="font-extrabold text-sm sm:text-base text-white">Felles Husstand & Partnerdeling</h3>
+              <Users2 className="w-4 h-4 text-[#7A5C75]" />
+              <h3 className="font-extrabold text-sm sm:text-base text-[#26221E]">Felles Husstand & Partnerdeling</h3>
             </div>
             <button
               type="button"
               onClick={() => setActiveQuickPanel('NONE')}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="p-1.5 rounded-lg text-[#665D53] hover:text-[#26221E] hover:bg-[#F2EDE4] transition-colors"
               title="Lukk panel"
             >
               <XCircle className="w-4 h-4" />
@@ -635,25 +635,25 @@ export default function PreferencesAdminView({
 
           {dashboard.household ? (
             <div className="space-y-3">
-              <div className="p-3.5 rounded-xl bg-slate-950 border border-purple-900/40 space-y-2.5">
+              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#DFD0DC] space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-400 block">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#7A5C75] block">
                       Aktiv Husstand
                     </span>
-                    <h4 className="text-sm font-bold text-white">{dashboard.household.name}</h4>
+                    <h4 className="text-sm font-bold text-[#26221E]">{dashboard.household.name}</h4>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-purple-300">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF9] border border-[#E6DFD3] text-xs font-mono font-bold text-[#5E445A]">
                       {dashboard.household.inviteCode}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyInviteCode(dashboard.household?.inviteCode || '')}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1"
+                      className="p-1.5 rounded-lg bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] hover:text-[#26221E] transition-colors text-xs flex items-center gap-1"
                       title="Kopier invitasjonskode"
                     >
-                      {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedCode ? <Check className="w-3.5 h-3.5 text-[#4E6E58]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
@@ -666,11 +666,11 @@ export default function PreferencesAdminView({
                         key={email}
                         className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
                           isSelf
-                            ? 'bg-purple-950/70 border-purple-500/80 text-purple-200'
-                            : 'bg-slate-900 border-slate-700 text-slate-300'
+                            ? 'bg-[#F3EDF2] border-[#7A5C75] text-[#5E445A]'
+                            : 'bg-[#FFFDF9] border-[#E6DFD3] text-[#5C544B]'
                         }`}
                       >
-                        <User className="w-3 h-3 text-purple-400" />
+                        <User className="w-3 h-3 text-[#7A5C75]" />
                         <span>{email}</span>
                       </span>
                     );
@@ -683,7 +683,7 @@ export default function PreferencesAdminView({
                   type="button"
                   onClick={handleUnlinkHousehold}
                   disabled={householdLoading}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-800/60 bg-rose-950/40 hover:bg-rose-900 text-rose-300 hover:text-white text-xs font-semibold transition-all min-h-[38px] disabled:opacity-50"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E8C5C7] bg-[#FBEFEF] hover:bg-[#F7E4E4] text-[#8B3337] text-xs font-semibold transition-all min-h-[38px] disabled:opacity-50"
                 >
                   {householdLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Unlink className="w-3.5 h-3.5" />}
                   <span>Koble fra husstand</span>
@@ -693,7 +693,7 @@ export default function PreferencesAdminView({
           ) : (
             <div className="space-y-3">
               <form onSubmit={handleLinkPartner} className="space-y-2">
-                <label className="text-xs font-semibold text-slate-300 block">
+                <label className="text-xs font-semibold text-[#5C544B] block">
                   Koble sammen via Google-epost eller invitasjonskode:
                 </label>
                 <div className="flex gap-2">
@@ -702,12 +702,12 @@ export default function PreferencesAdminView({
                     value={partnerInput}
                     onChange={(e) => setPartnerInput(e.target.value)}
                     placeholder="partner@epost.no eller kode"
-                    className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 min-h-[40px]"
+                    className="flex-1 bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3 py-2 text-xs text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#7A5C75] min-h-[40px]"
                   />
                   <button
                     type="submit"
                     disabled={householdLoading || !partnerInput.trim()}
-                    className="flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all min-h-[40px] disabled:opacity-50"
+                    className="flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-[#7A5C75] hover:bg-[#684c63] text-[#FFFDF9] text-xs font-bold transition-all min-h-[40px] disabled:opacity-50 shadow-sm"
                   >
                     {householdLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <UserPlus className="w-3.5 h-3.5" />}
                     <span>Koble til</span>
@@ -715,15 +715,15 @@ export default function PreferencesAdminView({
                 </div>
               </form>
 
-              <div className="pt-2 flex items-center justify-between border-t border-white/[0.06]">
-                <span className="text-[11px] text-slate-400">Test partner-synk med ett klikk:</span>
+              <div className="pt-2 flex items-center justify-between border-t border-[#E6DFD3]">
+                <span className="text-[11px] text-[#5C544B]">Test partner-synk med ett klikk:</span>
                 <button
                   type="button"
                   onClick={handleLinkAlexLunaDemo}
                   disabled={householdLoading}
-                  className="px-2.5 py-1 rounded-lg bg-purple-950/60 hover:bg-purple-900/80 border border-purple-800/60 text-purple-300 text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-[#F3EDF2] hover:bg-[#EAE1E9] border border-[#DFD0DC] text-[#5E445A] text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
                 >
-                  <Users2 className="w-3 h-3 text-purple-400" />
+                  <Users2 className="w-3 h-3 text-[#7A5C75]" />
                   <span>Koble Alex & Luna</span>
                 </button>
               </div>
@@ -734,8 +734,8 @@ export default function PreferencesAdminView({
             <div
               className={`p-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 ${
                 householdMessage.isError
-                  ? 'bg-rose-950/80 border border-rose-800 text-rose-300'
-                  : 'bg-emerald-950/80 border border-emerald-800 text-emerald-300'
+                  ? 'bg-[#FBEFEF] border border-[#E8C5C7] text-[#8B3337]'
+                  : 'bg-[#EBF1EC] border border-[#C9DEC9] text-[#36513F]'
               }`}
             >
               <span>{householdMessage.text}</span>
@@ -746,16 +746,16 @@ export default function PreferencesAdminView({
 
       {/* QUICK PANEL 3: LOKASJON & REISE */}
       {activeQuickPanel === 'LOCATION' && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-2xl p-4 sm:p-5 shadow-soft-card space-y-3 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E6DFD3]">
             <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-sky-400" />
-              <h3 className="font-extrabold text-sm sm:text-base text-white">Standard Hjemmeadresse & Rute</h3>
+              <MapPin className="w-4 h-4 text-[#4A6B7C]" />
+              <h3 className="font-extrabold text-sm sm:text-base text-[#26221E]">Standard Hjemmeadresse & Rute</h3>
             </div>
             <button
               type="button"
               onClick={() => setActiveQuickPanel('NONE')}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="p-1.5 rounded-lg text-[#665D53] hover:text-[#26221E] hover:bg-[#F2EDE4] transition-colors"
               title="Lukk panel"
             >
               <XCircle className="w-4 h-4" />
@@ -764,12 +764,12 @@ export default function PreferencesAdminView({
 
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">Aktiv adresse / nabolag:</label>
+              <label className="text-xs font-semibold text-[#5C544B] block mb-1">Aktiv adresse / nabolag:</label>
               <input
                 type="text"
                 value={preferredLocation.label}
                 onChange={(e) => setPreferredLocation((prev) => ({ ...prev, label: e.target.value }))}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-500 min-h-[44px]"
+                className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3.5 py-2.5 text-xs text-[#26221E] focus:outline-none focus:border-[#4A6B7C] min-h-[44px]"
               />
             </div>
 
@@ -792,8 +792,8 @@ export default function PreferencesAdminView({
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all min-h-[36px] border ${
                       isSelected
-                        ? 'bg-sky-950/80 border-sky-500 text-sky-300'
-                        : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-[#EAF0F3] border-[#4A6B7C] text-[#35515F]'
+                        : 'bg-[#FAF7F2] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:bg-[#F2EDE4]'
                     }`}
                   >
                     {loc.label.split(',')[0]}
@@ -803,7 +803,7 @@ export default function PreferencesAdminView({
             </div>
 
             <div className="pt-1">
-              <label className="text-xs font-semibold text-slate-300 block mb-1">Foretrukket reisemodus:</label>
+              <label className="text-xs font-semibold text-[#5C544B] block mb-1">Foretrukket reisemodus:</label>
               <div className="flex items-center gap-2">
                 {(['WALKING', 'BICYCLING', 'DRIVING'] as const).map((mode) => {
                   const isCurrent = preferredLocation.travelMode === mode;
@@ -820,8 +820,8 @@ export default function PreferencesAdminView({
                       }}
                       className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[40px] border ${
                         isCurrent
-                          ? 'bg-emerald-600 text-white border-emerald-500 shadow-md'
-                          : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                          ? 'bg-[#4E6E58] text-[#FFFDF9] border-[#4E6E58] shadow-sm'
+                          : 'bg-[#FAF7F2] text-[#5C544B] border-[#E6DFD3] hover:text-[#26221E] hover:bg-[#F2EDE4]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -837,16 +837,16 @@ export default function PreferencesAdminView({
 
       {/* QUICK PANEL 4: DATA, CSV & AI */}
       {activeQuickPanel === 'DATA' && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-2xl p-4 sm:p-5 shadow-soft-card space-y-4 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E6DFD3]">
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-4 h-4 text-amber-400" />
-              <h3 className="font-extrabold text-sm sm:text-base text-white">Datakilder, CSV & AI Ukeplan</h3>
+              <FileSpreadsheet className="w-4 h-4 text-[#A64E36]" />
+              <h3 className="font-extrabold text-sm sm:text-base text-[#26221E]">Datakilder, CSV & AI Ukeplan</h3>
             </div>
             <button
               type="button"
               onClick={() => setActiveQuickPanel('NONE')}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="p-1.5 rounded-lg text-[#665D53] hover:text-[#26221E] hover:bg-[#F2EDE4] transition-colors"
               title="Lukk panel"
             >
               <XCircle className="w-4 h-4" />
@@ -855,7 +855,7 @@ export default function PreferencesAdminView({
 
           <div className="space-y-3">
             <div>
-              <span className="text-xs font-semibold text-slate-300 block mb-1">
+              <span className="text-xs font-semibold text-[#5C544B] block mb-1">
                 Toveis synk med Google Sheets (CSV):
               </span>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -864,27 +864,27 @@ export default function PreferencesAdminView({
                   value={sheetsUrl}
                   onChange={(e) => setSheetsUrl(e.target.value)}
                   placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
-                  className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 min-h-[40px]"
+                  className="flex-1 bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3 py-2 text-xs text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#A64E36] min-h-[40px]"
                 />
                 <button
                   type="button"
                   onClick={handleSyncSheets}
                   disabled={syncLoading || !sheetsUrl}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all min-h-[40px] disabled:opacity-50"
+                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#A64E36] hover:bg-[#8F3F29] text-[#FFFDF9] text-xs font-bold transition-all min-h-[40px] disabled:opacity-50 shadow-sm"
                 >
                   {syncLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                   <span>Importer CSV</span>
                 </button>
               </div>
               {syncMessage && (
-                <p className={`text-xs font-semibold mt-1.5 ${syncMessage.isError ? 'text-rose-400' : 'text-emerald-400'}`}>
+                <p className={`text-xs font-semibold mt-1.5 ${syncMessage.isError ? 'text-[#8B3337]' : 'text-[#36513F]'}`}>
                   {syncMessage.text}
                 </p>
               )}
             </div>
 
-            <div className="pt-2 border-t border-white/[0.06]">
-              <span className="text-xs font-semibold text-slate-300 block mb-1">
+            <div className="pt-2 border-t border-[#E6DFD3]">
+              <span className="text-xs font-semibold text-[#5C544B] block mb-1">
                 Generer ukeplan med Gemini 2.5 Flash:
               </span>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -893,48 +893,48 @@ export default function PreferencesAdminView({
                   value={customPrompt}
                   onChange={(e) => setCustomPrompt(e.target.value)}
                   placeholder="Valgfri instruks til AI-kokken..."
-                  className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 min-h-[40px]"
+                  className="flex-1 bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3 py-2 text-xs text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#7A5C75] min-h-[40px]"
                 />
                 <button
                   type="button"
                   onClick={handleGenerateAiPlan}
                   disabled={aiGenerating}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all min-h-[40px] disabled:opacity-50"
+                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#7A5C75] hover:bg-[#684c63] text-[#FFFDF9] text-xs font-bold transition-all min-h-[40px] disabled:opacity-50 shadow-sm"
                 >
                   {aiGenerating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                   <span>Kalkuler Plan</span>
                 </button>
               </div>
-              {aiMessage && <p className="text-xs font-bold text-emerald-400 mt-1">{aiMessage}</p>}
+              {aiMessage && <p className="text-xs font-bold text-[#36513F] mt-1">{aiMessage}</p>}
             </div>
 
-            <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-slate-400">
+            <div className="pt-2 border-t border-[#E6DFD3] flex items-center justify-between text-[11px] text-[#5C544B]">
               <span className="flex items-center gap-1">
-                <Tag className="w-3.5 h-3.5 text-amber-400" />
+                <Tag className="w-3.5 h-3.5 text-[#A64E36]" />
                 <span>87 tilbud skannet (Uke 47)</span>
               </span>
-              <span className="text-emerald-400 font-bold">Radar Aktiv</span>
+              <span className="text-[#36513F] font-bold">Radar Aktiv</span>
             </div>
           </div>
         </div>
       )}
 
       {/* SEKSJON 3: KOKKENS MODUS & OPPSKRIFTSSTIL (UU & iPhone HIG Spesifikasjon) */}
-      <div className="bg-transparent sm:bg-slate-900 border-0 sm:border border-slate-800 rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-xl space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="bg-transparent sm:bg-[#FFFDF9] border-0 sm:border sm:border-[#E6DFD3] rounded-none sm:rounded-3xl p-0 sm:p-5 shadow-none sm:shadow-soft-card space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6DFD3]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-950 border border-emerald-800/80 text-emerald-400">
+            <div className="p-2 rounded-xl bg-[#EBF1EC] border border-[#C9DEC9] text-[#4E6E58]">
               <ChefHat className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-white">Kokkens Modus & Oppskriftsstil</h3>
-              <p className="text-xs text-slate-400">
+              <h3 className="font-serif font-medium text-base text-[#26221E]">Kokkens Modus & Oppskriftsstil</h3>
+              <p className="text-xs text-[#5C544B]">
                 Styrer hvordan oppskriftene komponeres og prioriteres i din ukeplan.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-[11px] font-bold text-emerald-400">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2EDE4] border border-[#E6DFD3] text-[11px] font-bold text-[#4E6E58]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>AI & Deterministisk</span>
           </div>
@@ -949,33 +949,33 @@ export default function PreferencesAdminView({
               const updated = { ...chefModes, focusOffers: !chefModes.focusOffers };
               setChefModes(updated);
             }}
-            className={`w-full p-3.5 rounded-xl border text-left transition-all min-h-[48px] flex items-center justify-between gap-3 ${
+            className={`w-full p-3.5 rounded-2xl border text-left transition-all min-h-[48px] flex items-center justify-between gap-3 ${
               chefModes.focusOffers
-                ? 'bg-emerald-950/40 border-emerald-500/70 text-white'
-                : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-[#EBF1EC] border-[#4E6E58] text-[#26221E]'
+                : 'bg-[#FFFDF9] border-[#E6DFD3] text-[#5C544B] hover:border-[#D4CBB9]'
             }`}
           >
             <div className="flex items-center gap-3">
               <div className="text-xl">🏷️</div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs sm:text-sm font-bold block">100% Tilbuds-fokus (Kundeavis-kupp)</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#26221E] block">100% Tilbuds-fokus (Kundeavis-kupp)</span>
                   {chefModes.focusOffers && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-700 text-[10px] font-bold text-emerald-300">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#C9DEC9] text-[10px] font-bold text-[#36513F]">
                       Maksimal sparing
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] text-slate-400 block">
+                <span className="text-[11px] text-[#5C544B] block">
                   Bygger oppskriftene utelukkende (eller så godt det lar seg gjøre) av råvarer som er på tilbud denne uken (f.eks. Jasminris -50%, Norske poteter, brokkoli, rotmiks, spinat)!
                 </span>
               </div>
             </div>
-            <div className="shrink-0 text-emerald-400">
+            <div className="shrink-0 text-[#4E6E58]">
               {chefModes.focusOffers ? (
                 <CheckSquare className="w-5 h-5" />
               ) : (
-                <Square className="w-5 h-5 text-slate-600" />
+                <Square className="w-5 h-5 text-[#A0988A]" />
               )}
             </div>
           </button>
@@ -987,26 +987,26 @@ export default function PreferencesAdminView({
               const updated = { ...chefModes, prioritizePantry: !chefModes.prioritizePantry };
               setChefModes(updated);
             }}
-            className={`w-full p-3.5 rounded-xl border text-left transition-all min-h-[48px] flex items-center justify-between gap-3 ${
+            className={`w-full p-3.5 rounded-2xl border text-left transition-all min-h-[48px] flex items-center justify-between gap-3 ${
               chefModes.prioritizePantry
-                ? 'bg-emerald-950/40 border-emerald-500/70 text-white'
-                : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-[#EBF1EC] border-[#4E6E58] text-[#26221E]'
+                : 'bg-[#FFFDF9] border-[#E6DFD3] text-[#5C544B] hover:border-[#D4CBB9]'
             }`}
           >
             <div className="flex items-center gap-3">
               <div className="text-xl">🥫</div>
               <div>
-                <span className="text-xs sm:text-sm font-bold block">Tøm skapet først</span>
-                <span className="text-[11px] text-slate-400 block">
+                <span className="text-xs sm:text-sm font-bold text-[#26221E] block">Tøm skapet først</span>
+                <span className="text-[11px] text-[#5C544B] block">
                   Prioriter varer vi allerede har markert &apos;På lager&apos; i kjøkkenskapet
                 </span>
               </div>
             </div>
-            <div className="shrink-0 text-emerald-400">
+            <div className="shrink-0 text-[#4E6E58]">
               {chefModes.prioritizePantry ? (
                 <CheckSquare className="w-5 h-5" />
               ) : (
-                <Square className="w-5 h-5 text-slate-600" />
+                <Square className="w-5 h-5 text-[#A0988A]" />
               )}
             </div>
           </button>
@@ -1018,38 +1018,38 @@ export default function PreferencesAdminView({
               const updated = { ...chefModes, quickMealsOnly: !chefModes.quickMealsOnly };
               setChefModes(updated);
             }}
-            className={`w-full p-3.5 rounded-xl border text-left transition-all min-h-[48px] flex items-center justify-between gap-3 ${
+            className={`w-full p-3.5 rounded-2xl border text-left transition-all min-h-[48px] flex items-center justify-between gap-3 ${
               chefModes.quickMealsOnly
-                ? 'bg-amber-950/40 border-amber-500/70 text-white'
-                : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-[#FAF0E6] border-[#A64E36] text-[#26221E]'
+                : 'bg-[#FFFDF9] border-[#E6DFD3] text-[#5C544B] hover:border-[#D4CBB9]'
             }`}
           >
             <div className="flex items-center gap-3">
               <div className="text-xl">⚡</div>
               <div>
-                <span className="text-xs sm:text-sm font-bold block">Rask hverdag (Maks 20 min)</span>
-                <span className="text-[11px] text-slate-400 block">
+                <span className="text-xs sm:text-sm font-bold text-[#26221E] block">Rask hverdag (Maks 20 min)</span>
+                <span className="text-[11px] text-[#5C544B] block">
                   Enkle, lynraske oppskrifter etter lange dager eller kveldstreningsøkter
                 </span>
               </div>
             </div>
-            <div className="shrink-0 text-amber-400">
+            <div className="shrink-0 text-[#A64E36]">
               {chefModes.quickMealsOnly ? (
                 <CheckSquare className="w-5 h-5" />
               ) : (
-                <Square className="w-5 h-5 text-slate-600" />
+                <Square className="w-5 h-5 text-[#A0988A]" />
               )}
             </div>
           </button>
 
           {/* 4. Oppskriftsstil & Landfokus: Valg mellom 100% Nøytral (Stats & Tilbud) og Spesifikke Verdensdeler */}
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-3">
+          <div className="rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] p-4 space-y-3">
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <h4 className="text-xs sm:text-sm font-bold text-[#26221E] flex items-center gap-2">
                 <span>🌍</span>
                 <span>Matstil: 100% Nøytral (Stats & Tilbud) vs Etniske Land</span>
               </h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-[#5C544B] mt-0.5">
                 Standard er 100% Nøytral meny. Du trenger ALDRI å velge et land – oppskriftene komponeres rent ut fra dine makrostats og ukens tilbudsvarer.
               </p>
             </div>
@@ -1067,26 +1067,26 @@ export default function PreferencesAdminView({
                 }}
                 className={`p-3 rounded-xl border text-left transition-all min-h-[56px] flex flex-col justify-between gap-1.5 ${
                   !chefModes.enableCuisineFilter
-                    ? 'bg-emerald-950/70 border-emerald-500 text-white shadow-md shadow-emerald-950/40'
-                    : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    ? 'bg-[#FFFDF9] border-2 border-[#4E6E58] text-[#26221E] shadow-sm'
+                    : 'bg-[#FFFDF9] border border-[#E6DFD3] text-[#5C544B] hover:border-[#D4CBB9] hover:text-[#26221E]'
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-2">
                     <span className="text-base">🌍</span>
-                    <span className="text-xs sm:text-sm font-bold text-white">
+                    <span className="text-xs sm:text-sm font-bold text-[#26221E]">
                       100% Nøytral (Stats & Tilbud)
                     </span>
                   </div>
-                  <div className="shrink-0 text-emerald-400">
+                  <div className="shrink-0 text-[#4E6E58]">
                     {!chefModes.enableCuisineFilter ? (
-                      <CheckSquare className="w-5 h-5 text-emerald-400" />
+                      <CheckSquare className="w-5 h-5 text-[#4E6E58]" />
                     ) : (
-                      <Square className="w-5 h-5 text-slate-600" />
+                      <Square className="w-5 h-5 text-[#A0988A]" />
                     )}
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-300 leading-relaxed">
+                <p className="text-[10px] text-[#5C544B] leading-relaxed">
                   Ingen land eller etniske temaer. Menyen velges 100 % nøytralt basert på makrostats, næring, skapstatus og ukens tilbud (Jasminris, poteter, brokkoli, rotmiks, bønner).
                 </p>
               </button>
@@ -1103,26 +1103,26 @@ export default function PreferencesAdminView({
                 }}
                 className={`p-3 rounded-xl border text-left transition-all min-h-[56px] flex flex-col justify-between gap-1.5 ${
                   chefModes.enableCuisineFilter
-                    ? 'bg-emerald-950/70 border-emerald-500 text-white shadow-md shadow-emerald-950/40'
-                    : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    ? 'bg-[#FFFDF9] border-2 border-[#4E6E58] text-[#26221E] shadow-sm'
+                    : 'bg-[#FFFDF9] border border-[#E6DFD3] text-[#5C544B] hover:border-[#D4CBB9] hover:text-[#26221E]'
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-2">
                     <span className="text-base">🌏</span>
-                    <span className="text-xs sm:text-sm font-bold text-white">
+                    <span className="text-xs sm:text-sm font-bold text-[#26221E]">
                       Spesifiser Verdensdel (Valgfritt)
                     </span>
                   </div>
-                  <div className="shrink-0 text-emerald-400">
+                  <div className="shrink-0 text-[#4E6E58]">
                     {chefModes.enableCuisineFilter ? (
-                      <CheckSquare className="w-5 h-5 text-emerald-400" />
+                      <CheckSquare className="w-5 h-5 text-[#4E6E58]" />
                     ) : (
-                      <Square className="w-5 h-5 text-slate-600" />
+                      <Square className="w-5 h-5 text-[#A0988A]" />
                     )}
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-300 leading-relaxed">
+                <p className="text-[10px] text-[#5C544B] leading-relaxed">
                   Valgfritt for spesielt interesserte. Begrens menyen til utvalgte internasjonale kjøkken (f.eks. kun Asiatisk eller Indisk).
                 </p>
               </button>
@@ -1130,12 +1130,12 @@ export default function PreferencesAdminView({
 
             {/* Hvis Spesifiser Verdensdel er valgt: Vis flervalgsboksene */}
             {chefModes.enableCuisineFilter && (
-              <div className="pt-2.5 border-t border-slate-800/80 space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
+              <div className="pt-2.5 border-t border-[#E6DFD3] space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#5C544B]">
                     Kryss av for de verdensdelene du vil inkludere i menyen:
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EBF1EC] text-[#36513F]">
                     {chefModes.selectedCuisines.length} av 5 valgt
                   </span>
                 </div>
@@ -1170,22 +1170,22 @@ export default function PreferencesAdminView({
                         }}
                         className={`p-2.5 rounded-xl border text-left transition-all min-h-[44px] flex items-center justify-between gap-2 ${
                           isSelected
-                            ? 'bg-emerald-950/60 border-emerald-500/80 text-white shadow-sm'
-                            : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                            ? 'bg-[#EBF1EC] border-[#4E6E58] text-[#36513F] shadow-sm'
+                            : 'bg-[#FFFDF9] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:border-[#D4CBB9]'
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="text-base shrink-0">{style.flagEmoji}</span>
                           <div className="min-w-0">
-                            <span className="font-bold text-xs block truncate">{style.label}</span>
-                            <span className="text-[10px] text-slate-400 block truncate">{style.subtext}</span>
+                            <span className="font-bold text-xs text-[#26221E] block truncate">{style.label}</span>
+                            <span className="text-[10px] text-[#5C544B] block truncate">{style.subtext}</span>
                           </div>
                         </div>
-                        <div className="shrink-0 text-emerald-400">
+                        <div className="shrink-0 text-[#4E6E58]">
                           {isSelected ? (
                             <CheckSquare className="w-4 h-4" />
                           ) : (
-                            <Square className="w-4 h-4 text-slate-600" />
+                            <Square className="w-4 h-4 text-[#A0988A]" />
                           )}
                         </div>
                       </button>
@@ -1197,7 +1197,7 @@ export default function PreferencesAdminView({
           </div>
 
           {/* 5. Annet (Eget ønske) (Trekkspill med 16px Safari-Safe Input) */}
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 overflow-hidden">
+          <div className="rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] overflow-hidden">
             <button
               type="button"
               onClick={() => {
@@ -1205,27 +1205,27 @@ export default function PreferencesAdminView({
                 setIsCustomNotesAccordionOpen(nextOpen);
                 setChefModes(prev => ({ ...prev, enableCustomNotes: nextOpen }));
               }}
-              className="w-full p-3.5 text-left transition-all min-h-[48px] flex items-center justify-between gap-3 hover:bg-slate-800/30"
+              className="w-full p-3.5 text-left transition-all min-h-[48px] flex items-center justify-between gap-3 hover:bg-[#F2EDE4]/60"
             >
               <div className="flex items-center gap-3">
                 <div className="text-xl">✍️</div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-bold text-white">Annet (Eget ønske til kokken)</span>
+                    <span className="text-xs sm:text-sm font-bold text-[#26221E]">Annet (Eget ønske til kokken)</span>
                     {chefModes.customNotes && (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-800 text-[10px] font-bold text-emerald-400">
+                      <span className="px-2 py-0.5 rounded-full bg-[#EBF1EC] border border-[#C9DEC9] text-[10px] font-bold text-[#36513F]">
                         Aktivt ønske
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] text-slate-400 block">
+                  <span className="text-[11px] text-[#5C544B] block">
                     Spesielle ønsker, favorittingredienser eller retter du har lyst på
                   </span>
                 </div>
               </div>
-              <div className="shrink-0 text-slate-400 p-1">
+              <div className="shrink-0 text-[#665D53] p-1">
                 {isCustomNotesAccordionOpen ? (
-                  <ChevronUp className="w-5 h-5 text-emerald-400" />
+                  <ChevronUp className="w-5 h-5 text-[#4E6E58]" />
                 ) : (
                   <ChevronDown className="w-5 h-5" />
                 )}
@@ -1233,9 +1233,9 @@ export default function PreferencesAdminView({
             </button>
 
             {isCustomNotesAccordionOpen && (
-              <div className="p-3.5 pt-0 border-t border-slate-800/80 space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
+              <div className="p-3.5 pt-0 border-t border-[#E6DFD3] space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
                 <div>
-                  <label className="text-[11px] text-slate-400 block mb-1">
+                  <label className="text-[11px] text-[#5C544B] block mb-1">
                     Skriv inn instruksjoner til oppskriftene (f.eks. &quot;Lag gjerne en kremet ramen en av dagene, unngå sopp&quot;):
                   </label>
                   <textarea
@@ -1250,7 +1250,7 @@ export default function PreferencesAdminView({
                       }));
                     }}
                     placeholder="F.eks. lag en fyldig ramen-suppe, ekstra chili & lime, eller batch-vennlig for lunsj..."
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 min-h-[52px]"
+                    className="w-full bg-[#FFFDF9] border border-[#E6DFD3] rounded-xl px-3.5 py-2.5 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[52px]"
                   />
                 </div>
 
@@ -1275,7 +1275,7 @@ export default function PreferencesAdminView({
                           enableCustomNotes: true
                         }));
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 hover:text-white transition-colors min-h-[36px]"
+                      className="px-2.5 py-1 rounded-lg bg-[#FFFDF9] hover:bg-[#F2EDE4] border border-[#E6DFD3] text-[11px] text-[#5C544B] hover:text-[#26221E] transition-colors min-h-[36px]"
                     >
                       + {chip}
                     </button>
@@ -1286,7 +1286,7 @@ export default function PreferencesAdminView({
                       onClick={() => {
                         setChefModes(prev => ({ ...prev, customNotes: '', enableCustomNotes: false }));
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-rose-950/50 hover:bg-rose-900/60 border border-rose-800/60 text-[11px] text-rose-300 transition-colors min-h-[36px]"
+                      className="px-2.5 py-1 rounded-lg bg-[#FBEFEF] hover:bg-[#F7E4E4] border border-[#E8C5C7] text-[11px] text-[#8B3337] transition-colors min-h-[36px]"
                     >
                       Tøm felt
                     </button>
@@ -1298,16 +1298,16 @@ export default function PreferencesAdminView({
         </div>
 
         {/* Handlingsknapp for Kokkens Modus */}
-        <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-800/80">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs text-slate-400">
+        <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E6DFD3]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs text-[#5C544B]">
             {lastChefModesSavedAt && (
-              <span className="flex items-center gap-1.5 text-slate-300">
-                <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                <span>Sist endret: <strong className="text-white font-semibold">{lastChefModesSavedAt}</strong></span>
+              <span className="flex items-center gap-1.5 text-[#5C544B]">
+                <Clock className="w-3.5 h-3.5 text-[#665D53] shrink-0" />
+                <span>Sist endret: <strong className="text-[#26221E] font-semibold">{lastChefModesSavedAt}</strong></span>
               </span>
             )}
             {chefMessage && (
-              <span className="text-emerald-400 font-bold flex items-center gap-1.5 sm:ml-2">
+              <span className="text-[#36513F] font-bold flex items-center gap-1.5 sm:ml-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 {chefMessage}
               </span>
@@ -1321,15 +1321,15 @@ export default function PreferencesAdminView({
             type="button"
             onClick={() => handleSaveChefModes()}
             disabled={chefSaving}
-            className={`flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold transition-all min-h-[48px] disabled:opacity-80 ${
+            className={`flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold transition-all min-h-[48px] disabled:opacity-80 ${
               chefSaving
-                ? 'bg-amber-600/90 text-white shadow-lg shadow-amber-600/30 ring-1 ring-amber-400'
-                : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/30'
+                ? 'bg-[#A64E36] text-[#FFFDF9] shadow-md ring-1 ring-[#A64E36]'
+                : 'bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] shadow-soft-card'
             }`}
           >
             {chefSaving ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin text-white" />
+                <RefreshCw className="w-4 h-4 animate-spin text-[#FFFDF9]" />
                 <span>⏳ Oppdaterer oppskrifter & rute...</span>
               </>
             ) : (
@@ -1343,35 +1343,35 @@ export default function PreferencesAdminView({
       </div>
 
       {/* SEKSJON 4: PERSONLIGE MAKROMÅL */}
-      <div className="bg-transparent sm:bg-slate-900 border-0 sm:border border-slate-800 rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-xl space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="bg-transparent sm:bg-[#FFFDF9] border-0 sm:border sm:border-[#E6DFD3] rounded-none sm:rounded-3xl p-0 sm:p-5 shadow-none sm:shadow-soft-card space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6DFD3]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-950 border border-emerald-800/80 text-emerald-400">
+            <div className="p-2 rounded-xl bg-[#EBF1EC] border border-[#C9DEC9] text-[#4E6E58]">
               <SlidersHorizontal className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-white">Personlige Ernærings- & Makromål</h3>
-              <p className="text-xs text-slate-400">
+              <h3 className="font-serif font-medium text-base text-[#26221E]">Personlige Ernærings- & Makromål</h3>
+              <p className="text-xs text-[#5C544B]">
                 Styrer den matematiske porsjonsskaleringen av alle ukens middagsretter.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-800 text-[11px] font-bold text-emerald-300">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF1EC] border border-[#C9DEC9] text-[11px] font-bold text-[#36513F]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#4E6E58]" />
             <span>100% Peanøttfri Garanti</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
           {/* Protein */}
-          <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-2">
+          <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E6DFD3] space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-emerald-400 flex items-center gap-1">
-                <Dumbbell className="w-3.5 h-3.5" />
+              <span className="text-[#36513F] flex items-center gap-1">
+                <Dumbbell className="w-3.5 h-3.5 text-[#4E6E58]" />
                 Protein per person
               </span>
-              <span className="font-extrabold text-white text-sm">
+              <span className="font-extrabold text-[#26221E] text-sm tabular-nums">
                 {macroTargets.minProteinGrams}–{macroTargets.maxProteinGrams}g
               </span>
             </div>
@@ -1389,18 +1389,18 @@ export default function PreferencesAdminView({
                   maxProteinGrams: min + 10
                 }));
               }}
-              className="w-full accent-emerald-500 cursor-pointer h-2 bg-slate-800 rounded-lg min-h-[44px]"
+              className="w-full accent-[#4E6E58] cursor-pointer h-2 bg-[#E6DFD3] rounded-lg min-h-[44px]"
             />
           </div>
 
           {/* Kalorier */}
-          <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-2">
+          <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E6DFD3] space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-amber-400 flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5" />
+              <span className="text-[#8F3F29] flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5 text-[#A64E36]" />
                 Maks Kalorier
               </span>
-              <span className="font-extrabold text-white text-sm">
+              <span className="font-extrabold text-[#26221E] text-sm tabular-nums">
                 {macroTargets.maxKcal} kcal
               </span>
             </div>
@@ -1416,18 +1416,18 @@ export default function PreferencesAdminView({
                   maxKcal: parseInt(e.target.value, 10)
                 }))
               }
-              className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-800 rounded-lg min-h-[44px]"
+              className="w-full accent-[#4E6E58] cursor-pointer h-2 bg-[#E6DFD3] rounded-lg min-h-[44px]"
             />
           </div>
 
           {/* Karbobase */}
-          <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-2">
+          <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E6DFD3] space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-sky-400 flex items-center gap-1">
-                <Wheat className="w-3.5 h-3.5" />
+              <span className="text-[#35515F] flex items-center gap-1">
+                <Wheat className="w-3.5 h-3.5 text-[#4A6B7C]" />
                 Karbobase Tørrvekt
               </span>
-              <span className="font-extrabold text-white text-sm">
+              <span className="font-extrabold text-[#26221E] text-sm tabular-nums">
                 {macroTargets.targetCarbDryWeightGrams}g
               </span>
             </div>
@@ -1443,18 +1443,18 @@ export default function PreferencesAdminView({
                   targetCarbDryWeightGrams: parseInt(e.target.value, 10)
                 }))
               }
-              className="w-full accent-sky-500 cursor-pointer h-2 bg-slate-800 rounded-lg min-h-[44px]"
+              className="w-full accent-[#4E6E58] cursor-pointer h-2 bg-[#E6DFD3] rounded-lg min-h-[44px]"
             />
           </div>
 
           {/* Porsjoner */}
-          <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-2">
+          <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E6DFD3] space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-purple-400 flex items-center gap-1">
-                <Users className="w-3.5 h-3.5" />
+              <span className="text-[#5E445A] flex items-center gap-1">
+                <Users className="w-3.5 h-3.5 text-[#7A5C75]" />
                 Porsjoner
               </span>
-              <span className="font-extrabold text-white text-sm">
+              <span className="font-extrabold text-[#26221E] text-sm tabular-nums">
                 {macroTargets.servings} pers
               </span>
             </div>
@@ -1466,10 +1466,10 @@ export default function PreferencesAdminView({
                   onClick={() =>
                     setMacroTargets((prev) => ({ ...prev, servings: num }))
                   }
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all min-h-[44px] ${
+                  className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all min-h-[44px] ${
                     macroTargets.servings === num
-                      ? 'bg-purple-600 text-white shadow-md'
-                      : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                      ? 'bg-[#7A5C75] text-[#FFFDF9] shadow-sm'
+                      : 'bg-[#FFFDF9] text-[#5C544B] hover:text-[#26221E] border border-[#E6DFD3]'
                   }`}
                 >
                   {num}
@@ -1479,16 +1479,16 @@ export default function PreferencesAdminView({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs text-slate-400">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#E6DFD3]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs text-[#5C544B]">
             {lastMacroSavedAt && (
-              <span className="flex items-center gap-1.5 text-slate-300">
-                <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                <span>Sist endret: <strong className="text-white font-semibold">{lastMacroSavedAt}</strong></span>
+              <span className="flex items-center gap-1.5 text-[#5C544B]">
+                <Clock className="w-3.5 h-3.5 text-[#665D53] shrink-0" />
+                <span>Sist endret: <strong className="text-[#26221E] font-semibold">{lastMacroSavedAt}</strong></span>
               </span>
             )}
             {saveMessage && (
-              <span className="text-emerald-400 font-bold flex items-center gap-1.5 sm:ml-2">
+              <span className="text-[#36513F] font-bold flex items-center gap-1.5 sm:ml-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 {saveMessage}
               </span>
@@ -1499,15 +1499,15 @@ export default function PreferencesAdminView({
             type="button"
             onClick={() => handleSavePreferences()}
             disabled={saving}
-            className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[48px] disabled:opacity-80 ${
+            className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition-all min-h-[48px] disabled:opacity-80 ${
               saving
-                ? 'bg-amber-600/90 text-white shadow-lg shadow-amber-600/30 ring-1 ring-amber-400'
-                : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/30'
+                ? 'bg-[#A64E36] text-[#FFFDF9] shadow-md ring-1 ring-[#A64E36]'
+                : 'bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] shadow-soft-card'
             }`}
           >
             {saving ? (
               <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#FFFDF9]" />
                 <span>⏳ Oppdaterer makromål & rute...</span>
               </>
             ) : (

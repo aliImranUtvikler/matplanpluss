@@ -427,28 +427,28 @@ export default function InventoryView({
 
   return (
     <div className={`space-y-4 max-w-4xl mx-auto ${className}`}>
-      {/* 1. Header & Nøkkeltall-dashboard (Støyfritt og rent) */}
-      <div className="bg-transparent sm:bg-slate-900 border-0 sm:border border-slate-800 rounded-none sm:rounded-3xl p-0 sm:p-5 shadow-none sm:shadow-xl space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.06] sm:border-slate-800">
+      {/* 1. Header & Nøkkeltall-dashboard (Støyfritt og rent i Nordisk Salvie & Alabaster) */}
+      <div className="bg-transparent sm:bg-[#FFFDF9] border-0 sm:border sm:border-[#E6DFD3] rounded-none sm:rounded-3xl p-0 sm:p-5 shadow-none sm:shadow-soft-card space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6DFD3]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#26221E] tracking-tight">
               Kjøkkenskap & Lagerstatus
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#5C544B] mt-0.5">
               Huk av hva du allerede har. Handlelisten og tilbudsrutingen oppdateres umiddelbart.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5 self-start sm:self-auto">
             {summary && (
-              <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800/60 hidden sm:inline-block">
+              <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] hidden sm:inline-block tabular-nums">
                 {summary.inStock} av {summary.total} på lager ({Math.round((summary.inStock / summary.total) * 100)}%)
               </span>
             )}
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-2xl transition-all shadow-md active:scale-95 min-h-[44px]"
+              className="flex items-center gap-2 px-4 py-2 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] text-xs sm:text-sm font-medium rounded-2xl transition-all shadow-sm active:scale-95 min-h-[44px]"
             >
               <Plus className="w-4 h-4" />
               <span>Ny matvare</span>
@@ -459,55 +459,55 @@ export default function InventoryView({
         {/* Nøkkeltall-brikker */}
         {summary && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-            <div className="bg-slate-950/70 p-3 rounded-2xl border border-slate-800 text-center">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="bg-[#FFFDF9] p-3 rounded-2xl border border-[#E6DFD3] text-center">
+              <span className="text-[10px] font-semibold text-[#665D53] uppercase tracking-wider block">
                 Totalt i basen
               </span>
-              <span className="text-xl font-black text-white block mt-0.5">{summary.total} varer</span>
+              <span className="text-xl font-bold text-[#26221E] tabular-nums block mt-0.5">{summary.total} varer</span>
             </div>
 
-            <div className="bg-slate-950/70 p-3 rounded-2xl border border-emerald-900/40 text-center">
-              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+            <div className="bg-[#FFFDF9] p-3 rounded-2xl border border-[#C9DEC9] text-center">
+              <span className="text-[10px] font-semibold text-[#36513F] uppercase tracking-wider block">
                 På lager i huset
               </span>
-              <span className="text-xl font-black text-emerald-400 block mt-0.5">{summary.inStock} varer</span>
+              <span className="text-xl font-bold text-[#36513F] tabular-nums block mt-0.5">{summary.inStock} varer</span>
             </div>
 
-            <div className="bg-slate-950/70 p-3 rounded-2xl border border-amber-900/40 text-center">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
+            <div className="bg-[#FFFDF9] p-3 rounded-2xl border border-[#E8CEC5] text-center">
+              <span className="text-[10px] font-semibold text-[#8F3F29] uppercase tracking-wider block">
                 Mangler / Kjøpes
               </span>
-              <span className="text-xl font-black text-amber-400 block mt-0.5">{summary.outOfStock} varer</span>
+              <span className="text-xl font-bold text-[#8F3F29] tabular-nums block mt-0.5">{summary.outOfStock} varer</span>
             </div>
 
-            <div className="bg-slate-950/70 p-3 rounded-2xl border border-slate-800 text-center">
-              <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider block">
+            <div className="bg-[#FFFDF9] p-3 rounded-2xl border border-[#E6DFD3] text-center">
+              <span className="text-[10px] font-semibold text-[#35515F] uppercase tracking-wider block">
                 Trygghet
               </span>
-              <span className="text-xl font-black text-sky-400 block mt-0.5">100% Peanøttfri</span>
+              <span className="text-xl font-bold text-[#35515F] block mt-0.5">100% Peanøttfri</span>
             </div>
           </div>
         )}
       </div>
 
       {/* 2. Søkefelt, Ny Matvare-knapp & Filterpiller */}
-      <div className="bg-transparent sm:bg-slate-900 border-0 sm:border border-slate-800 rounded-none sm:rounded-3xl p-0 sm:p-4 shadow-none sm:shadow-xl space-y-3">
+      <div className="bg-transparent sm:bg-[#FFFDF9] border-0 sm:border sm:border-[#E6DFD3] rounded-none sm:rounded-3xl p-0 sm:p-4 shadow-none sm:shadow-soft-card space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {/* Søkefelt */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#665D53] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Søk i skapet (f.eks. tofu, linser, ris, spinat)..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-10 pr-4 py-3 text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 min-h-[48px]"
+              className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-2xl pl-10 pr-4 py-3 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[48px]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#665D53] hover:text-[#26221E] text-xs p-1"
               >
                 ✕
               </button>
@@ -515,14 +515,14 @@ export default function InventoryView({
           </div>
 
           {/* Status-filter */}
-          <div className="flex items-center gap-1 p-1 bg-slate-950 border border-slate-800 rounded-2xl self-start sm:self-auto shrink-0">
+          <div className="flex items-center gap-1 p-1 bg-[#F2EDE4] border border-[#E6DFD3] rounded-2xl self-start sm:self-auto shrink-0">
             <button
               type="button"
               onClick={() => setStockFilter('ALL')}
               className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                 stockFilter === 'ALL'
-                  ? 'bg-slate-800 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#4E6E58] text-[#FFFDF9] shadow-sm'
+                  : 'text-[#5C544B] hover:text-[#26221E]'
               }`}
             >
               Alle ({items.length})
@@ -532,8 +532,8 @@ export default function InventoryView({
               onClick={() => setStockFilter('IN_STOCK')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                 stockFilter === 'IN_STOCK'
-                  ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#4E6E58] text-[#FFFDF9] shadow-sm'
+                  : 'text-[#5C544B] hover:text-[#26221E]'
               }`}
             >
               <PackageCheck className="w-3.5 h-3.5" />
@@ -544,8 +544,8 @@ export default function InventoryView({
               onClick={() => setStockFilter('OUT_OF_STOCK')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                 stockFilter === 'OUT_OF_STOCK'
-                  ? 'bg-amber-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#A64E36] text-[#FFFDF9] shadow-sm'
+                  : 'text-[#5C544B] hover:text-[#26221E]'
               }`}
             >
               <PackageX className="w-3.5 h-3.5" />
@@ -565,8 +565,8 @@ export default function InventoryView({
                 onClick={() => setSelectedCategory(cat.key)}
                 className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all min-h-[44px] border ${
                   isSelected
-                    ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
-                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                    ? 'bg-[#EBF1EC] border-[#4E6E58] text-[#36513F]'
+                    : 'bg-[#F2EDE4] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E] hover:bg-[#EAE3D7]'
                 }`}
               >
                 {cat.label}
@@ -576,30 +576,30 @@ export default function InventoryView({
         </div>
       </div>
 
-      {/* 3. Vareliste (iPhone-vennlige min-h-[48px] kort med rediger-ikon og stor bryter) */}
+      {/* 3. Vareliste */}
       {loading ? (
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-400 flex flex-col items-center justify-center min-h-[240px]">
-          <RefreshCw className="w-8 h-8 animate-spin text-emerald-500 mb-3" />
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-12 text-center text-[#5C544B] flex flex-col items-center justify-center min-h-[240px] shadow-soft-card">
+          <RefreshCw className="w-8 h-8 animate-spin text-[#4E6E58] mb-3" />
           <p className="text-sm">Laster kjøkkenskapet...</p>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-400 space-y-3">
-          <PackageX className="w-10 h-10 text-slate-600 mx-auto mb-2" />
-          <p className="text-sm font-bold text-white">Ingen varer matcher filteret</p>
-          <p className="text-xs text-slate-400">
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-12 text-center text-[#5C544B] space-y-3 shadow-soft-card">
+          <PackageX className="w-10 h-10 text-[#D4CBB9] mx-auto mb-2" />
+          <p className="text-sm font-semibold text-[#26221E]">Ingen varer matcher filteret</p>
+          <p className="text-xs text-[#5C544B]">
             Finner du ikke varen du ser etter? Legg den til med knappen nedenfor.
           </p>
           <button
             type="button"
             onClick={handleOpenAddModal}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all shadow-md"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] text-xs font-medium rounded-xl transition-all shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Legg til ny matvare</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-2.5 divide-y divide-white/[0.06] sm:divide-y-0 border-y sm:border-y-0 border-white/[0.06]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-2.5 divide-y divide-[#E6DFD3] sm:divide-y-0 border-y sm:border-y-0 border-[#E6DFD3]">
           {filteredItems.map((item) => {
             return (
               <div
@@ -607,47 +607,47 @@ export default function InventoryView({
                 onClick={() => toggleInStock(item)}
                 className={`cursor-pointer group select-none py-3 px-1 sm:p-4 rounded-none sm:rounded-2xl border-0 sm:border transition-all duration-150 flex items-center justify-between min-h-[56px] ${
                   item.inStock
-                    ? 'bg-transparent sm:bg-slate-900/90 border-emerald-800/60 shadow-none sm:shadow-sm'
-                    : 'bg-transparent sm:bg-slate-950/70 border-slate-800/80 opacity-80 hover:opacity-100'
+                    ? 'bg-transparent sm:bg-[#FFFDF9] border-[#E6DFD3] shadow-none sm:shadow-soft-card'
+                    : 'bg-transparent sm:bg-[#FAF7F2] border-[#E6DFD3] opacity-80 hover:opacity-100'
                 }`}
               >
                 {/* Varenavn og detaljer */}
                 <div className="space-y-0.5 min-w-0 pr-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#665D53] block">
                     {item.category}
                   </span>
-                  <h3 className={`font-bold text-sm truncate ${item.inStock ? 'text-white' : 'text-slate-300'}`}>
+                  <h3 className={`font-semibold text-sm truncate ${item.inStock ? 'text-[#26221E]' : 'text-[#5C544B]'}`}>
                     {item.name}
                   </h3>
-                  <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-slate-400">
+                  <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-[#5C544B] tabular-nums">
                     <span>{item.proteinPer100g}g protein</span>
                     <span>•</span>
                     <span>{item.kcalPer100g} kcal</span>
-                    {item.isCarbBase && <span className="text-amber-400 font-semibold">• Karbobase</span>}
+                    {item.isCarbBase && <span className="text-[#8F3F29] font-medium">• Karbobase</span>}
                     {item.isGutHealthBooster && (
-                      <span className="text-emerald-400 font-semibold">• Gut Health</span>
+                      <span className="text-[#36513F] font-medium">• Gut Health</span>
                     )}
                   </div>
                 </div>
 
-                {/* Handlinger: Rediger-knapp + iPhone Toggle Switch */}
+                {/* Handlinger: Rediger-knapp + Toggle Switch */}
                 <div className="shrink-0 flex items-center gap-1.5">
                   <button
                     type="button"
                     title={`Rediger ${item.name}`}
                     onClick={(e) => handleOpenEditModal(item, e)}
-                    className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+                    className="p-2.5 rounded-xl text-[#665D53] hover:text-[#26221E] hover:bg-[#F2EDE4] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
 
                   <div
                     className={`w-12 h-7 rounded-full transition-colors relative flex items-center px-1 ${
-                      item.inStock ? 'bg-emerald-600' : 'bg-slate-700'
+                      item.inStock ? 'bg-[#4E6E58]' : 'bg-[#D4CBB9]'
                     }`}
                   >
                     <div
-                      className={`w-5 h-5 rounded-full bg-white transition-transform shadow-md ${
+                      className={`w-5 h-5 rounded-full bg-[#FFFDF9] transition-transform shadow-sm ${
                         item.inStock ? 'translate-x-5' : 'translate-x-0'
                       }`}
                     />
@@ -664,24 +664,24 @@ export default function InventoryView({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 bg-[#26221E]/35 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200"
           onClick={handleCloseModal}
         >
           <div
-            className="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+            className="bg-[#FFFDF9] border border-[#E6DFD3] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-floating space-y-5 max-h-[90vh] overflow-y-auto text-[#26221E]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6DFD3]">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
+                <div className="w-9 h-9 rounded-xl bg-[#EBF1EC] border border-[#C9DEC9] flex items-center justify-center text-[#4E6E58]">
                   {editingItem ? <Pencil className="w-4 h-4" /> : <Plus className="w-5 h-5" />}
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white">
+                  <h3 className="font-serif font-medium text-lg text-[#26221E]">
                     {editingItem ? 'Rediger matvare' : 'Legg til ny matvare'}
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#5C544B]">
                     {editingItem
                       ? 'Oppdater næringsverdier, kategori eller egenskaper'
                       : 'Legges til i kjøkkenskapet og persisteres i databasen'}
@@ -692,7 +692,7 @@ export default function InventoryView({
                 type="button"
                 onClick={handleCloseModal}
                 disabled={isSavingItem || isDeletingItem}
-                className="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] hover:text-[#26221E] border border-[#E6DFD3] flex items-center justify-center transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -700,7 +700,7 @@ export default function InventoryView({
 
             {/* Feilmelding */}
             {modalError && (
-              <div className="p-3 rounded-2xl bg-rose-950/70 border border-rose-800 text-rose-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-2xl bg-[#FBEFEF] border border-[#E8C5C7] text-[#8B3337] text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{modalError}</span>
               </div>
@@ -708,9 +708,9 @@ export default function InventoryView({
 
             {/* Skjema */}
             <form onSubmit={handleSaveItem} className="space-y-4">
-              {/* Varenavn (16px input for Safari zoom) */}
+              {/* Varenavn */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
+                <label className="text-xs font-semibold text-[#5C544B] uppercase tracking-wider block">
                   Matvarenavn
                 </label>
                 <input
@@ -719,15 +719,15 @@ export default function InventoryView({
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="f.eks. Økologisk Tofu, Svarte Bønner, Havregryn"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 min-h-[48px]"
+                  className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-2xl px-4 py-3 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[48px]"
                 />
               </div>
 
-              {/* Protein & Kcal (16px inputs) */}
+              {/* Protein & Kcal */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1">
-                    <Dumbbell className="w-3.5 h-3.5 text-emerald-400" />
+                  <label className="text-xs font-semibold text-[#5C544B] uppercase tracking-wider flex items-center gap-1">
+                    <Dumbbell className="w-3.5 h-3.5 text-[#4E6E58]" />
                     <span>Protein (g/100g)</span>
                   </label>
                   <input
@@ -738,13 +738,13 @@ export default function InventoryView({
                     required
                     value={formProtein}
                     onChange={(e) => setFormProtein(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 min-h-[48px]"
+                    className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-2xl px-4 py-3 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[48px]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5 text-amber-400" />
+                  <label className="text-xs font-semibold text-[#5C544B] uppercase tracking-wider flex items-center gap-1">
+                    <Flame className="w-3.5 h-3.5 text-[#8F3F29]" />
                     <span>Kcal (per 100g)</span>
                   </label>
                   <input
@@ -755,22 +755,22 @@ export default function InventoryView({
                     required
                     value={formKcal}
                     onChange={(e) => setFormKcal(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 min-h-[48px]"
+                    className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-2xl px-4 py-3 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[48px]"
                   />
                 </div>
               </div>
 
               {/* Live Proteintetthet Chip */}
-              <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 flex items-center justify-between text-xs">
-                <span className="text-slate-400 font-medium">Beregnet proteintetthet:</span>
-                <span className="font-bold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800/50">
+              <div className="bg-[#FAF7F2] border border-[#E6DFD3] rounded-2xl p-3 flex items-center justify-between text-xs">
+                <span className="text-[#5C544B] font-medium">Beregnet proteintetthet:</span>
+                <span className="font-semibold px-2.5 py-1 rounded-full bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9]">
                   {modalProteinRatio}% av energien fra protein
                 </span>
               </div>
 
               {/* Kategori-velger */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
+                <label className="text-xs font-semibold text-[#5C544B] uppercase tracking-wider block">
                   Kategori
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -781,10 +781,10 @@ export default function InventoryView({
                         key={cat}
                         type="button"
                         onClick={() => setFormCategory(cat)}
-                        className={`px-3 py-2.5 rounded-xl text-xs font-semibold text-center transition-all min-h-[44px] border ${
+                        className={`px-3 py-2.5 rounded-xl text-xs font-medium text-center transition-all min-h-[44px] border ${
                           isSelected
-                            ? 'bg-emerald-950 border-emerald-500 text-emerald-300 font-bold'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                            ? 'bg-[#EBF1EC] border-[#4E6E58] text-[#36513F] font-semibold'
+                            : 'bg-[#F2EDE4] border-[#E6DFD3] text-[#5C544B] hover:text-[#26221E]'
                         }`}
                       >
                         {cat}
@@ -794,13 +794,13 @@ export default function InventoryView({
                 </div>
               </div>
 
-              {/* Toggles / Avkrysninger for egenskaper */}
-              <div className="space-y-2 pt-2 border-t border-slate-800">
+              {/* Toggles for egenskaper */}
+              <div className="space-y-2 pt-2 border-t border-[#E6DFD3]">
                 {/* På lager */}
-                <label className="flex items-center justify-between p-3 rounded-2xl bg-slate-950 border border-slate-800 cursor-pointer min-h-[48px]">
+                <label className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3] cursor-pointer min-h-[48px]">
                   <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-white block">På lager i huset nå</span>
-                    <span className="text-[11px] text-slate-400 block">
+                    <span className="text-xs font-semibold text-[#26221E] block">På lager i huset nå</span>
+                    <span className="text-[11px] text-[#5C544B] block">
                       Huk av hvis du allerede har varen stående i skapet
                     </span>
                   </div>
@@ -808,18 +808,18 @@ export default function InventoryView({
                     type="checkbox"
                     checked={formInStock}
                     onChange={(e) => setFormInStock(e.target.checked)}
-                    className="w-5 h-5 accent-emerald-500 rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#4E6E58] rounded cursor-pointer"
                   />
                 </label>
 
                 {/* Karbobase */}
-                <label className="flex items-center justify-between p-3 rounded-2xl bg-slate-950 border border-slate-800 cursor-pointer min-h-[48px]">
+                <label className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3] cursor-pointer min-h-[48px]">
                   <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[#8F3F29] flex items-center gap-1.5">
                       <Wheat className="w-3.5 h-3.5" />
                       <span>Fast Karbobase</span>
                     </span>
-                    <span className="text-[11px] text-slate-400 block">
+                    <span className="text-[11px] text-[#5C544B] block">
                       For f.eks. ris, quinoa, fullkornspasta, poteter og havre
                     </span>
                   </div>
@@ -827,18 +827,18 @@ export default function InventoryView({
                     type="checkbox"
                     checked={formIsCarbBase}
                     onChange={(e) => setFormIsCarbBase(e.target.checked)}
-                    className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#A64E36] rounded cursor-pointer"
                   />
                 </label>
 
                 {/* Gut Health */}
-                <label className="flex items-center justify-between p-3 rounded-2xl bg-slate-950 border border-slate-800 cursor-pointer min-h-[48px]">
+                <label className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3] cursor-pointer min-h-[48px]">
                   <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[#36513F] flex items-center gap-1.5">
                       <Activity className="w-3.5 h-3.5" />
                       <span>Gut Health Booster</span>
                     </span>
-                    <span className="text-[11px] text-slate-400 block">
+                    <span className="text-[11px] text-[#5C544B] block">
                       For f.eks. fermentert mat, chiafrø, linfrø og probiotiske kilder
                     </span>
                   </div>
@@ -846,7 +846,7 @@ export default function InventoryView({
                     type="checkbox"
                     checked={formIsGutHealth}
                     onChange={(e) => setFormIsGutHealth(e.target.checked)}
-                    className="w-5 h-5 accent-emerald-500 rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#4E6E58] rounded cursor-pointer"
                   />
                 </label>
               </div>
@@ -858,7 +858,7 @@ export default function InventoryView({
                     type="button"
                     onClick={handleDeleteItem}
                     disabled={isSavingItem || isDeletingItem}
-                    className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-rose-950/70 border border-rose-800/60 hover:bg-rose-900 text-rose-300 font-bold text-xs transition-colors min-h-[48px]"
+                    className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#FBEFEF] border border-[#E8C5C7] hover:bg-[#F7E1E2] text-[#8B3337] font-semibold text-xs transition-colors min-h-[48px]"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>{isDeletingItem ? 'Sletter...' : 'Slett'}</span>
@@ -867,7 +867,7 @@ export default function InventoryView({
                   <button
                     type="button"
                     onClick={handleCloseModal}
-                    className="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-colors min-h-[48px]"
+                    className="px-4 py-3 rounded-2xl bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] font-semibold text-xs border border-[#E6DFD3] transition-colors min-h-[48px]"
                   >
                     Avbryt
                   </button>
@@ -876,7 +876,7 @@ export default function InventoryView({
                 <button
                   type="submit"
                   disabled={isSavingItem || isDeletingItem}
-                  className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg transition-all active:scale-98 min-h-[48px]"
+                  className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] font-semibold text-sm shadow-sm transition-all active:scale-98 min-h-[48px]"
                 >
                   {isSavingItem ? (
                     <>

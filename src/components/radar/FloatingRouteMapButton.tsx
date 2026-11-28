@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, RefreshCw } from 'lucide-react';
+import { X, RefreshCw, MapPin } from 'lucide-react';
 import StoreRouteMap from './StoreRouteMap';
 import FlyerPageModal from '../common/FlyerPageModal';
 import type { NormalizedOffer, RouteOptimizationResponse } from '../../types/contracts';
@@ -123,18 +123,18 @@ export default function FloatingRouteMapButton({
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Lukk kart og butikkrute' : 'Åpne butikk-rute og kart'}
-            className="relative group w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 shadow-2xl flex items-center justify-center text-white ring-4 ring-slate-950 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            className="relative group w-14 h-14 rounded-full bg-[#4E6E58] shadow-floating flex items-center justify-center text-[#FFFDF9] ring-4 ring-[#FAF7F2] hover:bg-[#3F5B48] active:scale-95 transition-all cursor-pointer"
           >
             {isOpen ? (
-              <X className="w-6 h-6 text-white" />
+              <X className="w-6 h-6 text-[#FFFDF9]" />
             ) : (
               <div className="flex flex-col items-center justify-center">
-                <span className="text-2xl leading-none select-none">🗺️</span>
+                <MapPin className="w-6 h-6 text-[#FFFDF9]" />
               </div>
             )}
 
             {!isOpen && displaySavings > 0 && (
-              <span className="absolute -top-2 -left-2 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-slate-950 shadow-md whitespace-nowrap animate-pulse">
+              <span className="absolute -top-2 -left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F9ECE7] text-[#8F3F29] border border-[#E8CEC5] shadow-sm whitespace-nowrap">
                 Spar {Math.round(displaySavings)} kr
               </span>
             )}
@@ -147,22 +147,24 @@ export default function FloatingRouteMapButton({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center md:justify-end md:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-[#26221E]/35 backdrop-blur-sm flex items-end md:items-center justify-center md:justify-end md:p-6 animate-in fade-in duration-200"
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="w-full md:max-w-2xl bg-slate-900 border border-slate-800 rounded-t-3xl md:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-200"
+            className="w-full md:max-w-2xl bg-[#FAF7F2] border border-[#E6DFD3] rounded-t-3xl md:rounded-3xl shadow-floating max-h-[92vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/95 shrink-0">
+            <div className="p-4 border-b border-[#E6DFD3] flex items-center justify-between bg-[#FFFDF9] shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="text-2xl">🗺️</span>
+                <div className="w-9 h-9 rounded-xl bg-[#EBF1EC] text-[#4E6E58] border border-[#C9DEC9] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4 text-[#4E6E58]" />
+                </div>
                 <div>
-                  <h3 className="font-extrabold text-sm sm:text-base text-white">
+                  <h3 className="font-serif font-medium text-sm sm:text-base text-[#26221E]">
                     Butikk-rute & Lavpriskart
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#5C544B]">
                     Optimalisert rute for dine tilbud • {displaySavings > 0 ? `Spar ${Math.round(displaySavings)} kr` : 'Laveste pris'}
                   </p>
                 </div>
@@ -172,7 +174,7 @@ export default function FloatingRouteMapButton({
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Lukk kart (Esc)"
-                className="p-2 rounded-xl text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
+                className="p-2 rounded-xl text-[#5C544B] hover:text-[#26221E] bg-[#F2EDE4] hover:bg-[#EAE3D7] border border-[#E6DFD3] min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -187,9 +189,9 @@ export default function FloatingRouteMapButton({
                   onTravelModeChange={onTravelModeChange}
                 />
               ) : (
-                <div className="p-12 text-center text-slate-400 flex flex-col items-center justify-center space-y-3">
-                  <RefreshCw className="w-8 h-8 animate-spin text-emerald-500" />
-                  <p className="text-sm font-bold text-white">Laster og optimaliserer butikkrute...</p>
+                <div className="p-12 text-center text-[#5C544B] flex flex-col items-center justify-center space-y-3">
+                  <RefreshCw className="w-8 h-8 animate-spin text-[#4E6E58]" />
+                  <p className="text-sm font-medium text-[#26221E]">Laster og optimaliserer butikkrute...</p>
                 </div>
               )}
             </div>

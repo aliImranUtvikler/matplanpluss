@@ -46,7 +46,7 @@ import { saveUserDashboard, syncInventoryWithUserStock } from '../../services/db
 export function getShortDishName(title: string): string {
   const lower = title.toLowerCase();
 
-  // 1. Nøytrale & Tilbudsbaserte retter (ingen tvungne land!)
+  // 1. Nøytrale & Tilbudsbaserte retter
   if (lower.includes('jasminris') && lower.includes('tofu')) return 'Jasminris & Tofu';
   if (lower.includes('jasminris') && lower.includes('brokkoli')) return 'Jasminris & Brokkoli';
   if (lower.includes('høstgryte') || (lower.includes('potet') && lower.includes('rotmiks'))) return 'Potet & Rotmiks';
@@ -55,7 +55,7 @@ export function getShortDishName(title: string): string {
   if (lower.includes('hurtigpotet') || (lower.includes('potet') && lower.includes('bønner'))) return 'Potet & Bønner';
   if (lower.includes('jasminris') && lower.includes('gulrot')) return 'Jasminris & Gulrot';
 
-  // 2. Etniske stiler (KUN hvis eksplisitt nevnt i oppskriften)
+  // 2. Etniske stiler
   if (lower.includes('gochujang') || lower.includes('koreansk')) return 'Koreansk Tofu';
   if (lower.includes('dal') || (lower.includes('indisk') && lower.includes('linse'))) return 'Indisk Linse-Dal';
   if (lower.includes('fusilli') || lower.includes('pasta')) return 'Kremet Kikertpasta';
@@ -66,7 +66,7 @@ export function getShortDishName(title: string): string {
   if (lower.includes('shawarma')) return 'Shawarma Bowl';
   if (lower.includes('curry')) return 'Thai Curry';
 
-  // 3. Generell rensing for vilkårlige retter:
+  // 3. Generell rensing for vilkårlige retter
   let cleaned = title
     .replace(/med\s+.*$/i, '')
     .replace(/^kundeavis-(favoritt|kupp):\s*/i, '')
@@ -150,7 +150,7 @@ export default function MealPlanView({
   const [isStepsOpen, setIsStepsOpen] = useState<boolean>(false);
   const [swappingDay, setSwappingDay] = useState<boolean>(false);
 
-  // Henter effektivt inventar ved å flette base-inventar med userDashboard (ALDRI rå u-synket localStorage!)
+  // Henter effektivt inventar ved å flette base-inventar med userDashboard
   const getEffectiveInventory = async (): Promise<InventoryItem[]> => {
     let baseItems: InventoryItem[] = [];
     if (userDashboard?.customInventoryItems && Array.isArray(userDashboard.customInventoryItems) && userDashboard.customInventoryItems.length > 0) {
@@ -189,7 +189,7 @@ export default function MealPlanView({
     };
   };
 
-  // Bytt ut dagens rett med en alternativ nøytral/tilbudsbasert oppskrift uten å måtte velge land
+  // Bytt ut dagens rett med en alternativ nøytral/tilbudsbasert oppskrift
   const handleSwapCurrentDayRecipe = async () => {
     if (!mealPlanData?.days || !currentDay) return;
     setSwappingDay(true);
@@ -241,7 +241,7 @@ export default function MealPlanView({
         })
       );
     }
-    // Synk byttet oppskrift til sky/Supabase for innlogget bruker så Mac og iPhone er 100% like!
+    // Synk byttet oppskrift til Supabase
     if (currentUser?.id) {
       saveUserDashboard(currentUser.id, {
         email: currentUser.email,
@@ -257,7 +257,7 @@ export default function MealPlanView({
     setLoading(true);
     setError(null);
 
-    // 0. Sjekk om sky-dashboardet har en customMealPlan – da skal den alltid prioriteres og synkroniseres med inventoryStockMap!
+    // 0. Sjekk om sky-dashboardet har en customMealPlan
     if (userDashboard?.customMealPlan?.days && userDashboard.customMealPlan.days.length > 0) {
       const synchedPlan = applyStockMapToPlan(userDashboard.customMealPlan, userDashboard.inventoryStockMap);
       setMealPlanData(synchedPlan);
@@ -286,7 +286,6 @@ export default function MealPlanView({
           if (typeof window !== 'undefined') {
             localStorage.setItem('user_mealplan', JSON.stringify(scaled));
           }
-          // Lagre den genererte ukeplanen i Supabase sky for innlogget bruker så både Mac og iPhone ser samme plan umiddelbart!
           if (currentUser?.id) {
             saveUserDashboard(currentUser.id, {
               email: currentUser.email,
@@ -372,16 +371,16 @@ export default function MealPlanView({
     ).length;
   }, [currentDay, weeklyOffersState]);
 
-  // Tekstlig oppsummering for den diskrete statuspillen for Kokkens Modus
+  // Rolig tekstlig oppsummering for Kokkens Modus
   const chefModeSummaryText = useMemo(() => {
-    if (!chefModes) return 'Standard kokk';
+    if (!chefModes) return 'Standard meny';
     const parts: string[] = [];
-    if (chefModes.focusOffers) parts.push('🏷️ 100% Tilbud');
-    if (chefModes.prioritizePantry) parts.push('🥫 Tøm skap');
-    if (chefModes.quickMealsOnly) parts.push('⚡ Rask (20m)');
+    if (chefModes.focusOffers) parts.push('100% Tilbud');
+    if (chefModes.prioritizePantry) parts.push('Tøm skapet');
+    if (chefModes.quickMealsOnly) parts.push('Rask (20 min)');
     if (chefModes.enableCuisineFilter && chefModes.selectedCuisines?.length > 0) {
       if (chefModes.selectedCuisines.length === 5) {
-        parts.push('🌏 Alle stiler');
+        parts.push('Alle stiler');
       } else {
         const styleNames = chefModes.selectedCuisines.map((s) => {
           if (s === 'ASIATISK') return 'Asiatisk';
@@ -391,281 +390,268 @@ export default function MealPlanView({
           if (s === 'LATIN_AMERIKANSK') return 'Latin';
           return s;
         });
-        parts.push(`🌏 ${styleNames.join(', ')}`);
+        parts.push(styleNames.join(', '));
       }
     } else {
-      parts.push('🌍 Nøytral meny');
+      parts.push('Nøytral meny');
     }
     if (chefModes.enableCustomNotes && chefModes.customNotes) {
-      parts.push('✍️ Eget ønske');
+      parts.push('Eget ønske');
     }
-    return parts.length > 0 ? parts.join(' • ') : 'Standard kokk';
+    return parts.length > 0 ? parts.join(' · ') : 'Standard meny';
   }, [chefModes]);
 
   const firstName = currentUser?.givenName || currentUser?.name?.split(' ')[0] || 'der';
 
   return (
     <div className={`space-y-4 max-w-4xl mx-auto ${className}`}>
-      {/* 1. ROLIG VELKOMSTHILSEN MED KOMPAKT MAKRO & MODUS-STATUS PÅ VENSTRE SIDE */}
+      {/* 1. ROLIG VELKOMSTHILSEN MED KOMPAKT MAKRO & MODUS-STATUS */}
       <div className="pb-1">
-        <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-          Hei {firstName} 👋
+        <h2 className="text-2xl sm:text-[26px] font-serif font-medium text-[#26221E] tracking-tight">
+          Hei {firstName}
         </h2>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 mt-1">
-          <span className="font-semibold text-slate-300">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5C544B] mt-1 tabular-nums">
+          <span className="font-semibold text-[#26221E]">
             {macroTargets.minProteinGrams}–{macroTargets.maxProteinGrams}g prot
           </span>
-          <span className="text-slate-600">·</span>
+          <span className="text-[#D4CBB9]">·</span>
           <span>Maks {macroTargets.maxKcal} kcal</span>
-          <span className="text-slate-600">·</span>
+          <span className="text-[#D4CBB9]">·</span>
           <span>{macroTargets.servings} pers</span>
-          <span className="text-slate-600">·</span>
-          <span className="text-emerald-400 font-medium">{chefModeSummaryText}</span>
+          <span className="text-[#D4CBB9]">·</span>
+          <span className="text-[#4E6E58] font-medium">{chefModeSummaryText}</span>
           <button
             type="button"
             onClick={onNavigateToPreferences}
-            className="p-1 text-slate-400 hover:text-white transition-colors ml-0.5 inline-flex items-center"
+            className="p-1 text-[#665D53] hover:text-[#26221E] transition-colors ml-0.5 inline-flex items-center"
             title="Endre makromål og kokkens modus i Preferanser"
           >
-            <span className="text-xs">⚙️</span>
+            <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* 2. HORISONTAL UKEVELGER: TITTEL I BOKS, UKEDAG DISKRET UNDER */}
+      {/* 2. HORISONTAL UKEVELGER: UKEDAGEN ØVERST, RETTENS KORTNAVN SOM MYK UNDERTEKST */}
       {mealPlanData && (
-        <div className="flex items-start gap-2.5 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pt-2">
+        <div className="flex items-stretch gap-2 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pt-1">
           {mealPlanData.days.map((day) => {
             const isSelected = selectedDayNumber === day.dayNumber;
             return (
-              <div key={day.dayNumber} className="flex-1 min-w-[100px] sm:min-w-[125px] flex flex-col items-center">
-                {/* Myk boks: Kun rettens tittel */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedDayNumber(day.dayNumber);
-                    setIsIngredientsOpen(false);
-                    setIsStepsOpen(false);
-                  }}
-                  className={`w-full p-3 rounded-2xl text-center transition-all min-h-[58px] flex items-center justify-center ${
-                    isSelected
-                      ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/40 ring-1 ring-emerald-400/50'
-                      : 'bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 ring-1 ring-white/[0.05]'
-                  }`}
-                  title={day.title}
-                >
-                  <span className="text-xs font-bold leading-snug line-clamp-2">
-                    {getShortDishName(day.title)}
-                  </span>
-                </button>
-
-                {/* Diskret ukedag UNDER boksen på utsiden */}
-                <div className="mt-1.5 flex flex-col items-center">
-                  <span
-                    className={`text-[11px] tracking-wide transition-colors ${
-                      isSelected ? 'text-emerald-400 font-bold' : 'text-slate-500 font-medium'
-                    }`}
-                  >
-                    {day.dayName}
-                  </span>
-                  {isSelected && (
-                    <span className="w-1 h-1 rounded-full bg-emerald-400 mt-0.5" />
-                  )}
-                </div>
-              </div>
+              <button
+                key={day.dayNumber}
+                type="button"
+                onClick={() => {
+                  setSelectedDayNumber(day.dayNumber);
+                  setIsIngredientsOpen(false);
+                  setIsStepsOpen(false);
+                }}
+                className={`flex-1 min-w-[105px] sm:min-w-[125px] p-2.5 sm:p-3 rounded-2xl text-center transition-all min-h-[64px] flex flex-col items-center justify-center border ${
+                  isSelected
+                    ? 'bg-[#4E6E58] text-[#FFFDF9] border-[#4E6E58] shadow-sm'
+                    : 'bg-[#F2EDE4]/80 hover:bg-[#EAE3D7] text-[#5C544B] border-[#E6DFD3]'
+                }`}
+              >
+                <span className={`text-xs font-bold tracking-wide uppercase ${isSelected ? 'text-[#FFFDF9]' : 'text-[#26221E]'}`}>
+                  {day.dayName}
+                </span>
+                <span className={`text-[11px] leading-snug line-clamp-1 mt-0.5 ${isSelected ? 'text-[#EBF1EC]' : 'text-[#665D53]'}`}>
+                  {getShortDishName(day.title)}
+                </span>
+              </button>
             );
           })}
         </div>
       )}
 
-      {/* 3. HERO-KORT FOR DAGENS MIDDAG (Soft & Borderless, flat på mobil) */}
+      {/* 3. HERO-KORT FOR DAGENS MIDDAG (Rent og elegant) */}
       {loading ? (
-        <div className="bg-white/[0.02] ring-1 ring-white/[0.05] rounded-3xl p-12 text-center text-slate-400 flex flex-col items-center justify-center min-h-[260px]">
-          <RefreshCw className="w-7 h-7 animate-spin text-emerald-500 mb-2" />
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-12 text-center text-[#5C544B] flex flex-col items-center justify-center min-h-[260px] shadow-soft-card">
+          <RefreshCw className="w-7 h-7 animate-spin text-[#4E6E58] mb-2" />
           <p className="text-xs">Laster meny...</p>
         </div>
       ) : currentDay ? (
-        <div className="bg-transparent sm:bg-slate-900/50 backdrop-blur-none sm:backdrop-blur-sm ring-0 sm:ring-1 sm:ring-white/[0.06] shadow-none sm:shadow-xl sm:shadow-black/25 rounded-none sm:rounded-3xl p-0 sm:p-7 space-y-4">
+        <div className="bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] shadow-none sm:shadow-soft-card rounded-none sm:rounded-3xl p-0 sm:p-7 space-y-4">
+          {/* Rettens fulle tittel ØVERST */}
+          <h3 className="font-serif text-[22px] sm:text-2xl font-medium text-[#26221E] leading-snug">
+            {currentDay.title}
+          </h3>
+
           {/* Slank metadata-linje med prikker og Bytt oppskrift-knapp */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-              <span className="font-semibold text-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6DFD3]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C544B]">
+              <span className="font-medium text-[#26221E]">
                 {currentDay.cuisine?.toLowerCase().includes('nøytral')
-                  ? '🌍 Nøytral (Stats & Tilbud)'
+                  ? 'Nøytral (Stats & Tilbud)'
                   : currentDay.cuisine}
               </span>
-              <span className="text-slate-600">·</span>
+              <span className="text-[#D4CBB9]">·</span>
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <Clock className="w-3.5 h-3.5 text-[#665D53]" />
                 {currentDay.prepTimeMinutes} min
               </span>
-              <span className="text-slate-600">·</span>
-              <span className="text-slate-300">
+              <span className="text-[#D4CBB9]">·</span>
+              <span>
                 Karbobase:{' '}
-                <span className="text-amber-300 font-medium">
+                <span className="font-medium text-[#26221E]">
                   {currentDay.carbBase.name} ({currentDay.carbBase.dryWeightGramsPerPerson}g)
                 </span>
               </span>
               {currentDayOfferCount > 0 && (
                 <>
-                  <span className="text-slate-600">·</span>
-                  <span className="text-amber-400 font-medium">🏷️ {currentDayOfferCount} på tilbud</span>
+                  <span className="text-[#D4CBB9]">·</span>
+                  <span className="text-[#8F3F29] font-medium">{currentDayOfferCount} på tilbud</span>
                 </>
               )}
-              <span className="text-slate-600">·</span>
-              <span className="text-emerald-400 font-medium">Peanøttfri</span>
+              <span className="text-[#D4CBB9]">·</span>
+              <span className="text-[#36513F] font-medium">Peanøttfri</span>
             </div>
 
             <button
               type="button"
               onClick={handleSwapCurrentDayRecipe}
               disabled={swappingDay}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] active:bg-white/[0.12] text-xs font-semibold text-slate-300 hover:text-white ring-1 ring-white/[0.08] transition-all shrink-0 min-h-[36px]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F2EDE4] border border-[#E6DFD3] text-xs font-medium text-[#5C544B] hover:text-[#26221E] transition-all shrink-0 min-h-[36px]"
               title="Bytt ut denne oppskriften med en annen nøytral tilbudsrett"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${swappingDay ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#4E6E58] ${swappingDay ? 'animate-spin' : ''}`} />
               <span>Bytt oppskrift</span>
             </button>
           </div>
 
-          {/* Rettens fulle tittel */}
-          <h3 className="text-lg sm:text-xl font-black text-white tracking-tight leading-snug">
-            {currentDay.title}
-          </h3>
-
-          {/* ÅPEN TYPOGRAFISK MAKRORAD (Slutt på 3 inngjerdede bokser!) */}
+          {/* ÅPEN TYPOGRAFISK MAKRORAD */}
           <div className="flex items-center gap-4 sm:gap-6 py-1">
             <div className="text-left">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Protein</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#665D53] block">Protein</span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <span className="text-2xl sm:text-3xl font-bold text-[#26221E] tabular-nums tracking-tight">
                   {currentDay.macros.proteinGramsPerPerson}g
                 </span>
-                <span className="text-[11px] text-emerald-400 font-medium">per pers</span>
+                <span className="text-[11px] text-[#4E6E58] font-medium">per pers</span>
               </div>
             </div>
 
-            <div className="h-8 w-px bg-white/[0.08]" />
+            <div className="h-8 w-px bg-[#E6DFD3]" />
 
             <div className="text-left">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Kalorier</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#665D53] block">Kalorier</span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <span className="text-2xl sm:text-3xl font-bold text-[#26221E] tabular-nums tracking-tight">
                   {currentDay.macros.kcalPerPerson}
                 </span>
-                <span className="text-[11px] text-slate-400">kcal</span>
+                <span className="text-[11px] text-[#665D53]">kcal</span>
               </div>
             </div>
 
-            <div className="h-8 w-px bg-white/[0.08]" />
+            <div className="h-8 w-px bg-[#E6DFD3]" />
 
             <div className="text-left">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Planter</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#665D53] block">Planter</span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <span className="text-2xl sm:text-3xl font-bold text-[#26221E] tabular-nums tracking-tight">
                   {currentDay.macros.plantCount}
                 </span>
-                <span className="text-[11px] text-teal-400 font-medium">gut points</span>
+                <span className="text-[11px] text-[#36513F] font-medium">gut points</span>
               </div>
             </div>
           </div>
 
-          {/* KOMPAKT VENSTRESTILT HANDLELISTE-KNAPP (Slutt på den skrikende hel-oransje banneren!) */}
+          {/* KOMPAKT VENSTRESTILT HANDLELISTE-KNAPP */}
           {missingCount > 0 ? (
             <div className="pt-1">
               <button
                 type="button"
                 onClick={onNavigateToShopping}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25 transition-all text-xs font-bold active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F9ECE7] hover:bg-[#F3DFD7] text-[#8F3F29] border border-[#E8CEC5] transition-all text-xs font-semibold active:scale-[0.98]"
               >
-                <ShoppingCart className="w-4 h-4 text-amber-400" />
+                <ShoppingCart className="w-4 h-4 text-[#8F3F29]" />
                 <span>{missingCount} varer mangler</span>
-                <span className="text-amber-500">·</span>
-                <span className="flex items-center text-amber-200">
+                <span className="text-[#E8CEC5]">·</span>
+                <span className="flex items-center text-[#8F3F29]">
                   Se rute <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </span>
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium pt-1">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-[#36513F] font-medium pt-1">
+              <CheckCircle2 className="w-4 h-4 text-[#4E6E58] shrink-0" />
               <span>Alt du trenger er på lager i kjøkkenskapet</span>
             </div>
           )}
 
-          {/* Progressive disclosure: Myke trekkspill (flat og luftig på mobil) */}
-          <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+          {/* Progressive disclosure: Myke trekkspill (kortløst og luftig på mobil) */}
+          <div className="space-y-2 pt-2 border-t border-[#E6DFD3]">
             {/* Trekkspill 1: Ingredienser */}
-            <div className="rounded-none sm:rounded-2xl overflow-hidden bg-transparent sm:bg-white/[0.02] ring-0 sm:ring-1 sm:ring-white/[0.04]">
+            <div className="rounded-none sm:rounded-2xl overflow-hidden bg-transparent sm:bg-[#FAF7F2] border-0 sm:border sm:border-[#E6DFD3]">
               <button
                 type="button"
                 onClick={() => setIsIngredientsOpen(!isIngredientsOpen)}
-                className="w-full py-3 sm:p-3.5 flex items-center justify-between text-left text-xs font-bold text-white hover:bg-white/[0.02] transition-colors border-b border-white/[0.06]"
+                className="w-full py-3 sm:p-3.5 flex items-center justify-between text-left text-xs font-semibold text-[#26221E] hover:bg-[#F2EDE4]/50 transition-colors border-b border-[#E6DFD3]"
               >
                 <div className="flex items-center gap-2">
-                  <ChefHat className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <ChefHat className="w-4 h-4 text-[#4E6E58] shrink-0" />
                   <span>Ingredienser ({currentDay.ingredients.length})</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-400 font-normal shrink-0">
+                <div className="flex items-center gap-2 text-xs text-[#665D53] font-normal shrink-0">
                   <span>
                     {currentDay.ingredients.filter((i) => i.inStock).length} i skapet · {missingCount} kjøpes
                   </span>
                   {isIngredientsOpen ? (
-                    <ChevronUp className="w-4 h-4 text-slate-400" />
+                    <ChevronUp className="w-4 h-4 text-[#665D53]" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                    <ChevronDown className="w-4 h-4 text-[#665D53]" />
                   )}
                 </div>
               </button>
 
-              {/* Flat, luftig ingrediensliste (INGEN boks-i-boks klemning) */}
+              {/* Flat, luftig ingrediensliste */}
               {isIngredientsOpen && (
-                <div className="py-1 sm:p-3.5 divide-y divide-white/[0.06]">
+                <div className="py-1 sm:p-3.5 divide-y divide-[#E6DFD3]">
                   {currentDay.ingredients.map((ing, idx) => {
                     const matchingOffers = findMatchingOffersForIngredientName(ing.name, weeklyOffersState, 1);
                     const bestOffer = matchingOffers[0];
+                    const chainBadge = bestOffer ? getStoreChainBadgeStyle(bestOffer.chain) : null;
 
                     return (
                       <div
                         key={idx}
                         className="py-2.5 px-0 flex items-center justify-between gap-2 text-xs"
                       >
-                        {/* Venstre: Ikon + Navn + Mengde (INGEN avkapping) */}
+                        {/* Venstre: Ikon + Navn + Mengde */}
                         <div className="flex items-center gap-2 min-w-0 flex-1">
                           {ing.inStock ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-[#4E6E58] shrink-0" />
                           ) : (
-                            <ShoppingCart className="w-4 h-4 text-amber-400 shrink-0" />
+                            <ShoppingCart className="w-4 h-4 text-[#A64E36] shrink-0" />
                           )}
                           <div className="flex items-baseline gap-1.5 min-w-0">
-                            <span className="font-bold text-white truncate sm:overflow-visible">
+                            <span className="font-semibold text-[#26221E] truncate sm:overflow-visible">
                               {ing.name}
                             </span>
-                            <span className="text-[11px] text-slate-400 shrink-0">
+                            <span className="text-[11px] text-[#665D53] shrink-0 tabular-nums">
                               · {ing.amountGrams}g
                             </span>
                           </div>
                         </div>
 
-                        {/* Høyre: Tilbuds-badge + Status (kompakt) */}
+                        {/* Høyre: Tilbuds-badge + Status */}
                         <div className="flex items-center gap-1.5 shrink-0">
-                          {bestOffer && (
+                          {bestOffer && chainBadge && (
                             <button
                               type="button"
                               onClick={() => setSelectedFlyerOffer(bestOffer)}
-                              className="px-2 py-0.5 rounded-lg text-[10px] font-black border flex items-center gap-1 bg-amber-950/60 text-amber-300 border-amber-700/60 hover:bg-amber-900/60 transition-all cursor-pointer"
+                              className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold border flex items-center gap-1 transition-all cursor-pointer ${chainBadge.badgeClass}`}
                               title="Vis i kundeavis"
                             >
-                              <span>🏷️ {bestOffer.chain.replace('_', ' ')} {bestOffer.offerPrice},-</span>
+                              <span>{chainBadge.label} {bestOffer.offerPrice},-</span>
                             </button>
                           )}
 
                           <span
-                            className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
                               ing.inStock
-                                ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/60'
-                                : 'bg-amber-950/80 text-amber-400 border border-amber-800/60'
+                                ? 'bg-[#EBF1EC] text-[#36513F] border-[#C9DEC9]'
+                                : 'bg-[#F9ECE7] text-[#8F3F29] border-[#E8CEC5]'
                             }`}
                           >
                             {ing.inStock ? 'På lager' : 'Kjøp'}
@@ -678,32 +664,32 @@ export default function MealPlanView({
               )}
             </div>
 
-            {/* Trekkspill 2: Steg-for-steg kokkesteg (flat på mobil) */}
-            <div className="rounded-none sm:rounded-2xl overflow-hidden bg-transparent sm:bg-white/[0.02] ring-0 sm:ring-1 sm:ring-white/[0.04]">
+            {/* Trekkspill 2: Steg-for-steg tilberedning */}
+            <div className="rounded-none sm:rounded-2xl overflow-hidden bg-transparent sm:bg-[#FAF7F2] border-0 sm:border sm:border-[#E6DFD3]">
               <button
                 type="button"
                 onClick={() => setIsStepsOpen(!isStepsOpen)}
-                className="w-full py-3 sm:p-3.5 flex items-center justify-between text-left text-xs font-bold text-white hover:bg-white/[0.02] transition-colors border-b border-white/[0.06]"
+                className="w-full py-3 sm:p-3.5 flex items-center justify-between text-left text-xs font-semibold text-[#26221E] hover:bg-[#F2EDE4]/50 transition-colors border-b border-[#E6DFD3]"
               >
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Clock className="w-4 h-4 text-[#4E6E58] shrink-0" />
                   <span>Steg-for-steg tilberedning ({currentDay.steps.length} steg)</span>
                 </div>
                 {isStepsOpen ? (
-                  <ChevronUp className="w-4 h-4 text-slate-400" />
+                  <ChevronUp className="w-4 h-4 text-[#665D53]" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-slate-400" />
+                  <ChevronDown className="w-4 h-4 text-[#665D53]" />
                 )}
               </button>
 
               {isStepsOpen && (
-                <div className="py-2 sm:p-3.5 space-y-2 divide-y divide-white/[0.04]">
+                <div className="py-2 sm:p-3.5 space-y-2 divide-y divide-[#E6DFD3]">
                   {currentDay.steps.map((step, idx) => (
                     <div
                       key={idx}
-                      className="pt-2 first:pt-0 flex items-start gap-2.5 text-xs leading-relaxed text-slate-200"
+                      className="pt-2 first:pt-0 flex items-start gap-2.5 text-xs leading-relaxed text-[#5C544B]"
                     >
-                      <span className="w-5 h-5 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0 text-[10px] mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-[#4E6E58] text-[#FFFDF9] font-semibold flex items-center justify-center shrink-0 text-[10px] mt-0.5 tabular-nums">
                         {idx + 1}
                       </span>
                       <span>{step}</span>
@@ -716,7 +702,7 @@ export default function MealPlanView({
         </div>
       ) : null}
 
-      {/* 5. Kundeavis-side Modal (Lightbox for å validere at tilbudet faktisk finnes) */}
+      {/* 4. Kundeavis-side Modal */}
       <FlyerPageModal
         offer={selectedFlyerOffer}
         onClose={() => setSelectedFlyerOffer(null)}

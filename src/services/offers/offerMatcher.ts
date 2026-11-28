@@ -351,66 +351,66 @@ export function getStoreChainBadgeStyle(chain: StoreChain): {
   switch (chain) {
     case 'KIWI':
       return {
-        bg: 'bg-emerald-500/15',
-        text: 'text-emerald-400',
-        border: 'border-emerald-500/40',
-        badgeClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-600/60 hover:bg-emerald-900/80',
+        bg: 'bg-[#EAF2EC]',
+        text: 'text-[#2F523A]',
+        border: 'border-[#C9DEC9]',
+        badgeClass: 'bg-[#EAF2EC] text-[#2F523A] border-[#C9DEC9] hover:bg-[#DDEADF]',
         label: shortName
       };
     case 'COOP_EXTRA':
       return {
-        bg: 'bg-orange-500/15',
-        text: 'text-orange-400',
-        border: 'border-orange-500/40',
-        badgeClass: 'bg-orange-950/80 text-orange-300 border-orange-600/60 hover:bg-orange-900/80',
+        bg: 'bg-[#FBF0EC]',
+        text: 'text-[#8F3F29]',
+        border: 'border-[#ECCBC0]',
+        badgeClass: 'bg-[#FBF0EC] text-[#8F3F29] border-[#ECCBC0] hover:bg-[#F6E2DA]',
         label: shortName
       };
     case 'REMA_1000':
       return {
-        bg: 'bg-blue-500/15',
-        text: 'text-blue-400',
-        border: 'border-blue-500/40',
-        badgeClass: 'bg-blue-950/80 text-blue-300 border-blue-600/60 hover:bg-blue-900/80',
+        bg: 'bg-[#EDF2F7]',
+        text: 'text-[#2B4C6F]',
+        border: 'border-[#CBD8E6]',
+        badgeClass: 'bg-[#EDF2F7] text-[#2B4C6F] border-[#CBD8E6] hover:bg-[#DFEAF3]',
         label: shortName
       };
     case 'MENY':
       return {
-        bg: 'bg-rose-500/15',
-        text: 'text-rose-400',
-        border: 'border-rose-500/40',
-        badgeClass: 'bg-rose-950/80 text-rose-300 border-rose-600/60 hover:bg-rose-900/80',
+        bg: 'bg-[#F9EDF0]',
+        text: 'text-[#7D3547]',
+        border: 'border-[#E7C6CE]',
+        badgeClass: 'bg-[#F9EDF0] text-[#7D3547] border-[#E7C6CE] hover:bg-[#F3DEE3]',
         label: shortName
       };
     case 'SPAR':
       return {
-        bg: 'bg-red-500/15',
-        text: 'text-red-400',
-        border: 'border-red-500/40',
-        badgeClass: 'bg-red-950/80 text-red-300 border-red-600/60 hover:bg-red-900/80',
+        bg: 'bg-[#FBEFEE]',
+        text: 'text-[#8A3333]',
+        border: 'border-[#E8C5C5]',
+        badgeClass: 'bg-[#FBEFEE] text-[#8A3333] border-[#E8C5C5] hover:bg-[#F5E0DF]',
         label: shortName
       };
     case 'JOKER':
       return {
-        bg: 'bg-amber-500/15',
-        text: 'text-amber-400',
-        border: 'border-amber-500/40',
-        badgeClass: 'bg-amber-950/80 text-amber-300 border-amber-600/60 hover:bg-amber-900/80',
+        bg: 'bg-[#EAF4F6]',
+        text: 'text-[#295A66]',
+        border: 'border-[#C5DFE5]',
+        badgeClass: 'bg-[#EAF4F6] text-[#295A66] border-[#C5DFE5] hover:bg-[#DCECEF]',
         label: shortName
       };
     case 'ODA':
       return {
-        bg: 'bg-yellow-500/15',
-        text: 'text-yellow-400',
-        border: 'border-yellow-500/40',
-        badgeClass: 'bg-yellow-950/80 text-yellow-300 border-yellow-600/60 hover:bg-yellow-900/80',
+        bg: 'bg-[#FAF3E6]',
+        text: 'text-[#7A5622]',
+        border: 'border-[#E8D6B5]',
+        badgeClass: 'bg-[#FAF3E6] text-[#7A5622] border-[#E8D6B5] hover:bg-[#F4E8D2]',
         label: shortName
       };
     default:
       return {
-        bg: 'bg-slate-800',
-        text: 'text-slate-300',
-        border: 'border-slate-700',
-        badgeClass: 'bg-slate-800 text-slate-300 border-slate-700',
+        bg: 'bg-[#F2EDE4]',
+        text: 'text-[#5C544B]',
+        border: 'border-[#E6DFD3]',
+        badgeClass: 'bg-[#F2EDE4] text-[#5C544B] border-[#E6DFD3]',
         label: shortName
       };
   }
