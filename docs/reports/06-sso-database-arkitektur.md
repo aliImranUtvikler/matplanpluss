@@ -410,3 +410,44 @@ Route (app)                                 Size  First Load JS
 
 ### Konklusjon
 Løsningen eliminerer behovet for hemmelige servernøkler på GitHub Pages, sikrer full personvernisolasjon med PostgreSQL Row-Level Security, støtter sømløs deling med partner via Felles Husstand («Single Source of Truth»), og gir brukeren 0 ms responstid ved hjelp av navneroms-isolert browser-lagring og sanntids BroadcastChannel-synkronisering.
+
+---
+
+## 10. Rotårsaksanalyse av «Synk-feil» mot Live Supabase & Produksjonsfiks
+
+### 10.1 Den eksakte årsaken til `Synk-feil` etter commit `81ac399`
+Under testing mot det live Supabase-prosjektet (`https://gjywizcxmnbqgfyttujm.supabase.co`) oppsto feilen `Synk-feil` i brukergrensesnittet. Vår grundige tekniske etterforskning avdekket to sammenfallende rotårsaker:
+
+1. **Skjemamismatch mot PostgREST (HTTP 400 `PGRST204`):**
+   - Den eksisterende tabellen `public.user_dashboards` i Supabase var opprettet med nøyaktig 3 kolonner: `user_id` (TEXT PK), `payload` (JSONB), og `updated_at` (TIMESTAMPTZ).
+   - Tidligere klientkode forsøkte å spørre `select=user_id,household_id,payload,updated_at` eller sende `{ household_id: ... }` direkte i POST body til `/rest/v1/user_dashboards`.
+   - PostgREST avviste spørringen umiddelbart med:
+     ```json
+     {"code":"PGRST204","details":null,"hint":null,"message":"Could not find the 'household_id' column of 'user_dashboards' in the schema cache"}
+     ```
+2. **Ugyldig Authorization Header (HTTP 401 `JWSError`):**
+   - Dersom en anon-nøkkel ble sendt som `Authorization: Bearer <anonKey>` og nøkkelen inneholdt anførselstegn, whitespace eller et nytt nøkkelformat (`sb_publishable_...`), avviste PostgREST forespørselen med HTTP 401 fordi den forventet en standard 3-delt base64 JWT i Authorization headeren.
+
+### 10.2 Den implementerte løsningen
+1. **Streng 3-kolonners kompatibilitet (`src/services/db/userDatabaseService.ts`):**
+   - Alle felter knyttet til husstand og partnerdeling (`linkedHouseholdId`, `household`, `memberEmails`) pakkes og lagres nå 100 % inni `payload: JSONB`.
+   - Alle REST-kall mot Supabase bruker eksplisitt `select=user_id,payload,updated_at` og sender kun de tre gyldige kolonnene i POST body:
+     ```ts
+     {
+       user_id: canonicalUserId,
+       updated_at: updated.updatedAt,
+       payload: updated
+     }
+     ```
+2. **Sikker Token-Validering (`buildSupabaseHeaders`):**
+   - Vi la til hjelpefunksjonen `isJwtToken(token)` som verifiserer at tokenet har tre deler adskilt med punktum (`part1.part2.part3`) før det legges inn i `Authorization: Bearer`.
+   - Anon-nøkkelen sendes alltid som `apikey: <anonKey>`.
+3. **Eget isolert startskap for nye Google SSO-brukere:**
+   - For nye brukere som ikke er demo-kontoer, initialiseres databasen med `inventoryStockMap: {}`, `customInventoryItems: []`, og `inventoryInitialized: true`.
+   - Kjøkkenskapet viser et stilrent tomt state-kort i Nordisk Salvie & Alabaster-stil med mulighet for å legge til egne varer eller fylle inn forslag til basisvarer med ett klikk.
+4. **100 % felles samboer-database via 6-sifret kode (`HUS-XXXX`):**
+   - Brukere kan generere en unik 6-sifret invitasjonskode (`createHouseholdInviteInCloud`).
+   - Samboeren taster inn koden under Partnerdeling og kobles automatisk til samme `household_id`.
+   - Begge parter deler samme kjøkkenskap, oppskrifter/ukeplan, makromål, kokkemodus, hjemmeadresse og handleliste-avkryssinger.
+5. **Safari iOS Wakeup (`visibilitychange`):**
+   - For å løse at iOS Safari pauser `setInterval` i bakgrunnen, lytter `page.tsx` nå på `document.visibilitychange` strupet til maks 1 gang per 10 sekunder. Når brukeren åpner iPhone, trigges umiddelbar synk mot Supabase sky.

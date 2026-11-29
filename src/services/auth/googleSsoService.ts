@@ -40,6 +40,10 @@ export interface AuthSession {
   idToken?: string;
   /** Epoch millisekunder da sesjonen utløper */
   expiresAt: number;
+  /** Supabase JWT access token vekslet fra Google ID token (hvis GoTrue er aktivert) */
+  supabaseAccessToken?: string;
+  /** Supabase refresh token */
+  supabaseRefreshToken?: string;
 }
 
 export interface GoogleJwtPayload {
@@ -420,7 +424,78 @@ export function signInWithGoogleCredential(jwtCredential: string): AuthSession {
 
   persistSessionToStorage(session);
   notifyAuthSubscribers(session);
+
+  // Asynkront forsøk på å veksle Google ID-token mot Supabase GoTrue access_token
+  exchangeGoogleIdTokenWithSupabase(jwtCredential)
+    .then((tokens) => {
+      if (tokens.accessToken) {
+        session.supabaseAccessToken = tokens.accessToken;
+        session.supabaseRefreshToken = tokens.refreshToken;
+        persistSessionToStorage(session);
+        notifyAuthSubscribers(session);
+      }
+    })
+    .catch(() => {});
+
   return session;
+}
+
+/**
+ * Henter Supabase Auth access_token dersom brukeren er logget inn og tokenet er vekslet.
+ */
+export function getSupabaseAuthToken(): string | undefined {
+  const session = getCurrentAuthSession();
+  return session?.supabaseAccessToken;
+}
+
+/**
+ * Forsøker å veksle et Google ID-token inn mot Supabase GoTrue
+ * (POST ${SUPABASE_URL}/auth/v1/token?grant_type=id_token).
+ * Faller trygt tilbake uten feil dersom Supabase URL/nøkkel eller Google Provider ennå ikke er konfigurert.
+ */
+export async function exchangeGoogleIdTokenWithSupabase(googleIdToken: string): Promise<{
+  accessToken?: string;
+  refreshToken?: string;
+  userId?: string;
+  error?: string;
+}> {
+  if (typeof window === 'undefined' || !googleIdToken) return {};
+
+  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://gjywizcxmnbqgfyttujm.supabase.co').replace(/\/$/, '');
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !anonKey) {
+    return {};
+  }
+
+  try {
+    const res = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=id_token`, {
+      method: 'POST',
+      headers: {
+        apikey: anonKey,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        provider: 'google',
+        id_token: googleIdToken
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data.access_token) {
+        return {
+          accessToken: data.access_token,
+          refreshToken: data.refresh_token,
+          userId: data.user?.id
+        };
+      }
+    }
+  } catch (err) {
+    console.warn('[GoogleSSO] Supabase GoTrue exchange feilet (dual-mode fortsetter med anonKey):', err);
+  }
+
+  return {};
 }
 
 /**

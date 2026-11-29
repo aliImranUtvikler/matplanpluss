@@ -51,19 +51,25 @@ import type {
 import {
   DEMO_GOOGLE_ACCOUNTS,
   signOutGoogleSession,
-  switchDemoAccount
+  switchDemoAccount,
+  isDemoAccount
 } from '../../services/auth/googleSsoService';
 import type {
   UserDashboardData,
   UserDashboardLocation,
-  UserDashboardHouseholdInfo
+  UserDashboardHouseholdInfo,
+  CloudSyncStatus
 } from '../../services/db/userDatabaseService';
 import {
   saveUserDashboard,
   linkAccountsToHousehold,
   linkAlexAndLunaHousehold,
   unlinkAccountFromHousehold,
-  getHouseholdStatusForUser
+  getHouseholdStatusForUser,
+  createHouseholdInviteInCloud,
+  joinHouseholdByCodeOrEmail,
+  leaveHousehold,
+  getCloudSyncStatus
 } from '../../services/db/userDatabaseService';
 import type {
   ChefModePreferences,
@@ -151,6 +157,22 @@ export default function PreferencesAdminView({
   const [householdLoading, setHouseholdLoading] = useState<boolean>(false);
   const [householdMessage, setHouseholdMessage] = useState<{ text: string; isError?: boolean } | null>(null);
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
+  const [createdInviteCode, setCreatedInviteCode] = useState<string | null>(null);
+  const [cloudSync, setCloudSync] = useState<CloudSyncStatus>(getCloudSyncStatus());
+  const [showDemoPartners, setShowDemoPartners] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    const handleSyncStatus = (e: Event) => {
+      const custom = e as CustomEvent<CloudSyncStatus>;
+      if (custom.detail) {
+        setCloudSync(custom.detail);
+      }
+    };
+    if (typeof window !== 'undefined') {
+      window.addEventListener('matplan-sync-status', handleSyncStatus);
+      return () => window.removeEventListener('matplan-sync-status', handleSyncStatus);
+    }
+  }, []);
 
   const [saving, setSaving] = useState<boolean>(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -311,6 +333,27 @@ export default function PreferencesAdminView({
     }
   };
 
+  // Generer 6-sifret samboer-kode for 100 % felles database
+  const handleGenerateInviteCode = async () => {
+    setHouseholdLoading(true);
+    setHouseholdMessage(null);
+    try {
+      const res = await createHouseholdInviteInCloud(currentUser.id, currentUser.email);
+      setCreatedInviteCode(res.inviteCode);
+      onDashboardUpdated(res.sharedDashboard);
+      setHouseholdMessage({
+        text: `Koden ${res.inviteCode} er klar! Del den med samboeren din for 100 % felles database.`
+      });
+    } catch (err) {
+      setHouseholdMessage({
+        text: 'Kunne ikke generere samboer-kode: ' + (err instanceof Error ? err.message : String(err)),
+        isError: true
+      });
+    } finally {
+      setHouseholdLoading(false);
+    }
+  };
+
   // 1-klikks partner-demo binding: Alex & Luna
   const handleLinkAlexLunaDemo = async () => {
     setHouseholdLoading(true);
@@ -332,20 +375,20 @@ export default function PreferencesAdminView({
     }
   };
 
-  // Koble til partner via e-post eller invitasjonskode
+  // Koble til partner via e-post eller 6-sifret invitasjonskode
   const handleLinkPartner = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!partnerInput.trim()) {
-      setHouseholdMessage({ text: 'Vennligst oppgi partnerens Google-epost eller invitasjonskode', isError: true });
+      setHouseholdMessage({ text: 'Vennligst oppgi samboerens 6-sifrede kode (f.eks. HUS-XXXX) eller epost', isError: true });
       return;
     }
     setHouseholdLoading(true);
     setHouseholdMessage(null);
     try {
-      const updated = await linkAccountsToHousehold(currentUser.id, currentUser.email, partnerInput.trim());
+      const updated = await joinHouseholdByCodeOrEmail(currentUser.id, currentUser.email, partnerInput.trim());
       onDashboardUpdated(updated);
       setPartnerInput('');
-      setHouseholdMessage({ text: `🎉 Husstand tilkoblet! Du deler nå profil med ${partnerInput.trim()} i sanntid.` });
+      setHouseholdMessage({ text: `🎉 Felles database tilkoblet! Du og din samboer deler nå alt 100 % i sanntid.` });
       setTimeout(() => setHouseholdMessage(null), 5000);
     } catch (err) {
       setHouseholdMessage({
@@ -359,13 +402,14 @@ export default function PreferencesAdminView({
 
   // Koble fra felles husstand
   const handleUnlinkHousehold = async () => {
-    if (!confirm('Er du sikker på at du vil koble fra felles husstand? Du vil få din egen separate profil.')) return;
+    if (!confirm('Er du sikker på at du vil forlate felles samboer-database? Du vil få din egen separate og private profil.')) return;
     setHouseholdLoading(true);
     setHouseholdMessage(null);
     try {
-      const updated = await unlinkAccountFromHousehold(currentUser.id, currentUser.email);
+      const updated = await leaveHousehold(currentUser.id, currentUser.email);
       onDashboardUpdated(updated);
-      setHouseholdMessage({ text: 'Kontoen er nå koblet fra husstanden og har sin egen profil.' });
+      setCreatedInviteCode(null);
+      setHouseholdMessage({ text: 'Du har nå forlatt felles database og har din egen private profil.' });
       setTimeout(() => setHouseholdMessage(null), 4000);
     } catch (err) {
       setHouseholdMessage({
@@ -635,16 +679,18 @@ export default function PreferencesAdminView({
 
           {dashboard.household ? (
             <div className="space-y-3">
-              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#DFD0DC] space-y-2.5">
+              {/* Status Badge: Felles samboer-database */}
+              <div className="p-3.5 rounded-2xl bg-[#F3EDF2] border border-[#DFD0DC] space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#7A5C75] block">
-                      Aktiv Husstand
+                      Status
                     </span>
-                    <h4 className="text-sm font-bold text-[#26221E]">{dashboard.household.name}</h4>
+                    <h4 className="text-sm font-bold text-[#5E445A]">Felles samboer-database – alt er felles</h4>
+                    <p className="text-xs text-[#5C544B] mt-0.5">{dashboard.household.name}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF9] border border-[#E6DFD3] text-xs font-mono font-bold text-[#5E445A]">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF9] border border-[#DFD0DC] text-xs font-mono font-bold text-[#5E445A]">
                       {dashboard.household.inviteCode}
                     </span>
                     <button
@@ -658,23 +704,26 @@ export default function PreferencesAdminView({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {dashboard.household.memberEmails.map((email) => {
-                    const isSelf = email.toLowerCase() === currentUser.email.toLowerCase();
-                    return (
-                      <span
-                        key={email}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
-                          isSelf
-                            ? 'bg-[#F3EDF2] border-[#7A5C75] text-[#5E445A]'
-                            : 'bg-[#FFFDF9] border-[#E6DFD3] text-[#5C544B]'
-                        }`}
-                      >
-                        <User className="w-3 h-3 text-[#7A5C75]" />
-                        <span>{email}</span>
-                      </span>
-                    );
-                  })}
+                <div className="space-y-1 pt-1">
+                  <span className="text-[11px] font-semibold text-[#5C544B] block">Tilknyttede partnere:</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {dashboard.household.memberEmails.map((email) => {
+                      const isSelf = email.toLowerCase() === currentUser.email.toLowerCase();
+                      return (
+                        <span
+                          key={email}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                            isSelf
+                              ? 'bg-[#EBF1EC] border-[#C9DEC9] text-[#36513F]'
+                              : 'bg-[#FFFDF9] border-[#DFD0DC] text-[#5E445A]'
+                          }`}
+                        >
+                          <User className="w-3 h-3 text-[#7A5C75]" />
+                          <span>{email} {isSelf ? '(deg)' : ''}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
@@ -686,22 +735,72 @@ export default function PreferencesAdminView({
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E8C5C7] bg-[#FBEFEF] hover:bg-[#F7E4E4] text-[#8B3337] text-xs font-semibold transition-all min-h-[38px] disabled:opacity-50"
                 >
                   {householdLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Unlink className="w-3.5 h-3.5" />}
-                  <span>Koble fra husstand</span>
+                  <span>Forlat felles database</span>
                 </button>
               </div>
             </div>
           ) : (
             <div className="space-y-3">
-              <form onSubmit={handleLinkPartner} className="space-y-2">
+              {/* Status Badge: Privat database */}
+              <div className="p-3.5 rounded-2xl bg-[#EBF1EC] border border-[#C9DEC9] space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#36513F]">Status</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#FFFDF9] text-[#36513F] text-[10px] font-bold border border-[#C9DEC9]">
+                    Isolert profil
+                  </span>
+                </div>
+                <h4 className="text-sm font-bold text-[#26221E]">Privat database (kun deg)</h4>
+                <p className="text-xs text-[#5C544B] leading-relaxed">
+                  Alt du lagrer (kjøkkenskap, ukeplan, handleliste, makromål og kokkemodus) er kun synlig for din konto.
+                  Ønsker dere å dele alt 100 % med samboer? Generer en kode eller tast inn samboerens kode nedenfor.
+                </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={handleGenerateInviteCode}
+                    disabled={householdLoading}
+                    className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] text-xs font-semibold transition-all shadow-sm min-h-[40px] disabled:opacity-50"
+                  >
+                    {householdLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                    <span>Generer 6-sifret samboer-kode</span>
+                  </button>
+                </div>
+              </div>
+
+              {createdInviteCode && (
+                <div className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#DFD0DC] space-y-2 animate-in fade-in">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7A5C75] block">
+                    Din delbare samboer-kode:
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg font-mono font-extrabold text-[#5E445A] px-3 py-1 bg-[#FFFDF9] border border-[#DFD0DC] rounded-xl tracking-wider">
+                      {createdInviteCode}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyInviteCode(createdInviteCode)}
+                      className="p-2 rounded-xl bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] hover:text-[#26221E] text-xs flex items-center gap-1 font-semibold"
+                    >
+                      {copiedCode ? <Check className="w-3.5 h-3.5 text-[#4E6E58]" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedCode ? 'Kopiert!' : 'Kopier kode'}</span>
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-[#5C544B]">
+                    Be samboeren din logge inn med sin Google-konto og taste inn denne koden under Partnerdeling for å koble dere sammen.
+                  </p>
+                </div>
+              )}
+
+              <form onSubmit={handleLinkPartner} className="space-y-2 pt-1">
                 <label className="text-xs font-semibold text-[#5C544B] block">
-                  Koble sammen via Google-epost eller invitasjonskode:
+                  Tast inn samboerens 6-sifrede kode (HUS-XXXX) eller epost:
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={partnerInput}
                     onChange={(e) => setPartnerInput(e.target.value)}
-                    placeholder="partner@epost.no eller kode"
+                    placeholder="f.eks. HUS-4829 eller samboer@gmail.com"
                     className="flex-1 bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3 py-2 text-xs text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#7A5C75] min-h-[40px]"
                   />
                   <button
@@ -715,20 +814,79 @@ export default function PreferencesAdminView({
                 </div>
               </form>
 
-              <div className="pt-2 flex items-center justify-between border-t border-[#E6DFD3]">
-                <span className="text-[11px] text-[#5C544B]">Test partner-synk med ett klikk:</span>
-                <button
-                  type="button"
-                  onClick={handleLinkAlexLunaDemo}
-                  disabled={householdLoading}
-                  className="px-2.5 py-1 rounded-lg bg-[#F3EDF2] hover:bg-[#EAE1E9] border border-[#DFD0DC] text-[#5E445A] text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
-                >
-                  <Users2 className="w-3 h-3 text-[#7A5C75]" />
-                  <span>Koble Alex & Luna</span>
-                </button>
-              </div>
+              {/* Demokobling */}
+              {!isDemoAccount(currentUser) ? (
+                <div className="pt-2 border-t border-[#E6DFD3]">
+                  <button
+                    type="button"
+                    onClick={() => setShowDemoPartners(!showDemoPartners)}
+                    className="text-[11px] text-[#5C544B] hover:text-[#26221E] flex items-center gap-1 transition-colors py-1 cursor-pointer"
+                  >
+                    <span>{showDemoPartners ? 'Skjul demotesting ▴' : 'Vis demo-kobling for testing ▾'}</span>
+                  </button>
+                  {showDemoPartners && (
+                    <div className="pt-2 flex items-center justify-between">
+                      <span className="text-[11px] text-[#5C544B]">Test partner-synk med ett klikk:</span>
+                      <button
+                        type="button"
+                        onClick={handleLinkAlexLunaDemo}
+                        disabled={householdLoading}
+                        className="px-2.5 py-1 rounded-lg bg-[#F3EDF2] hover:bg-[#EAE1E9] border border-[#DFD0DC] text-[#5E445A] text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
+                      >
+                        <Users2 className="w-3 h-3 text-[#7A5C75]" />
+                        <span>Koble Alex & Luna</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="pt-2 flex items-center justify-between border-t border-[#E6DFD3]">
+                  <span className="text-[11px] text-[#5C544B]">Test partner-synk med ett klikk:</span>
+                  <button
+                    type="button"
+                    onClick={handleLinkAlexLunaDemo}
+                    disabled={householdLoading}
+                    className="px-2.5 py-1 rounded-lg bg-[#F3EDF2] hover:bg-[#EAE1E9] border border-[#DFD0DC] text-[#5E445A] text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
+                  >
+                    <Users2 className="w-3 h-3 text-[#7A5C75]" />
+                    <span>Koble Alex & Luna</span>
+                  </button>
+                </div>
+              )}
             </div>
           )}
+
+          {/* Cloud Sync Diagnostikk-boks */}
+          <div className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3] space-y-1.5 mt-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#665D53]">
+                Sky-synkronisering (Supabase)
+              </span>
+              <span
+                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                  cloudSync.state === 'SYNCED'
+                    ? 'bg-[#EBF1EC] text-[#36513F]'
+                    : cloudSync.state === 'SYNCING'
+                    ? 'bg-[#FEF7EC] text-[#8C6D1F]'
+                    : cloudSync.state === 'ERROR'
+                    ? 'bg-[#FBEFEF] text-[#8B3337]'
+                    : 'bg-[#F2EDE4] text-[#5C544B]'
+                }`}
+              >
+                {cloudSync.state === 'SYNCED'
+                  ? '● Synket'
+                  : cloudSync.state === 'SYNCING'
+                  ? '⟳ Synker...'
+                  : cloudSync.state === 'ERROR'
+                  ? '▲ Synk-feil'
+                  : '○ Kun lokal'}
+              </span>
+            </div>
+            <p className="text-xs text-[#26221E] font-medium leading-relaxed">{cloudSync.message}</p>
+            {cloudSync.lastSyncedAt && (
+              <p className="text-[10px] text-[#665D53]">Sist oppdatert: {cloudSync.lastSyncedAt}</p>
+            )}
+          </div>
 
           {householdMessage && (
             <div

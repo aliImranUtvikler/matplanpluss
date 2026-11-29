@@ -101,6 +101,7 @@ export function getShortDishName(title: string): string {
 interface MealPlanViewProps {
   currentUser?: GoogleUserProfile;
   userDashboard?: UserDashboardData;
+  isDashboardLoading?: boolean;
   macroTargets?: UserMacroTargets;
   chefModes?: ChefModePreferences;
   weeklyOffers?: NormalizedOffer[];
@@ -113,6 +114,7 @@ interface MealPlanViewProps {
 export default function MealPlanView({
   currentUser,
   userDashboard,
+  isDashboardLoading = false,
   macroTargets = DEFAULT_USER_MACRO_TARGETS,
   chefModes,
   weeklyOffers: weeklyOffersProp,
@@ -228,7 +230,6 @@ export default function MealPlanView({
 
     setMealPlanData(rescaleResponse);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('user_mealplan', JSON.stringify(rescaleResponse));
       const now = new Date();
       const timeStr = now.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
       window.dispatchEvent(
@@ -254,6 +255,11 @@ export default function MealPlanView({
 
   // Hent og skaler ukeplan basert på brukerens makromål og kokkens modus
   const fetchMealPlan = async () => {
+    // Vent med å generere fallback-plan hvis sky-dashboardet fortsatt laster
+    if (isDashboardLoading) {
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
@@ -283,9 +289,6 @@ export default function MealPlanView({
           );
 
           setMealPlanData(scaled);
-          if (typeof window !== 'undefined') {
-            localStorage.setItem('user_mealplan', JSON.stringify(scaled));
-          }
           if (currentUser?.id) {
             saveUserDashboard(currentUser.id, {
               email: currentUser.email,
@@ -315,9 +318,6 @@ export default function MealPlanView({
             chefModes
           );
           setMealPlanData(scaled);
-          if (typeof window !== 'undefined') {
-            localStorage.setItem('user_mealplan', JSON.stringify(scaled));
-          }
           if (currentUser?.id) {
             saveUserDashboard(currentUser.id, {
               email: currentUser.email,
@@ -339,6 +339,7 @@ export default function MealPlanView({
   useEffect(() => {
     fetchMealPlan();
   }, [
+    isDashboardLoading,
     macroTargets.minProteinGrams,
     macroTargets.maxKcal,
     macroTargets.servings,

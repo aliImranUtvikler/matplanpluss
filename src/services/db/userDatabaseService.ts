@@ -85,6 +85,10 @@ export interface UserDashboardData {
   customMealPlan?: WeeklyMealPlanResponse;
   /** Informasjon om felles husstand dersom kontoen er koblet med partner/familie */
   household?: UserDashboardHouseholdInfo;
+  /** Angir om brukerens kjøkkenskap er eksplisitt initialisert (hindrer auto-arv av default varer) */
+  inventoryInitialized?: boolean;
+  /** Unik ID for felles husstand dersom brukeren er tilknyttet */
+  linkedHouseholdId?: string;
 }
 
 export interface CloudSyncStatus {
@@ -354,15 +358,9 @@ export function createDefaultUserDashboard(
   displayName: string = 'Innlogget Bruker',
   defaultInventory: InventoryItem[] = []
 ): UserDashboardData {
-  // Sjekk om det matcher en kjent demo-profil
+  // Sjekk om det matcher en kjent demo-profil KUN ved eksakt ID (ikke e-post gjetting!)
   for (const profile of Object.values(DEMO_USERS)) {
-    const pEmail = profile.email.toLowerCase();
-    const reqEmail = email.toLowerCase();
-    const isAlex = profile.id === 'demo_styrke_majorstuen' && (reqEmail.includes('alex') || reqEmail.includes('styrke'));
-    const isLuna = profile.id === 'demo_standard_grunerlokka' && (reqEmail.includes('luna') || reqEmail.includes('grunerlokka'));
-    const isBerg = profile.id === 'demo_student_blindern' && (reqEmail.includes('berg') || reqEmail.includes('student'));
-
-    if (profile.id === userId || pEmail === reqEmail || isAlex || isLuna || isBerg) {
+    if (profile.id === userId) {
       return {
         ...profile.defaultData,
         userId,
@@ -373,14 +371,7 @@ export function createDefaultUserDashboard(
     }
   }
 
-  // Bygg innledende lagerstatus basert på standard inventarliste hvis oppgitt
-  const initialStockMap: Record<string, boolean> = {};
-  if (defaultInventory && defaultInventory.length > 0) {
-    for (const item of defaultInventory) {
-      initialStockMap[item.id] = item.inStock;
-    }
-  }
-
+  // For alle ekte innloggede brukere: Start med 100 % tomt og rent kjøkkenskap (ingen auto-arv av 41 varer)
   return {
     userId,
     email: email || `${userId}@google-user.local`,
@@ -395,7 +386,9 @@ export function createDefaultUserDashboard(
       minPlantCount: 6,
       dietaryNote: 'Min personlige matplan'
     },
-    inventoryStockMap: initialStockMap,
+    inventoryStockMap: {},
+    customInventoryItems: [],
+    inventoryInitialized: true,
     preferredLocation: {
       label: 'Oslo Sentrum',
       lat: 59.9139,
@@ -568,9 +561,314 @@ export function getHouseholdStatusForUser(
 }
 
 /**
+ * Oppretter en 6-sifret samboer-kode (f.eks. HUS-4829) og lagrer invitasjonen i skyen
+ * slik at partneren kan koble seg til fra en annen enhet (f.eks. iPhone).
+ */
+export async function createHouseholdInviteInCloud(
+  currentUserId: string,
+  currentUserEmail: string,
+  partnerEmail?: string,
+  householdName?: string,
+  authToken?: string
+): Promise<{ inviteCode: string; householdId: string; sharedDashboard: UserDashboardData }> {
+  const canonicalUserId = currentUserEmail ? getCanonicalUserId(currentUserEmail, currentUserId) : currentUserId;
+  let householdId = getLinkedHouseholdId(canonicalUserId, currentUserEmail);
+  if (!householdId) {
+    householdId = `household_${Math.random().toString(36).substring(2, 9)}_${Date.now().toString(36)}`;
+  }
+
+  const inviteCode = generateHouseholdInviteCode(householdName);
+  const resolvedName = householdName || 'Vår Felles Husstand';
+
+  // Hent nåværende dashboard for å bygge felles tilstand
+  const current = await loadUserDashboard(canonicalUserId, [], authToken, currentUserEmail);
+  const memberEmails = Array.from(new Set([
+    ...(current.household?.memberEmails || []),
+    currentUserEmail,
+    ...(partnerEmail ? [partnerEmail.trim().toLowerCase()] : [])
+  ].filter(Boolean)));
+
+  const householdInfo: UserDashboardHouseholdInfo = {
+    householdId,
+    name: resolvedName,
+    inviteCode,
+    memberEmails,
+    updatedByEmail: currentUserEmail,
+    createdAt: current.household?.createdAt || new Date().toISOString()
+  };
+
+  const sharedDashboard: UserDashboardData = {
+    ...current,
+    updatedAt: new Date().toISOString(),
+    household: householdInfo,
+    linkedHouseholdId: householdId
+  };
+
+  // Oppdater lokal kobling
+  const links = getHouseholdLinksMap();
+  links[cleanIdentifier(canonicalUserId)] = householdId;
+  if (currentUserEmail) links[cleanIdentifier(currentUserEmail)] = householdId;
+  if (partnerEmail) links[cleanIdentifier(partnerEmail)] = householdId;
+  saveHouseholdLinksMap(links);
+
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.setItem(getHouseholdStorageKey(householdId), JSON.stringify(sharedDashboard));
+    window.localStorage.setItem(getUserDashboardStorageKey(canonicalUserId), JSON.stringify(sharedDashboard));
+  }
+
+  // Lagre i Supabase
+  const supabase = getSupabaseConfig();
+  if (supabase) {
+    const headers = {
+      ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      // 1. Invitasjonsrad etter kode
+      await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          user_id: `invite_${inviteCode.toUpperCase()}`,
+          updated_at: sharedDashboard.updatedAt,
+          payload: {
+            type: 'HOUSEHOLD_INVITE',
+            inviteCode,
+            householdId,
+            householdName: resolvedName,
+            createdByEmail: currentUserEmail,
+            createdAt: sharedDashboard.updatedAt
+          }
+        })
+      });
+
+      // 2. Invitasjonsrad etter e-post hvis oppgitt
+      if (partnerEmail) {
+        await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            user_id: `invite_email_${cleanIdentifier(partnerEmail)}`,
+            updated_at: sharedDashboard.updatedAt,
+            payload: {
+              type: 'HOUSEHOLD_INVITE',
+              inviteCode,
+              householdId,
+              householdName: resolvedName,
+              createdByEmail: currentUserEmail,
+              createdAt: sharedDashboard.updatedAt
+            }
+          })
+        });
+      }
+
+      // 3. Felles husstands-rad
+      await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          user_id: householdId,
+          updated_at: sharedDashboard.updatedAt,
+          payload: sharedDashboard
+        })
+      });
+
+      // 4. Brukerens egen rad
+      await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          user_id: canonicalUserId,
+          updated_at: sharedDashboard.updatedAt,
+          payload: sharedDashboard
+        })
+      });
+    } catch (err) {
+      console.warn('[createHouseholdInviteInCloud] Feil ved sky-lagring:', err);
+    }
+  }
+
+  notifyHouseholdSync(sharedDashboard);
+  return { inviteCode, householdId, sharedDashboard };
+}
+
+/**
+ * Kobler en innlogget bruker til en eksisterende husstand ved hjelp av 6-sifret kode eller partnerens e-post.
+ * Alt blir 100 % felles: kjøkkenskap, oppskrifter/ukeplan, makromål, kokkemodus og handleliste.
+ */
+export async function joinHouseholdByCodeOrEmail(
+  currentUserId: string,
+  currentUserEmail: string,
+  codeOrEmailInput: string,
+  authToken?: string
+): Promise<UserDashboardData> {
+  const cleanInput = codeOrEmailInput.trim();
+  if (!cleanInput) {
+    throw new Error('Oppgi en invitasjonskode (f.eks. HUS-4829) eller samboerens e-postadresse.');
+  }
+
+  const canonicalUserId = currentUserEmail ? getCanonicalUserId(currentUserEmail, currentUserId) : currentUserId;
+  const isCode = cleanInput.toUpperCase().startsWith('HUS-') || /^[A-Z0-9]{4,10}$/i.test(cleanInput);
+
+  let targetHouseholdId: string | null = null;
+  let targetDashboard: UserDashboardData | null = null;
+
+  // Hurtigkobling for demo Alex & Luna
+  const isAlexLunaDemo =
+    cleanInput.toLowerCase().includes('luna') ||
+    cleanInput.toLowerCase().includes('alex') ||
+    cleanInput.toUpperCase() === 'HUS-ALEXLUNA';
+
+  if (isAlexLunaDemo) {
+    targetHouseholdId = 'household_alex_luna';
+  }
+
+  const supabase = getSupabaseConfig();
+  if (supabase && !targetHouseholdId) {
+    const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
+
+    try {
+      const lookupKey = isCode
+        ? `invite_${cleanInput.toUpperCase()}`
+        : `invite_email_${cleanIdentifier(cleanInput)}`;
+
+      const res = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(lookupKey)}&select=user_id,payload,updated_at`, { headers });
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          targetHouseholdId = rows[0].payload.householdId || rows[0].payload.linkedHouseholdId || rows[0].payload.household?.householdId;
+        }
+      }
+
+      // Hvis ikke funnet som invite_email, prøv direkte oppslag på partnerens epost / canonicalUserId
+      if (!targetHouseholdId && !isCode) {
+        const partnerCanon = getCanonicalUserId(cleanInput);
+        const pRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(partnerCanon)}&select=user_id,payload,updated_at`, { headers });
+        if (pRes.ok) {
+          const pRows = await pRes.json();
+          if (Array.isArray(pRows) && pRows.length > 0 && pRows[0].payload) {
+            targetHouseholdId = pRows[0].payload.linkedHouseholdId || pRows[0].payload.household?.householdId;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('[joinHouseholdByCodeOrEmail] Feil ved oppslag i Supabase:', err);
+    }
+  }
+
+  if (!targetHouseholdId) {
+    // Sjekk lokal cache som fallback
+    const links = getHouseholdLinksMap();
+    if (links[cleanIdentifier(cleanInput)]) {
+      targetHouseholdId = links[cleanIdentifier(cleanInput)];
+    }
+  }
+
+  if (!targetHouseholdId) {
+    throw new Error(`Fant ingen aktiv husstand med koden eller e-posten "${cleanInput}". Sjekk at samboeren har generert koden.`);
+  }
+
+  // Last det felles dashboardet
+  if (supabase) {
+    try {
+      const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
+      const res = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(targetHouseholdId)}&select=user_id,payload,updated_at`, { headers });
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          targetDashboard = rows[0].payload as UserDashboardData;
+        }
+      }
+    } catch {}
+  }
+
+  if (!targetDashboard) {
+    const rawLocal = typeof window !== 'undefined' ? window.localStorage.getItem(getHouseholdStorageKey(targetHouseholdId)) : null;
+    if (rawLocal) {
+      targetDashboard = JSON.parse(rawLocal);
+    }
+  }
+
+  if (!targetDashboard) {
+    targetDashboard = createDefaultUserDashboard(canonicalUserId, currentUserEmail);
+    targetDashboard.household = {
+      householdId: targetHouseholdId,
+      name: 'Vår Felles Husstand',
+      inviteCode: isCode ? cleanInput.toUpperCase() : 'HUS-FELL',
+      memberEmails: [currentUserEmail]
+    };
+  }
+
+  // Legg til denne brukeren i husstanden
+  const memberEmails = Array.from(new Set([
+    ...(targetDashboard.household?.memberEmails || []),
+    currentUserEmail
+  ].filter(Boolean)));
+
+  const updatedDashboard: UserDashboardData = {
+    ...targetDashboard,
+    updatedAt: new Date().toISOString(),
+    linkedHouseholdId: targetHouseholdId,
+    household: {
+      ...targetDashboard.household!,
+      householdId: targetHouseholdId,
+      memberEmails,
+      updatedByEmail: currentUserEmail
+    }
+  };
+
+  // Oppdater lokale koblinger
+  const links = getHouseholdLinksMap();
+  links[cleanIdentifier(canonicalUserId)] = targetHouseholdId;
+  if (currentUserEmail) links[cleanIdentifier(currentUserEmail)] = targetHouseholdId;
+  saveHouseholdLinksMap(links);
+
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.setItem(getHouseholdStorageKey(targetHouseholdId), JSON.stringify(updatedDashboard));
+    window.localStorage.setItem(getUserDashboardStorageKey(canonicalUserId), JSON.stringify(updatedDashboard));
+  }
+
+  // Skriv til Supabase
+  if (supabase) {
+    try {
+      const postHeaders = {
+        ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+        'Content-Type': 'application/json'
+      };
+
+      // 1. Oppdater felles husstands-rad
+      await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+        method: 'POST',
+        headers: postHeaders,
+        body: JSON.stringify({
+          user_id: targetHouseholdId,
+          updated_at: updatedDashboard.updatedAt,
+          payload: updatedDashboard
+        })
+      });
+
+      // 2. Oppdater brukerens egen rad med pekere til husstanden
+      await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+        method: 'POST',
+        headers: postHeaders,
+        body: JSON.stringify({
+          user_id: canonicalUserId,
+          updated_at: updatedDashboard.updatedAt,
+          payload: updatedDashboard
+        })
+      });
+    } catch (err) {
+      console.warn('[joinHouseholdByCodeOrEmail] Feil ved sky-lagring:', err);
+    }
+  }
+
+  notifyHouseholdSync(updatedDashboard);
+  return updatedDashboard;
+}
+
+/**
  * Kobler sammen to eller flere Google-kontoer til en Felles Husstand.
- * - Kan ta partnerens e-post (f.eks. "luna.sterling@matplan.no") eller en invitasjonskode ("HUS-ALILUNA").
- * - Begge kontoer vil heretter dele samme Single Source of Truth for makromål, kjøkkenskap og handleliste.
  */
 export async function linkAccountsToHousehold(
   currentUserId: string,
@@ -578,102 +876,14 @@ export async function linkAccountsToHousehold(
   partnerEmailOrInviteCode: string,
   householdName?: string
 ): Promise<UserDashboardData> {
-  const currentCleanEmail = cleanIdentifier(currentUserEmail);
-  const partnerInput = partnerEmailOrInviteCode.trim();
-  const partnerClean = cleanIdentifier(partnerInput);
-
-  // 1. Last nåværende dashboard
-  const currentDashboard = await loadUserDashboard(currentUserId);
-
-  // 2. Bestem eller gjenbruk husstands-ID
-  let householdId = getLinkedHouseholdId(currentUserId, currentUserEmail);
-  let inviteCode = generateHouseholdInviteCode(householdName);
-  let resolvedName = householdName || 'Vår Felles Husstand';
-
-  // Hvis partnerInput er en kjent demo-spesifikk hurtigbinding (Alex & Luna)
-  const isAlexLunaPair =
-    (currentCleanEmail.includes('alex') || currentCleanEmail.includes('styrke')) &&
-    (partnerClean.includes('luna') || partnerClean.includes('grunerlokka') || partnerClean === 'luna' || partnerClean === 'hus-alexluna' || partnerClean === 'hus-aliluna');
-
-  if (isAlexLunaPair || partnerClean === 'hus-alexluna' || partnerClean === 'hus-aliluna') {
-    householdId = 'household_alex_luna';
-    inviteCode = 'HUS-ALEXLUNA';
-    resolvedName = 'Alex & Luna (Felles Husstand)';
-  } else if (!householdId) {
-    householdId = `household_${Math.random().toString(36).substring(2, 9)}_${Date.now().toString(36)}`;
+  const input = partnerEmailOrInviteCode.trim();
+  if (input.toUpperCase().startsWith('HUS-') || !input.includes('@')) {
+    return joinHouseholdByCodeOrEmail(currentUserId, currentUserEmail, input);
   }
 
-  // 3. Bygg medlemsliste
-  const existingMembers = currentDashboard.household?.memberEmails || [];
-  const memberEmailsSet = new Set<string>(existingMembers.map((e) => cleanIdentifier(e)));
-  if (currentUserEmail) memberEmailsSet.add(cleanIdentifier(currentUserEmail));
-
-  // Partnerens identifikator
-  let partnerEmailCandidate = partnerInput;
-  if (partnerClean === 'luna' || partnerClean.includes('luna')) {
-    partnerEmailCandidate = 'luna.sterling@matplan.no';
-  } else if (partnerClean === 'alex' || partnerClean.includes('alex')) {
-    partnerEmailCandidate = 'alex.demo@matplan.no';
-  }
-  if (!partnerInput.toUpperCase().startsWith('HUS-')) {
-    memberEmailsSet.add(cleanIdentifier(partnerEmailCandidate));
-  }
-
-  const memberEmails = Array.from(memberEmailsSet);
-
-  const householdInfo: UserDashboardHouseholdInfo = {
-    householdId,
-    name: resolvedName,
-    inviteCode: currentDashboard.household?.inviteCode || inviteCode,
-    memberEmails,
-    updatedByEmail: currentUserEmail,
-    createdAt: currentDashboard.household?.createdAt || new Date().toISOString()
-  };
-
-  // 4. Bygg det felles dashboardet
-  const sharedDashboard: UserDashboardData = {
-    ...currentDashboard,
-    updatedAt: new Date().toISOString(),
-    household: householdInfo
-  };
-
-  // 5. Oppdater koblingstabellen i localStorage
-  const links = getHouseholdLinksMap();
-  links[cleanIdentifier(currentUserId)] = householdId;
-  if (currentUserEmail) links[cleanIdentifier(currentUserEmail)] = householdId;
-
-  // Koble partneren
-  links[cleanIdentifier(partnerEmailCandidate)] = householdId;
-  if (isAlexLunaPair) {
-    links['demo_styrke_majorstuen'] = householdId;
-    links['demo_standard_grunerlokka'] = householdId;
-    links['alex.demo@matplan.no'] = householdId;
-    links['luna.sterling@matplan.no'] = householdId;
-    links['styrke@demo.no'] = householdId;
-    links['grunerlokka@demo.no'] = householdId;
-  }
-  saveHouseholdLinksMap(links);
-
-  // 6. Skriv det felles dashboardet til husstandens lagringsnøkkel
-  if (typeof window !== 'undefined' && window.localStorage) {
-    window.localStorage.setItem(getHouseholdStorageKey(householdId), JSON.stringify(sharedDashboard));
-    // Oppdater også brukerens egen lokale nøkkel for konsistens
-    window.localStorage.setItem(getUserDashboardStorageKey(currentUserId), JSON.stringify(sharedDashboard));
-  }
-
-  // 7. Send til server API i bakgrunnen
-  if (typeof window !== 'undefined') {
-    fetch('/api/user-dashboard', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dashboard: sharedDashboard, householdId })
-    }).catch(() => {});
-  }
-
-  // 8. Varsle alle åpne faner og vinduer om den nye felles husstanden
-  notifyHouseholdSync(sharedDashboard);
-
-  return sharedDashboard;
+  // Opprett invitasjon til partnerens e-post
+  const res = await createHouseholdInviteInCloud(currentUserId, currentUserEmail, input, householdName);
+  return res.sharedDashboard;
 }
 
 /**
@@ -683,61 +893,100 @@ export async function linkAlexAndLunaHousehold(
   currentUserId: string = 'demo_styrke_majorstuen',
   currentUserEmail: string = 'alex.demo@matplan.no'
 ): Promise<UserDashboardData> {
-  return linkAccountsToHousehold(
-    currentUserId,
-    currentUserEmail,
-    'luna.sterling@matplan.no',
-    'Alex & Luna (Felles Husstand)'
-  );
+  return joinHouseholdByCodeOrEmail(currentUserId, currentUserEmail, 'HUS-ALEXLUNA');
 }
 
 /**
- * Kobler en brukerkonto fra felles husstand og gjenoppretter en individuell profil.
+ * Kobler en brukerkonto fra felles husstand og gjenoppretter en individuell privat profil.
+ */
+export async function leaveHousehold(
+  currentUserId: string,
+  currentUserEmail?: string,
+  authToken?: string
+): Promise<UserDashboardData> {
+  const canonicalUserId = currentUserEmail ? getCanonicalUserId(currentUserEmail, currentUserId) : currentUserId;
+  const householdId = getLinkedHouseholdId(canonicalUserId, currentUserEmail);
+
+  // 1. Fjern fra lokal koblingstabell
+  const links = getHouseholdLinksMap();
+  delete links[cleanIdentifier(canonicalUserId)];
+  if (currentUserEmail) delete links[cleanIdentifier(currentUserEmail)];
+  saveHouseholdLinksMap(links);
+
+  // 2. Opprett ny, helt ren og privat startdatabase
+  const privateDashboard = createDefaultUserDashboard(canonicalUserId, currentUserEmail || '');
+  delete privateDashboard.household;
+  delete privateDashboard.linkedHouseholdId;
+  privateDashboard.updatedAt = new Date().toISOString();
+
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.setItem(getUserDashboardStorageKey(canonicalUserId), JSON.stringify(privateDashboard));
+  }
+
+  // 3. Oppdater Supabase
+  const supabase = getSupabaseConfig();
+  if (supabase) {
+    const postHeaders = {
+      ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      // Tilbakestill brukerens egen rad i Supabase med privat data
+      await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+        method: 'POST',
+        headers: postHeaders,
+        body: JSON.stringify({
+          user_id: canonicalUserId,
+          updated_at: privateDashboard.updatedAt,
+          payload: privateDashboard
+        })
+      });
+
+      // Hvis husstanden fortsatt finnes, oppdater dens medlemsliste i skyen
+      if (householdId && currentUserEmail) {
+        const cleanE = currentUserEmail.trim().toLowerCase();
+        const getRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(householdId)}&select=user_id,payload,updated_at`, {
+          headers: buildSupabaseHeaders(supabase.anonKey, authToken)
+        });
+        if (getRes.ok) {
+          const rows = await getRes.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+            const hData = rows[0].payload as UserDashboardData;
+            if (hData.household?.memberEmails) {
+              hData.household.memberEmails = hData.household.memberEmails.filter(
+                (e) => e.trim().toLowerCase() !== cleanE
+              );
+              await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+                method: 'POST',
+                headers: postHeaders,
+                body: JSON.stringify({
+                  user_id: householdId,
+                  updated_at: new Date().toISOString(),
+                  payload: hData
+                })
+              });
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('[leaveHousehold] Feil ved sky-oppdatering:', err);
+    }
+  }
+
+  notifyHouseholdSync(privateDashboard);
+  return privateDashboard;
+}
+
+/**
+ * Bakoverkompatibel alias for leaveHousehold.
  */
 export async function unlinkAccountFromHousehold(
   userId: string,
   email?: string
 ): Promise<UserDashboardData> {
-  const householdId = getLinkedHouseholdId(userId, email);
-
-  // Fjern fra koblingstabell
-  const links = getHouseholdLinksMap();
-  if (userId) delete links[cleanIdentifier(userId)];
-  if (email) delete links[cleanIdentifier(email)];
-  saveHouseholdLinksMap(links);
-
-  // Opprett eller hent individuelt dashboard
-  const defaultDashboard = createDefaultUserDashboard(userId, email);
-  delete defaultDashboard.household;
-  defaultDashboard.updatedAt = new Date().toISOString();
-
-  if (typeof window !== 'undefined' && window.localStorage) {
-    window.localStorage.setItem(getUserDashboardStorageKey(userId), JSON.stringify(defaultDashboard));
-  }
-
-  // Hvis husstanden fortsatt har andre medlemmer, oppdater husstandens medlemsliste
-  if (householdId && typeof window !== 'undefined' && window.localStorage) {
-    const raw = window.localStorage.getItem(getHouseholdStorageKey(householdId));
-    if (raw) {
-      try {
-        const hhData = JSON.parse(raw) as UserDashboardData;
-        if (hhData.household) {
-          const uEmail = cleanIdentifier(email || '');
-          hhData.household.memberEmails = hhData.household.memberEmails.filter(
-            (e) => cleanIdentifier(e) !== uEmail
-          );
-          window.localStorage.setItem(getHouseholdStorageKey(householdId), JSON.stringify(hhData));
-          notifyHouseholdSync(hhData);
-        }
-      } catch {
-        // Ignorer
-      }
-    }
-  }
-
-  notifyHouseholdSync(defaultDashboard);
-
-  return defaultDashboard;
+  return leaveHousehold(userId, email);
 }
 
 // ============================================================================
@@ -754,11 +1003,75 @@ export function isSupabaseConfigured(): boolean {
 }
 
 /**
- * Henter Supabase miljøvariabler (hvis konfigurert)
+ * Avgjør om et token har gyldig 3-delt JWT-format (header.payload.signature)
+ */
+export function isJwtToken(token?: string | null): token is string {
+  if (!token || typeof token !== 'string') return false;
+  const clean = token.trim().replace(/^["']|["']$/g, '');
+  return clean.startsWith('eyJ') && clean.split('.').length === 3;
+}
+
+/**
+ * Bygger browser- og CORS-sikre headere for Supabase REST API.
+ * Unngår at ikke-JWT nøkler (f.eks. nye sb_publishable_... nøkler) kastes i Authorization: Bearer,
+ * som vil kaste HTTP 401 JWSError i PostgREST!
+ */
+export function buildSupabaseHeaders(
+  anonKey: string,
+  userJwtToken?: string,
+  prefer?: string
+): Record<string, string> {
+  const cleanAnon = anonKey.trim().replace(/^["']|["']$/g, '');
+  const headers: Record<string, string> = {
+    apikey: cleanAnon,
+    Accept: 'application/json'
+  };
+
+  if (userJwtToken && isJwtToken(userJwtToken)) {
+    headers['Authorization'] = `Bearer ${userJwtToken.trim()}`;
+  } else if (isJwtToken(cleanAnon)) {
+    headers['Authorization'] = `Bearer ${cleanAnon}`;
+  }
+
+  if (prefer) {
+    headers['Prefer'] = prefer;
+  }
+
+  return headers;
+}
+
+/**
+ * Parser detaljerte feilmeldinger fra Supabase REST og returnerer en forståelig norsk melding
+ */
+async function parseSupabaseError(res: Response): Promise<string> {
+  try {
+    const json = await res.json();
+    if (res.status === 404 || json.code === 'PGRST205') {
+      return 'Tabellen user_dashboards mangler i Supabase (kjør supabase/schema.sql)';
+    }
+    if (res.status === 403 || json.code === '42501') {
+      return 'RLS blokkerer tilgang i Supabase (kjør supabase/schema.sql)';
+    }
+    if (res.status === 401) {
+      return 'Ugyldig eller avvist Supabase API-nøkkel';
+    }
+    if (json.message) {
+      return `Supabase feil: ${json.message}`;
+    }
+  } catch {}
+  return `Supabase HTTP ${res.status}`;
+}
+
+/**
+ * Henter Supabase miljøvariabler (hvis konfigurert), ferdig renset og trimmet for anførselstegn og whitespace
  */
 function getSupabaseConfig(): { url: string; anonKey: string } | null {
-  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || FALLBACK_SUPABASE_URL).replace(/\/$/, '');
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const rawUrl = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_SUPABASE_URL) || FALLBACK_SUPABASE_URL;
+  const rawKey = typeof process !== 'undefined' ? process.env?.NEXT_PUBLIC_SUPABASE_ANON_KEY : undefined;
+
+  if (!rawKey) return null;
+  const url = rawUrl.trim().replace(/^["']|["']$/g, '').replace(/\/$/, '');
+  const anonKey = rawKey.trim().replace(/^["']|["']$/g, '');
 
   if (url && anonKey) {
     return { url, anonKey };
@@ -786,8 +1099,51 @@ export async function loadUserDashboard(
 
   const canonicalUserId = userEmail ? getCanonicalUserId(userEmail, userId) : userId;
 
-  // Sjekk om brukeren er del av en felles husstand
-  const householdId = getLinkedHouseholdId(canonicalUserId, userEmail);
+  // Sjekk om brukeren er del av en felles husstand i lokal cache
+  let householdId = getLinkedHouseholdId(canonicalUserId, userEmail);
+
+  // Hvis ikke funnet lokalt, sjekk Supabase sky (f.eks. ved innlogging på iPhone der localStorage er tom!)
+  const supabase = getSupabaseConfig();
+  if (!householdId && supabase) {
+    try {
+      const authHdr = buildSupabaseHeaders(supabase.anonKey, authToken);
+      // A. Sjekk om brukerens egen sky-rad har en aktiv household_id inne i payload
+      const uRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(canonicalUserId)}&select=user_id,payload,updated_at`, { headers: authHdr });
+      if (uRes.ok) {
+        const uRows = await uRes.json();
+        if (Array.isArray(uRows) && uRows.length > 0 && uRows[0].payload) {
+          householdId = uRows[0].payload.linkedHouseholdId || uRows[0].payload.household?.householdId;
+          if (householdId) {
+            const links = getHouseholdLinksMap();
+            links[cleanIdentifier(canonicalUserId)] = householdId;
+            if (userEmail) links[cleanIdentifier(userEmail)] = householdId;
+            saveHouseholdLinksMap(links);
+          }
+        }
+      }
+
+      // B. Hvis fortsatt ikke funnet, sjekk om det foreligger en aktiv invitasjon til denne e-posten
+      if (!householdId && userEmail) {
+        const cleanE = cleanIdentifier(userEmail);
+        const invRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.invite_email_${encodeURIComponent(cleanE)}&select=user_id,payload,updated_at`, { headers: authHdr });
+        if (invRes.ok) {
+          const invRows = await invRes.json();
+          if (Array.isArray(invRows) && invRows.length > 0 && invRows[0].payload) {
+            householdId = invRows[0].payload.householdId || invRows[0].payload.linkedHouseholdId || invRows[0].payload.household?.householdId;
+            if (householdId) {
+              const links = getHouseholdLinksMap();
+              links[cleanIdentifier(canonicalUserId)] = householdId;
+              links[cleanIdentifier(userEmail)] = householdId;
+              saveHouseholdLinksMap(links);
+            }
+          }
+        }
+      }
+    } catch {
+      // Ignorer bakgrunnsfeil under innledende oppslag
+    }
+  }
+
   const primaryStorageKey = householdId
     ? getHouseholdStorageKey(householdId)
     : getUserDashboardStorageKey(canonicalUserId);
@@ -807,22 +1163,13 @@ export async function loadUserDashboard(
   }
 
   // 2. Forsøk å synkronisere fra Supabase REST (sky)
-  const supabase = getSupabaseConfig();
   if (supabase) {
     try {
       const queryParam = householdId
-        ? `household_id=eq.${encodeURIComponent(householdId)}`
+        ? `user_id=eq.${encodeURIComponent(householdId)}`
         : `user_id=eq.${encodeURIComponent(canonicalUserId)}`;
-      const endpoint = `${supabase.url}/rest/v1/user_dashboards?${queryParam}&select=*`;
-      const headers: Record<string, string> = {
-        apikey: supabase.anonKey,
-        Accept: 'application/json'
-      };
-      if (authToken) {
-        headers['Authorization'] = `Bearer ${authToken}`;
-      } else {
-        headers['Authorization'] = `Bearer ${supabase.anonKey}`;
-      }
+      const endpoint = `${supabase.url}/rest/v1/user_dashboards?${queryParam}&select=user_id,payload,updated_at`;
+      const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
 
       const res = await fetch(endpoint, { method: 'GET', headers });
       if (res.ok) {
@@ -854,9 +1201,10 @@ export async function loadUserDashboard(
           return localData;
         }
       } else {
+        const errorDesc = await parseSupabaseError(res);
         setCloudSyncStatus({
           state: 'ERROR',
-          message: `Supabase HTTP ${res.status}`
+          message: errorDesc
         });
       }
     } catch {
@@ -946,18 +1294,10 @@ export async function pullLatestFromSupabase(
 
   try {
     const queryParam = householdId
-      ? `household_id=eq.${encodeURIComponent(householdId)}`
+      ? `user_id=eq.${encodeURIComponent(householdId)}`
       : `user_id=eq.${encodeURIComponent(canonicalUserId)}`;
-    const endpoint = `${supabase.url}/rest/v1/user_dashboards?${queryParam}&select=*`;
-    const headers: Record<string, string> = {
-      apikey: supabase.anonKey,
-      Accept: 'application/json'
-    };
-    if (authToken) {
-      headers['Authorization'] = `Bearer ${authToken}`;
-    } else {
-      headers['Authorization'] = `Bearer ${supabase.anonKey}`;
-    }
+    const endpoint = `${supabase.url}/rest/v1/user_dashboards?${queryParam}&select=user_id,payload,updated_at`;
+    const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
 
     const res = await fetch(endpoint, { method: 'GET', headers });
     if (res.ok) {
@@ -985,7 +1325,7 @@ export async function pullLatestFromSupabase(
     console.warn('[pullLatestFromSupabase] Feil ved henting fra Supabase:', err);
     setCloudSyncStatus({
       state: 'ERROR',
-      message: 'Kunne ikke polle Supabase'
+      message: 'Nettverksfeil ved polling av Supabase'
     });
   }
 
@@ -1107,23 +1447,30 @@ export async function saveUserDashboard(
     try {
       setCloudSyncStatus({ state: 'SYNCING', message: 'Synkroniserer med Supabase...' });
       const endpoint = `${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`;
-      const headers: Record<string, string> = {
-        apikey: supabase.anonKey,
-        'Content-Type': 'application/json',
-        Prefer: 'resolution=merge-duplicates,return=representation'
+      const headers = {
+        ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+        'Content-Type': 'application/json'
       };
-      if (authToken) {
-        headers['Authorization'] = `Bearer ${authToken}`;
-      } else {
-        headers['Authorization'] = `Bearer ${supabase.anonKey}`;
+
+      // 1. Hvis brukeren er tilknyttet en felles husstand, lagre alltid det felles dashboardet under householdId
+      if (targetHouseholdId) {
+        await fetch(`${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            user_id: targetHouseholdId,
+            updated_at: updated.updatedAt,
+            payload: updated
+          })
+        }).catch(() => {});
       }
 
+      // 2. Lagre alltid også brukerens egen rad med pekere til husstanden i payload
       const res = await fetch(endpoint, {
         method: 'POST',
         headers,
         body: JSON.stringify({
           user_id: canonicalUserId,
-          household_id: targetHouseholdId || null,
           updated_at: updated.updatedAt,
           payload: updated
         })
@@ -1136,9 +1483,10 @@ export async function saveUserDashboard(
           message: 'Synket med Supabase sky'
         });
       } else {
+        const errorDesc = await parseSupabaseError(res);
         setCloudSyncStatus({
           state: 'ERROR',
-          message: `Supabase lagringsfeil: HTTP ${res.status}`
+          message: errorDesc
         });
       }
     } catch {

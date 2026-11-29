@@ -19,7 +19,7 @@ import {
   Save
 } from 'lucide-react';
 import type { InventoryItem, OfferCategory } from '../../types/contracts';
-import type { GoogleUserProfile } from '../../services/auth/googleSsoService';
+import { type GoogleUserProfile, isDemoAccount } from '../../services/auth/googleSsoService';
 import type { UserDashboardData } from '../../services/db/userDatabaseService';
 import {
   saveUserDashboard,
@@ -124,10 +124,12 @@ export default function InventoryView({
     // 1. Sjekk først om sky-dashboardet fra Supabase allerede har tilpassede varer
     if (dashboard?.customInventoryItems && Array.isArray(dashboard.customInventoryItems) && dashboard.customInventoryItems.length > 0) {
       rawItems = [...dashboard.customInventoryItems];
-    }
-
-    // 2. Hvis ingen tilpassede varer, prøv API eller statisk fil
-    if (rawItems.length === 0) {
+    } else if (!isDemoAccount(currentUser) && dashboard?.inventoryInitialized) {
+      // For ekte innloggede brukere med initialisert privat eller felles database:
+      // Start med tomt skap så brukeren eier sine egne matvarer fremfor å arve forfatterens kjøleskap
+      rawItems = [];
+    } else {
+      // 2. Demo-kontoer eller uinitialisert lokal visning: hent forhåndsdefinerte varer
       try {
         const res = await fetch('/api/inventory');
         if (res.ok) {
@@ -159,6 +161,37 @@ export default function InventoryView({
     setItems(rawItems);
     setSummary(computeLocalSummary(rawItems));
     setLoading(false);
+  };
+
+  // Fyll inn forslag til basisvarer på forespørsel
+  const handlePopulateSuggestedItems = async () => {
+    try {
+      setLoading(true);
+      const staticRes = await fetch('./data/inventory.json')
+        .catch(() => fetch('/matplanpluss/data/inventory.json'))
+        .catch(() => fetch('/data/inventory.json'));
+      if (staticRes.ok) {
+        const defaultItems = (await staticRes.json()) as InventoryItem[];
+        // Sett inStock = false for alle forslag så brukeren kan huke av det de faktisk har
+        const initialItems = defaultItems.map((item) => ({ ...item, inStock: false }));
+        setItems(initialItems);
+        setSummary(computeLocalSummary(initialItems));
+
+        if (dashboard && onDashboardUpdated) {
+          const updatedDashboard = await saveUserDashboard(dashboard.userId, {
+            email: currentUser?.email || dashboard.email,
+            customInventoryItems: initialItems,
+            inventoryStockMap: {}
+          });
+          onDashboardUpdated(updatedDashboard);
+        }
+        onInventoryUpdated?.();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Kunne ikke hente forslag til basisvarer');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -442,7 +475,7 @@ export default function InventoryView({
           <div className="flex items-center gap-2.5 self-start sm:self-auto">
             {summary && (
               <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] hidden sm:inline-block tabular-nums">
-                {summary.inStock} av {summary.total} på lager ({Math.round((summary.inStock / summary.total) * 100)}%)
+                {summary.inStock} av {summary.total} på lager ({summary.total > 0 ? Math.round((summary.inStock / summary.total) * 100) : 0}%)
               </span>
             )}
             <button
@@ -581,6 +614,35 @@ export default function InventoryView({
         <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-12 text-center text-[#5C544B] flex flex-col items-center justify-center min-h-[240px] shadow-soft-card">
           <RefreshCw className="w-8 h-8 animate-spin text-[#4E6E58] mb-3" />
           <p className="text-sm">Laster kjøkkenskapet...</p>
+        </div>
+      ) : items.length === 0 ? (
+        <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-8 sm:p-12 text-center text-[#26221E] shadow-soft-card space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-[#EBF1EC] text-[#4E6E58] flex items-center justify-center mx-auto mb-2">
+            <PackageCheck className="w-7 h-7" />
+          </div>
+          <h3 className="font-serif text-2xl font-normal text-[#26221E]">
+            {dashboard?.household ? 'Felles kjøkkenskap er klart' : 'Ditt private kjøkkenskap er klart'}
+          </h3>
+          <p className="text-sm text-[#5C544B] max-w-md mx-auto">
+            Legg inn det dere faktisk har hjemme, eller start med et forslag til basisvarer for å spare tid.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={handleOpenAddModal}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] text-sm font-semibold rounded-2xl transition-all shadow-sm min-h-[48px]"
+            >
+              <Plus className="w-4 h-4" />
+              <span>+ Legg til matvare</span>
+            </button>
+            <button
+              type="button"
+              onClick={handlePopulateSuggestedItems}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#F2EDE4] hover:bg-[#EAE3D7] border border-[#E6DFD3] text-[#5C544B] text-sm font-medium rounded-2xl transition-all min-h-[48px]"
+            >
+              <span>Fyll inn forslag til basisvarer (valgfritt)</span>
+            </button>
+          </div>
         </div>
       ) : filteredItems.length === 0 ? (
         <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-12 text-center text-[#5C544B] space-y-3 shadow-soft-card">

@@ -68,6 +68,7 @@ export default function HomePage() {
   // Bruker og autentiseringstilstand
   const [currentUser, setCurrentUser] = useState<GoogleUserProfile | null>(null);
   const [userDashboard, setUserDashboard] = useState<UserDashboardData | null>(null);
+  const [isDashboardLoading, setIsDashboardLoading] = useState<boolean>(true);
   const [authInitialized, setAuthInitialized] = useState<boolean>(false);
 
   // Egendefinert e-post login input
@@ -126,10 +127,14 @@ export default function HomePage() {
     };
   }, []);
 
-  // Tving øyeblikkelig synk mot Supabase sky ved klikk
+  // Tving øyeblikkelig synk mot Supabase sky ved klikk (viser diagnostikk hvis feil)
   const handleForceSync = async () => {
     if (!currentUser) return;
-    setPlanStatus({ state: 'working', message: 'Tvinger øyeblikkelig synk med Supabase...' });
+    if (cloudSyncStatus.state === 'ERROR') {
+      setPlanStatus({ state: 'done', message: `Sky-status: ${cloudSyncStatus.message}` });
+    } else {
+      setPlanStatus({ state: 'working', message: 'Tvinger øyeblikkelig synk med Supabase...' });
+    }
     try {
       const fresh = await pullLatestFromSupabase(currentUser.id, currentUser.email);
       if (fresh) {
@@ -144,10 +149,16 @@ export default function HomePage() {
       } else {
         const loaded = await loadUserDashboard(currentUser.id, [], undefined, currentUser.email);
         setUserDashboard(loaded);
-        setPlanStatus({ state: 'done', message: '✓ Dashboard oppdatert' });
+        setPlanStatus({
+          state: 'done',
+          message: cloudSyncStatus.state === 'ERROR' ? `Sky-status: ${cloudSyncStatus.message}` : '✓ Dashboard oppdatert'
+        });
       }
     } catch {
-      setPlanStatus({ state: 'done', message: 'Synk fullført lokalt' });
+      setPlanStatus({
+        state: 'done',
+        message: cloudSyncStatus.state === 'ERROR' ? `Sky-status: ${cloudSyncStatus.message}` : 'Synk fullført lokalt'
+      });
     }
   };
 
@@ -243,10 +254,12 @@ export default function HomePage() {
   useEffect(() => {
     if (!currentUser) {
       setUserDashboard(null);
+      setIsDashboardLoading(false);
       return;
     }
 
     const fetchDashboard = async () => {
+      setIsDashboardLoading(true);
       try {
         const dashboard = await loadUserDashboard(currentUser.id, [], undefined, currentUser.email);
         setUserDashboard(dashboard);
@@ -260,16 +273,19 @@ export default function HomePage() {
         }
       } catch (err) {
         console.warn('Kunne ikke laste dashboard:', err);
+      } finally {
+        setIsDashboardLoading(false);
       }
     };
 
     fetchDashboard();
   }, [currentUser?.id, currentUser?.email]);
 
-  // 2b. Sanntids sky-synk mellom enheter (f.eks. Mac og iPhone) via Supabase polling og focus
+  // 2b. Sanntids sky-synk mellom enheter (f.eks. Mac og iPhone) via Supabase polling, visibilitychange og focus
   useEffect(() => {
     if (!currentUser) return;
 
+    let lastWakeSync = 0;
     const syncCloud = async () => {
       try {
         const cloudData = await pullLatestFromSupabase(currentUser.id, currentUser.email);
@@ -288,14 +304,32 @@ export default function HomePage() {
     };
 
     const intervalId = setInterval(syncCloud, 5000);
-    const onFocus = () => { syncCloud(); };
-    window.addEventListener('focus', onFocus);
-    window.addEventListener('online', onFocus);
+    const onWakeup = () => {
+      const now = Date.now();
+      if (now - lastWakeSync > 10000) {
+        lastWakeSync = now;
+        syncCloud();
+      }
+    };
+    const onVisibilityChange = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        onWakeup();
+      }
+    };
+
+    window.addEventListener('focus', onWakeup);
+    window.addEventListener('online', onWakeup);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisibilityChange);
+    }
 
     return () => {
       clearInterval(intervalId);
-      window.removeEventListener('focus', onFocus);
-      window.removeEventListener('online', onFocus);
+      window.removeEventListener('focus', onWakeup);
+      window.removeEventListener('online', onWakeup);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
     };
   }, [currentUser?.id, currentUser?.email, userDashboard?.updatedAt]);
 
@@ -640,6 +674,7 @@ export default function HomePage() {
           <MealPlanView
             currentUser={currentUser}
             userDashboard={userDashboard || undefined}
+            isDashboardLoading={isDashboardLoading}
             macroTargets={activeMacroTargets}
             chefModes={userDashboard?.chefModes}
             onPlanUpdated={handleMealPlanUpdated}

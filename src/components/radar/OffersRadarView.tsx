@@ -125,34 +125,36 @@ export default function OffersRadarView({
   // Progressive Disclosure: Trekkspill for 70 tilbud (skjult som standard)
   const [isOffersAccordionOpen, setIsOffersAccordionOpen] = useState<boolean>(false);
 
-  // 1. Last handleliste og avhukings-tilstand
+  // 1. Last handleliste og avkryssinger fra props, brukerens personlige/felles dashboard eller fallback
   useEffect(() => {
     if (initialShoppingList && initialShoppingList.length > 0) {
       setShoppingList(initialShoppingList);
       return;
     }
 
-    if (typeof window !== 'undefined') {
+    // Bruk brukerens personlige eller felles dashboard hvis tilpasset ukeplan finnes
+    if (dashboard?.customMealPlan?.shoppingList && Array.isArray(dashboard.customMealPlan.shoppingList) && dashboard.customMealPlan.shoppingList.length > 0) {
+      setShoppingList(dashboard.customMealPlan.shoppingList);
+      return;
+    }
+
+    if (dashboard?.checkedShoppingItemIds && Array.isArray(dashboard.checkedShoppingItemIds)) {
+      const checkedMap: Record<string, boolean> = {};
+      for (const id of dashboard.checkedShoppingItemIds) {
+        checkedMap[id] = true;
+      }
+      setCheckedItemIds(checkedMap);
+    } else if (typeof window !== 'undefined') {
       const savedChecked = localStorage.getItem('checked_shopping_items');
       if (savedChecked) {
         try {
           setCheckedItemIds(JSON.parse(savedChecked));
         } catch {}
       }
-
-      const savedPlan = localStorage.getItem('user_mealplan');
-      if (savedPlan) {
-        try {
-          const parsed = JSON.parse(savedPlan);
-          if (parsed.shoppingList && Array.isArray(parsed.shoppingList)) {
-            setShoppingList(parsed.shoppingList);
-            return;
-          }
-        } catch {}
-      }
     }
 
     fetch('./data/default-mealplan.json')
+      .catch(() => fetch('/matplanpluss/data/default-mealplan.json'))
       .catch(() => fetch('/data/default-mealplan.json'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -161,11 +163,12 @@ export default function OffersRadarView({
         }
       })
       .catch(() => {});
-  }, [initialShoppingList]);
+  }, [initialShoppingList, dashboard?.customMealPlan, dashboard?.checkedShoppingItemIds]);
 
   // 2. Last alle 70 tilbud fra ukens kundeaviser
   useEffect(() => {
     fetch('./data/weekly-offers.json')
+      .catch(() => fetch('/matplanpluss/data/weekly-offers.json'))
       .catch(() => fetch('/data/weekly-offers.json'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -240,12 +243,19 @@ export default function OffersRadarView({
     calculateRoute(userLocation, travelMode);
   }, [userLocation.lat, userLocation.lng, travelMode, shoppingList.length]);
 
-  // Avhuking av vare i butikken (interaktiv handleliste)
+  // Avhuking av vare i butikken (interaktiv handleliste synket til sky)
   const toggleCheckItem = (itemId: string) => {
     setCheckedItemIds((prev) => {
       const next = { ...prev, [itemId]: !prev[itemId] };
       if (typeof window !== 'undefined') {
         localStorage.setItem('checked_shopping_items', JSON.stringify(next));
+      }
+      if (dashboard && currentUser && onDashboardUpdated) {
+        const checkedArray = Object.keys(next).filter((id) => next[id]);
+        saveUserDashboard(currentUser.id, {
+          email: currentUser.email || dashboard.email,
+          checkedShoppingItemIds: checkedArray
+        }).then(onDashboardUpdated).catch(() => {});
       }
       return next;
     });
