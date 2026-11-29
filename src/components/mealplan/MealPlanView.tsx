@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Calendar,
   ChefHat,
@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import {
   DEFAULT_USER_MACRO_TARGETS,
+  cleanSlug,
+  getIngredientNutritionPer100g,
   scaleMealPlanToMacroTargets
 } from '../../services/mealplan/dynamicMacroScaler';
 import {
@@ -40,6 +42,7 @@ import type {
   InventoryItem,
   MealPlanDay,
   NormalizedOffer,
+  RecipeIngredient,
   UserMacroTargets,
   WeeklyMealPlanResponse
 } from '../../types/contracts';
@@ -158,6 +161,7 @@ export default function MealPlanView({
   const [isStepsOpen, setIsStepsOpen] = useState<boolean>(false);
   const [swappingDay, setSwappingDay] = useState<boolean>(false);
   const [generatingWeeklyAi, setGeneratingWeeklyAi] = useState<boolean>(false);
+  const autoAddedItemIdsRef = useRef<Set<string>>(new Set());
 
   // Henter effektivt inventar ved å flette base-inventar med userDashboard
   const getEffectiveInventory = async (): Promise<InventoryItem[]> => {
@@ -187,8 +191,19 @@ export default function MealPlanView({
     const updatedDays = plan.days.map((day) => ({
       ...day,
       ingredients: day.ingredients.map((ing) => {
+        const baseSlug = cleanSlug(ing.name.split('(')[0].trim());
+        const fullSlug = cleanSlug(ing.name);
         const ingId = ing.name.toLowerCase().trim().replace(/[^a-z0-9æøå]/gi, '-');
-        const inStock = stockMap[ingId] !== undefined ? stockMap[ingId] : ing.inStock;
+
+        let inStock = ing.inStock;
+        if (stockMap[baseSlug] !== undefined) {
+          inStock = stockMap[baseSlug];
+        } else if (stockMap[fullSlug] !== undefined) {
+          inStock = stockMap[fullSlug];
+        } else if (stockMap[ingId] !== undefined) {
+          inStock = stockMap[ingId];
+        }
+
         return { ...ing, inStock };
       })
     }));
@@ -196,6 +211,121 @@ export default function MealPlanView({
       ...plan,
       days: updatedDays
     };
+  };
+
+  // Toveis hurtig-toggle direkte fra oppskriftens ingrediensliste:
+  // Kjøp -> På lager (legges til i kjøkkenskapet) og På lager -> Kjøp (angres / slettes hvis nyopprettet)
+  const handleToggleIngredientStock = (ing: RecipeIngredient) => {
+    if (!mealPlanData?.days) return;
+
+    const baseItems: InventoryItem[] = [...(userDashboard?.customInventoryItems ?? [])];
+    const fullSlug = cleanSlug(ing.name);
+    const baseName = ing.name.split('(')[0].trim() || ing.name;
+    const canonicalId = cleanSlug(baseName) || fullSlug;
+    const nextInStock = !ing.inStock;
+
+    const existingIndex = baseItems.findIndex(
+      (item) =>
+        item.id === canonicalId ||
+        item.id === fullSlug ||
+        cleanSlug(item.name) === canonicalId ||
+        cleanSlug(item.name) === fullSlug ||
+        item.searchKeywords?.some((k) => cleanSlug(k) === canonicalId || cleanSlug(k) === fullSlug)
+    );
+    const existing = existingIndex >= 0 ? baseItems[existingIndex] : undefined;
+
+    let nextItems: InventoryItem[] = [...baseItems];
+    const updatedStockMap: Record<string, boolean> = { ...(userDashboard?.inventoryStockMap || {}) };
+
+    if (nextInStock) {
+      if (existing) {
+        nextItems[existingIndex] = { ...existing, inStock: true };
+        updatedStockMap[existing.id] = true;
+        updatedStockMap[canonicalId] = true;
+      } else {
+        const nutrition = getIngredientNutritionPer100g(baseName, baseItems);
+        const newItem: InventoryItem = {
+          id: canonicalId,
+          name: baseName,
+          category: ing.category || 'Annet',
+          inStock: true,
+          proteinPer100g: nutrition.protein,
+          kcalPer100g: nutrition.kcal,
+          isCarbBase: /ris|potet|pasta|fusilli|quinoa|nudler|havre/i.test(baseName),
+          searchKeywords: [baseName.toLowerCase()]
+        };
+        nextItems.push(newItem);
+        autoAddedItemIdsRef.current.add(canonicalId);
+        updatedStockMap[canonicalId] = true;
+      }
+    } else {
+      if (existing && autoAddedItemIdsRef.current.has(existing.id)) {
+        nextItems = nextItems.filter((item) => item.id !== existing.id);
+        autoAddedItemIdsRef.current.delete(existing.id);
+        updatedStockMap[existing.id] = false;
+        updatedStockMap[canonicalId] = false;
+      } else if (existing) {
+        nextItems[existingIndex] = { ...existing, inStock: false };
+        updatedStockMap[existing.id] = false;
+        updatedStockMap[canonicalId] = false;
+      } else {
+        updatedStockMap[canonicalId] = false;
+        updatedStockMap[fullSlug] = false;
+      }
+    }
+
+    // 0 ms optimistisk oppdatering på tvers av alle 5 dager i ukeplanen
+    const updatedDays = mealPlanData.days.map((day) => ({
+      ...day,
+      ingredients: day.ingredients.map((dIng) => {
+        const dBaseSlug = cleanSlug(dIng.name.split('(')[0].trim());
+        const dFullSlug = cleanSlug(dIng.name);
+        if (dBaseSlug === canonicalId || dFullSlug === fullSlug) {
+          return { ...dIng, inStock: nextInStock };
+        }
+        return dIng;
+      })
+    }));
+
+    const normalized = buildNormalizedWeeklyPlan(
+      updatedDays,
+      nextItems,
+      weeklyOffersState,
+      macroTargets,
+      chefModes
+    );
+
+    setMealPlanData(normalized.plan);
+    onPlanUpdated?.(normalized.plan);
+
+    if (currentUser?.id) {
+      saveUserDashboard(currentUser.id, {
+        email: currentUser.email,
+        customInventoryItems: nextItems,
+        inventoryStockMap: updatedStockMap,
+        inventoryInitialized: true,
+        customMealPlan: normalized.plan
+      })
+        .then((saved) => {
+          onDashboardUpdated?.(saved);
+        })
+        .catch((err) => {
+          console.warn('Kunne ikke synke kjøkkenskapstatus til skyen:', err);
+        });
+    }
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('matplan_plan_status', {
+          detail: {
+            state: 'done',
+            message: nextInStock
+              ? `Lagt i kjøkkenskap: ${baseName} (trykk igjen for å angre)`
+              : `Satt tilbake til kjøp: ${baseName}`
+          }
+        })
+      );
+    }
   };
 
   // Generer helt ny ukeplan med KI-kokken (eller lokal motor som fallback)
@@ -722,13 +852,24 @@ export default function MealPlanView({
                         key={idx}
                         className="py-2.5 px-0 flex items-center justify-between gap-2 text-xs"
                       >
-                        {/* Venstre: Ikon + Navn + Mengde */}
+                        {/* Venstre: Klikkbart statusikon + Navn + Mengde */}
                         <div className="flex items-center gap-2 min-w-0 flex-1">
-                          {ing.inStock ? (
-                            <CheckCircle2 className="w-4 h-4 text-[#4E6E58] shrink-0" />
-                          ) : (
-                            <ShoppingCart className="w-4 h-4 text-[#A64E36] shrink-0" />
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleIngredientStock(ing)}
+                            className="inline-flex items-center justify-center p-1 -ml-1 rounded-lg hover:bg-[#F2EDE4] active:scale-95 transition-all cursor-pointer shrink-0"
+                            title={
+                              ing.inStock
+                                ? 'På lager i kjøkkenskapet – trykk for å angre / sette til kjøp'
+                                : 'Trykk for å registrere som kjøpt og legge i kjøkkenskap'
+                            }
+                          >
+                            {ing.inStock ? (
+                              <CheckCircle2 className="w-4 h-4 text-[#4E6E58]" />
+                            ) : (
+                              <ShoppingCart className="w-4 h-4 text-[#A64E36]" />
+                            )}
+                          </button>
                           <div className="flex items-baseline gap-1.5 min-w-0">
                             <span className="font-semibold text-[#26221E] truncate sm:overflow-visible">
                               {ing.name}
@@ -739,12 +880,15 @@ export default function MealPlanView({
                           </div>
                         </div>
 
-                        {/* Høyre: Tilbuds-badge + Status */}
+                        {/* Høyre: Tilbuds-badge + Interaktiv Kjøp / På lager-knapp */}
                         <div className="flex items-center gap-1.5 shrink-0">
                           {bestOffer && chainBadge && (
                             <button
                               type="button"
-                              onClick={() => setSelectedFlyerOffer(bestOffer)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedFlyerOffer(bestOffer);
+                              }}
                               className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold border flex items-center gap-1 transition-all cursor-pointer ${chainBadge.badgeClass}`}
                               title="Vis i kundeavis"
                             >
@@ -752,15 +896,22 @@ export default function MealPlanView({
                             </button>
                           )}
 
-                          <span
-                            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                          <button
+                            type="button"
+                            onClick={() => handleToggleIngredientStock(ing)}
+                            title={
                               ing.inStock
-                                ? 'bg-[#EBF1EC] text-[#36513F] border-[#C9DEC9]'
-                                : 'bg-[#F9ECE7] text-[#8F3F29] border-[#E8CEC5]'
+                                ? 'På lager i kjøkkenskapet – trykk for å angre / sette til kjøp'
+                                : 'Trykk for å registrere som kjøpt og legge i kjøkkenskap'
+                            }
+                            className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[10px] font-semibold border active:scale-95 transition-all cursor-pointer ${
+                              ing.inStock
+                                ? 'bg-[#EBF1EC] hover:bg-[#DDEADF] text-[#36513F] border-[#C9DEC9]'
+                                : 'bg-[#F9ECE7] hover:bg-[#F3DFD7] text-[#8F3F29] border-[#E8CEC5]'
                             }`}
                           >
-                            {ing.inStock ? 'På lager' : 'Kjøp'}
-                          </span>
+                            {ing.inStock ? '✓ På lager' : '+ Kjøp'}
+                          </button>
                         </div>
                       </div>
                     );
