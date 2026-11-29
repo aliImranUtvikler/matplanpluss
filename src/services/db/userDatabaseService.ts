@@ -30,7 +30,10 @@ import type {
   WeeklyMealPlanResponse
 } from '@/types/contracts';
 import { DEFAULT_CHEF_MODE_PREFERENCES } from '@/types/contracts';
-import { getCanonicalUserId } from '@/services/auth/googleSsoService';
+import {
+  ensureValidSupabaseAccessToken,
+  getCanonicalUserId
+} from '@/services/auth/googleSsoService';
 
 // ============================================================================
 // 1. TYPER & KONTRAKTER FOR PER-BRUKER & FELLES HUSSTAND DASHBOARD
@@ -572,6 +575,7 @@ export async function createHouseholdInviteInCloud(
   authToken?: string
 ): Promise<{ inviteCode: string; householdId: string; sharedDashboard: UserDashboardData }> {
   const canonicalUserId = currentUserEmail ? getCanonicalUserId(currentUserEmail, currentUserId) : currentUserId;
+  const effectiveAuthToken = authToken || (await ensureValidSupabaseAccessToken());
   let householdId = getLinkedHouseholdId(canonicalUserId, currentUserEmail);
   if (!householdId) {
     householdId = `household_${Math.random().toString(36).substring(2, 9)}_${Date.now().toString(36)}`;
@@ -581,7 +585,7 @@ export async function createHouseholdInviteInCloud(
   const resolvedName = householdName || 'Vår Felles Husstand';
 
   // Hent nåværende dashboard for å bygge felles tilstand
-  const current = await loadUserDashboard(canonicalUserId, [], authToken, currentUserEmail);
+  const current = await loadUserDashboard(canonicalUserId, [], effectiveAuthToken, currentUserEmail);
   const memberEmails = Array.from(new Set([
     ...(current.household?.memberEmails || []),
     currentUserEmail,
@@ -620,7 +624,7 @@ export async function createHouseholdInviteInCloud(
   const supabase = getSupabaseConfig();
   if (supabase) {
     const headers = {
-      ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+      ...buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken, 'resolution=merge-duplicates,return=representation'),
       'Content-Type': 'application/json'
     };
 
@@ -709,24 +713,15 @@ export async function joinHouseholdByCodeOrEmail(
   }
 
   const canonicalUserId = currentUserEmail ? getCanonicalUserId(currentUserEmail, currentUserId) : currentUserId;
+  const effectiveAuthToken = authToken || (await ensureValidSupabaseAccessToken());
   const isCode = cleanInput.toUpperCase().startsWith('HUS-') || /^[A-Z0-9]{4,10}$/i.test(cleanInput);
 
   let targetHouseholdId: string | null = null;
   let targetDashboard: UserDashboardData | null = null;
 
-  // Hurtigkobling for demo Alex & Luna
-  const isAlexLunaDemo =
-    cleanInput.toLowerCase().includes('luna') ||
-    cleanInput.toLowerCase().includes('alex') ||
-    cleanInput.toUpperCase() === 'HUS-ALEXLUNA';
-
-  if (isAlexLunaDemo) {
-    targetHouseholdId = 'household_alex_luna';
-  }
-
   const supabase = getSupabaseConfig();
-  if (supabase && !targetHouseholdId) {
-    const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
+  if (supabase) {
+    const headers = buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken);
 
     try {
       const lookupKey = isCode
@@ -738,18 +733,6 @@ export async function joinHouseholdByCodeOrEmail(
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
           targetHouseholdId = rows[0].payload.householdId || rows[0].payload.linkedHouseholdId || rows[0].payload.household?.householdId;
-        }
-      }
-
-      // Hvis ikke funnet som invite_email, prøv direkte oppslag på partnerens epost / canonicalUserId
-      if (!targetHouseholdId && !isCode) {
-        const partnerCanon = getCanonicalUserId(cleanInput);
-        const pRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(partnerCanon)}&select=user_id,payload,updated_at`, { headers });
-        if (pRes.ok) {
-          const pRows = await pRes.json();
-          if (Array.isArray(pRows) && pRows.length > 0 && pRows[0].payload) {
-            targetHouseholdId = pRows[0].payload.linkedHouseholdId || pRows[0].payload.household?.householdId;
-          }
         }
       }
     } catch (err) {
@@ -772,7 +755,7 @@ export async function joinHouseholdByCodeOrEmail(
   // Last det felles dashboardet
   if (supabase) {
     try {
-      const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
+      const headers = buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken);
       const res = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(targetHouseholdId)}&select=user_id,payload,updated_at`, { headers });
       if (res.ok) {
         const rows = await res.json();
@@ -833,7 +816,7 @@ export async function joinHouseholdByCodeOrEmail(
   if (supabase) {
     try {
       const postHeaders = {
-        ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+        ...buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken, 'resolution=merge-duplicates,return=representation'),
         'Content-Type': 'application/json'
       };
 
@@ -905,6 +888,7 @@ export async function leaveHousehold(
   authToken?: string
 ): Promise<UserDashboardData> {
   const canonicalUserId = currentUserEmail ? getCanonicalUserId(currentUserEmail, currentUserId) : currentUserId;
+  const effectiveAuthToken = authToken || (await ensureValidSupabaseAccessToken());
   const householdId = getLinkedHouseholdId(canonicalUserId, currentUserEmail);
 
   // 1. Fjern fra lokal koblingstabell
@@ -927,7 +911,7 @@ export async function leaveHousehold(
   const supabase = getSupabaseConfig();
   if (supabase) {
     const postHeaders = {
-      ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+      ...buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken, 'resolution=merge-duplicates,return=representation'),
       'Content-Type': 'application/json'
     };
 
@@ -947,7 +931,7 @@ export async function leaveHousehold(
       if (householdId && currentUserEmail) {
         const cleanE = currentUserEmail.trim().toLowerCase();
         const getRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(householdId)}&select=user_id,payload,updated_at`, {
-          headers: buildSupabaseHeaders(supabase.anonKey, authToken)
+          headers: buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken)
         });
         if (getRes.ok) {
           const rows = await getRes.json();
@@ -1043,17 +1027,20 @@ export function buildSupabaseHeaders(
 /**
  * Parser detaljerte feilmeldinger fra Supabase REST og returnerer en forståelig norsk melding
  */
-async function parseSupabaseError(res: Response): Promise<string> {
+async function parseSupabaseError(res: Response, hasAuthToken: boolean = false): Promise<string> {
+  if ((res.status === 401 || res.status === 403) && !hasAuthToken) {
+    return 'Ny sikkerhetslås aktiv – logg ut og inn med Google én gang';
+  }
   try {
     const json = await res.json();
     if (res.status === 404 || json.code === 'PGRST205') {
       return 'Tabellen user_dashboards mangler i Supabase (kjør supabase/schema.sql)';
     }
     if (res.status === 403 || json.code === '42501') {
-      return 'RLS blokkerer tilgang i Supabase (kjør supabase/schema.sql)';
+      return 'RLS blokkerer tilgang i Supabase (kjør supabase/lockdown_rls.sql)';
     }
     if (res.status === 401) {
-      return 'Ugyldig eller avvist Supabase API-nøkkel';
+      return 'Ugyldig eller utløpt sesjon mot Supabase';
     }
     if (json.message) {
       return `Supabase feil: ${json.message}`;
@@ -1098,6 +1085,7 @@ export async function loadUserDashboard(
   }
 
   const canonicalUserId = userEmail ? getCanonicalUserId(userEmail, userId) : userId;
+  const effectiveAuthToken = authToken || (await ensureValidSupabaseAccessToken());
 
   // Sjekk om brukeren er del av en felles husstand i lokal cache
   let householdId = getLinkedHouseholdId(canonicalUserId, userEmail);
@@ -1106,7 +1094,7 @@ export async function loadUserDashboard(
   const supabase = getSupabaseConfig();
   if (!householdId && supabase) {
     try {
-      const authHdr = buildSupabaseHeaders(supabase.anonKey, authToken);
+      const authHdr = buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken);
       // A. Sjekk om brukerens egen sky-rad har en aktiv household_id inne i payload
       const uRes = await fetch(`${supabase.url}/rest/v1/user_dashboards?user_id=eq.${encodeURIComponent(canonicalUserId)}&select=user_id,payload,updated_at`, { headers: authHdr });
       if (uRes.ok) {
@@ -1169,7 +1157,7 @@ export async function loadUserDashboard(
         ? `user_id=eq.${encodeURIComponent(householdId)}`
         : `user_id=eq.${encodeURIComponent(canonicalUserId)}`;
       const endpoint = `${supabase.url}/rest/v1/user_dashboards?${queryParam}&select=user_id,payload,updated_at`;
-      const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
+      const headers = buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken);
 
       const res = await fetch(endpoint, { method: 'GET', headers });
       if (res.ok) {
@@ -1192,7 +1180,7 @@ export async function loadUserDashboard(
         } else if (Array.isArray(rows) && rows.length === 0 && localData) {
           // Ingen rad i Supabase ennå for brukeren, men localData finnes i localStorage!
           // Last opp localData umiddelbart til Supabase for å seede skyen:
-          saveUserDashboard(canonicalUserId, localData, authToken).catch(() => {});
+          saveUserDashboard(canonicalUserId, localData, effectiveAuthToken).catch(() => {});
           setCloudSyncStatus({
             state: 'SYNCED',
             lastSyncedAt: new Date().toLocaleTimeString('nb-NO'),
@@ -1201,7 +1189,7 @@ export async function loadUserDashboard(
           return localData;
         }
       } else {
-        const errorDesc = await parseSupabaseError(res);
+        const errorDesc = await parseSupabaseError(res, Boolean(effectiveAuthToken));
         setCloudSyncStatus({
           state: 'ERROR',
           message: errorDesc
@@ -1258,7 +1246,7 @@ export async function loadUserDashboard(
   }
 
   // Forsøk å lagre det innledende dashboardet asynkront i bakgrunnen
-  saveUserDashboard(canonicalUserId, freshData, authToken).catch(() => {});
+  saveUserDashboard(canonicalUserId, freshData, effectiveAuthToken).catch(() => {});
 
   return freshData;
 }
@@ -1277,6 +1265,7 @@ export async function pullLatestFromSupabase(
   if (!supabase || !userId) return null;
 
   const canonicalUserId = userEmail ? getCanonicalUserId(userEmail, userId) : userId;
+  const effectiveAuthToken = authToken || (await ensureValidSupabaseAccessToken());
   const householdId = getLinkedHouseholdId(canonicalUserId, userEmail);
   const primaryStorageKey = householdId
     ? getHouseholdStorageKey(householdId)
@@ -1297,7 +1286,7 @@ export async function pullLatestFromSupabase(
       ? `user_id=eq.${encodeURIComponent(householdId)}`
       : `user_id=eq.${encodeURIComponent(canonicalUserId)}`;
     const endpoint = `${supabase.url}/rest/v1/user_dashboards?${queryParam}&select=user_id,payload,updated_at`;
-    const headers = buildSupabaseHeaders(supabase.anonKey, authToken);
+    const headers = buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken);
 
     const res = await fetch(endpoint, { method: 'GET', headers });
     if (res.ok) {
@@ -1320,6 +1309,12 @@ export async function pullLatestFromSupabase(
         });
         return cloudData;
       }
+    } else if (res.status === 401 || res.status === 403) {
+      const errorDesc = await parseSupabaseError(res, Boolean(effectiveAuthToken));
+      setCloudSyncStatus({
+        state: 'ERROR',
+        message: errorDesc
+      });
     }
   } catch (err) {
     console.warn('[pullLatestFromSupabase] Feil ved henting fra Supabase:', err);
@@ -1445,10 +1440,11 @@ export async function saveUserDashboard(
   const supabase = getSupabaseConfig();
   if (supabase) {
     try {
+      const effectiveAuthToken = authToken || (await ensureValidSupabaseAccessToken());
       setCloudSyncStatus({ state: 'SYNCING', message: 'Synkroniserer med Supabase...' });
       const endpoint = `${supabase.url}/rest/v1/user_dashboards?on_conflict=user_id`;
       const headers = {
-        ...buildSupabaseHeaders(supabase.anonKey, authToken, 'resolution=merge-duplicates,return=representation'),
+        ...buildSupabaseHeaders(supabase.anonKey, effectiveAuthToken, 'resolution=merge-duplicates,return=representation'),
         'Content-Type': 'application/json'
       };
 
@@ -1483,7 +1479,7 @@ export async function saveUserDashboard(
           message: 'Synket med Supabase sky'
         });
       } else {
-        const errorDesc = await parseSupabaseError(res);
+        const errorDesc = await parseSupabaseError(res, Boolean(effectiveAuthToken));
         setCloudSyncStatus({
           state: 'ERROR',
           message: errorDesc

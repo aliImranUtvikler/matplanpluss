@@ -21,7 +21,10 @@ import type {
   WeeklyMealPlanResponse
 } from '../../types/contracts';
 import { FALLBACK_SUPABASE_URL, buildSupabaseHeaders } from '../db/userDatabaseService';
-import { getSupabaseAuthToken } from '../auth/googleSsoService';
+import {
+  ensureValidSupabaseAccessToken,
+  getRawGoogleIdToken
+} from '../auth/googleSsoService';
 import {
   findMatchingOffersForIngredientName,
   matchOffersToShoppingList
@@ -79,7 +82,7 @@ const VALID_CATEGORIES: ReadonlySet<OfferCategory> = new Set([
   'Annet'
 ]);
 
-function getEdgeFunctionEndpoint(): { url: string; headers: Record<string, string> } {
+async function getEdgeFunctionEndpoint(): Promise<{ url: string; headers: Record<string, string> }> {
   const rawUrl =
     (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_SUPABASE_URL) ||
     FALLBACK_SUPABASE_URL;
@@ -88,7 +91,8 @@ function getEdgeFunctionEndpoint(): { url: string; headers: Record<string, strin
 
   const baseUrl = rawUrl.trim().replace(/^["']|["']$/g, '').replace(/\/$/, '');
   const anonKey = rawAnon.trim().replace(/^["']|["']$/g, '');
-  const authToken = getSupabaseAuthToken();
+  const authToken = await ensureValidSupabaseAccessToken();
+  const googleIdToken = getRawGoogleIdToken();
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json'
@@ -96,8 +100,12 @@ function getEdgeFunctionEndpoint(): { url: string; headers: Record<string, strin
 
   if (anonKey) {
     Object.assign(headers, buildSupabaseHeaders(anonKey, authToken));
-  } else if (authToken) {
+  }
+  if (authToken) {
     headers['Authorization'] = `Bearer ${authToken}`;
+  }
+  if (googleIdToken) {
+    headers['x-google-id-token'] = googleIdToken;
   }
 
   return {
@@ -376,7 +384,7 @@ export async function generatePersonalWeeklyPlanWithAi(
   const { inventory, offers, macroTargets, chefModes, customPrompt, baseDays } = options;
 
   try {
-    const { url, headers } = getEdgeFunctionEndpoint();
+    const { url, headers } = await getEdgeFunctionEndpoint();
     const res = await fetch(url, {
       method: 'POST',
       headers,
@@ -461,7 +469,7 @@ export async function swapSingleDayRecipeWithAi(
   const combinedExcludes = Array.from(new Set([currentTitle, ...excludeTitles].filter(Boolean)));
 
   try {
-    const { url, headers } = getEdgeFunctionEndpoint();
+    const { url, headers } = await getEdgeFunctionEndpoint();
     const res = await fetch(url, {
       method: 'POST',
       headers,

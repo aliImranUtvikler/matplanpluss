@@ -754,7 +754,7 @@ export default function OffersRadarView({
         </div>
 
         {/* Pille-filter for Hele uka / Per oppskrift / Enkeltdag */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none -mx-1 px-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setShoppingScope('ALL')}
@@ -778,6 +778,8 @@ export default function OffersRadarView({
           >
             Per oppskrift
           </button>
+
+          <span className="h-4 w-px bg-[#E6DFD3] mx-0.5 hidden sm:inline-block" aria-hidden="true" />
 
           {dayShoppingGroups.map(({ day, items }) => {
             const isSelected = shoppingScope === day.dayNumber;

@@ -17,17 +17,34 @@ CREATE TABLE IF NOT EXISTS public.user_dashboards (
 
 CREATE INDEX IF NOT EXISTS idx_user_dashboards_updated_at ON public.user_dashboards(updated_at DESC);
 
--- Tillat anonyme operasjoner under forutsetning av at URL og anon_key er i bruk
--- (For klienter som ikke har fullført OAuth GoTrue exchange ennå)
+-- Streng RLS på user_dashboards: Kun autentiserte brukere har tilgang (anon er stengt ute).
+-- Kjør supabase/lockdown_rls.sql for å installere can_read_user_dashboard / can_write_user_dashboard og ai_usage_log.
+REVOKE ALL ON TABLE public.user_dashboards FROM anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.user_dashboards TO authenticated, service_role;
 ALTER TABLE public.user_dashboards ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Anon and authenticated can access dashboards by user_id" ON public.user_dashboards;
-CREATE POLICY "Anon and authenticated can access dashboards by user_id"
-ON public.user_dashboards
-FOR ALL
-TO anon, authenticated
-USING (true)
-WITH CHECK (true);
+DROP POLICY IF EXISTS "Authenticated users read own or household dashboards" ON public.user_dashboards;
+DROP POLICY IF EXISTS "Authenticated users insert own or household dashboards" ON public.user_dashboards;
+DROP POLICY IF EXISTS "Authenticated users update own or household dashboards" ON public.user_dashboards;
+DROP POLICY IF EXISTS "Authenticated users delete own dashboards" ON public.user_dashboards;
+
+CREATE POLICY "Authenticated users read own or household dashboards"
+  ON public.user_dashboards FOR SELECT TO authenticated
+  USING (public.can_read_user_dashboard(user_id, payload));
+
+CREATE POLICY "Authenticated users insert own or household dashboards"
+  ON public.user_dashboards FOR INSERT TO authenticated
+  WITH CHECK (public.can_write_user_dashboard(user_id, payload));
+
+CREATE POLICY "Authenticated users update own or household dashboards"
+  ON public.user_dashboards FOR UPDATE TO authenticated
+  USING (public.can_write_user_dashboard(user_id, payload))
+  WITH CHECK (public.can_write_user_dashboard(user_id, payload));
+
+CREATE POLICY "Authenticated users delete own dashboards"
+  ON public.user_dashboards FOR DELETE TO authenticated
+  USING (user_id = public.canonical_user_id_for_email(lower(trim(coalesce(auth.jwt() ->> 'email', '')))));
 
 -- ----------------------------------------------------------------------------
 -- 2. HUSSTANDS- & WORKSPACE-MODELL (Strikte RLS-sikrede tabeller)

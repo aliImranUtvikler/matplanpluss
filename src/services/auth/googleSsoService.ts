@@ -44,6 +44,8 @@ export interface AuthSession {
   supabaseAccessToken?: string;
   /** Supabase refresh token */
   supabaseRefreshToken?: string;
+  /** Epoch millisekunder da Supabase access token utløper (med 60s margin) */
+  supabaseTokenExpiresAt?: number;
 }
 
 export interface GoogleJwtPayload {
@@ -429,8 +431,10 @@ export function signInWithGoogleCredential(jwtCredential: string): AuthSession {
   exchangeGoogleIdTokenWithSupabase(jwtCredential)
     .then((tokens) => {
       if (tokens.accessToken) {
+        const expiresInSec = Number(tokens.expiresIn) || 3600;
         session.supabaseAccessToken = tokens.accessToken;
         session.supabaseRefreshToken = tokens.refreshToken;
+        session.supabaseTokenExpiresAt = Date.now() + Math.max(60, expiresInSec - 60) * 1000;
         persistSessionToStorage(session);
         notifyAuthSubscribers(session);
       }
@@ -449,6 +453,131 @@ export function getSupabaseAuthToken(): string | undefined {
 }
 
 /**
+ * Returnerer rå Google ID-token (JWT) hvis den finnes og ikke er utløpt.
+ */
+export function getRawGoogleIdToken(): string | undefined {
+  const session = getCurrentAuthSession();
+  if (!session?.idToken) return undefined;
+
+  try {
+    const payload = decodeGoogleJwt(session.idToken);
+    if (payload.exp && payload.exp * 1000 <= Date.now()) {
+      return undefined;
+    }
+    return session.idToken;
+  } catch {
+    return undefined;
+  }
+}
+
+let pendingTokenRefreshPromise: Promise<string | undefined> | null = null;
+
+/**
+ * Sørger for at vi har et gyldig Supabase Auth JWT access_token:
+ * 1. Returnerer aktivt token dersom det ikke er utløpt.
+ * 2. Refresher automatisk via `grant_type=refresh_token` når utløpt eller innen 60s av utløp.
+ * 3. Veksler aktivt Google ID-token på nytt via `grant_type=id_token` hvis Supabase-token mangler.
+ */
+export async function ensureValidSupabaseAccessToken(): Promise<string | undefined> {
+  const session = getCurrentAuthSession();
+  if (!session) return undefined;
+
+  if (
+    session.supabaseAccessToken &&
+    (!session.supabaseTokenExpiresAt || Date.now() < session.supabaseTokenExpiresAt)
+  ) {
+    return session.supabaseAccessToken;
+  }
+
+  if (pendingTokenRefreshPromise) {
+    return pendingTokenRefreshPromise;
+  }
+
+  pendingTokenRefreshPromise = (async () => {
+    const latestSession = getCurrentAuthSession();
+    if (!latestSession) return undefined;
+
+    if (
+      latestSession.supabaseAccessToken &&
+      (!latestSession.supabaseTokenExpiresAt || Date.now() < latestSession.supabaseTokenExpiresAt)
+    ) {
+      return latestSession.supabaseAccessToken;
+    }
+
+    const supabaseUrl = (
+      (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_SUPABASE_URL) ||
+      'https://gjywizcxmnbqgfyttujm.supabase.co'
+    )
+      .trim()
+      .replace(/^["']|["']$/g, '')
+      .replace(/\/$/, '');
+    const rawAnonKey =
+      typeof process !== 'undefined' ? process.env?.NEXT_PUBLIC_SUPABASE_ANON_KEY : undefined;
+    const cleanAnonKey = rawAnonKey?.trim().replace(/^["']|["']$/g, '') || '';
+
+    // 3. Prøv refresh_token hvis tilgjengelig
+    if (latestSession.supabaseRefreshToken && supabaseUrl && cleanAnonKey && typeof window !== 'undefined') {
+      try {
+        const res = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: {
+            apikey: cleanAnonKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            refresh_token: latestSession.supabaseRefreshToken
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.access_token) {
+            const expiresInSec = Number(data.expires_in) || 3600;
+            const updatedSession: AuthSession = {
+              ...latestSession,
+              supabaseAccessToken: data.access_token,
+              supabaseRefreshToken: data.refresh_token || latestSession.supabaseRefreshToken,
+              supabaseTokenExpiresAt: Date.now() + Math.max(60, expiresInSec - 60) * 1000
+            };
+            persistSessionToStorage(updatedSession);
+            notifyAuthSubscribers(updatedSession);
+            return updatedSession.supabaseAccessToken;
+          }
+        }
+      } catch (err) {
+        console.warn('[GoogleSSO] Refresh av Supabase token feilet:', err);
+      }
+    }
+
+    // 4. Prøv id_token exchange dersom Google ID-token fortsatt er gyldig
+    const validIdToken = getRawGoogleIdToken();
+    if (validIdToken) {
+      const tokens = await exchangeGoogleIdTokenWithSupabase(validIdToken);
+      if (tokens.accessToken) {
+        const expiresInSec = Number(tokens.expiresIn) || 3600;
+        const updatedSession: AuthSession = {
+          ...latestSession,
+          supabaseAccessToken: tokens.accessToken,
+          supabaseRefreshToken: tokens.refreshToken || latestSession.supabaseRefreshToken,
+          supabaseTokenExpiresAt: Date.now() + Math.max(60, expiresInSec - 60) * 1000
+        };
+        persistSessionToStorage(updatedSession);
+        notifyAuthSubscribers(updatedSession);
+        return updatedSession.supabaseAccessToken;
+      }
+    }
+
+    return undefined;
+  })();
+
+  try {
+    return await pendingTokenRefreshPromise;
+  } finally {
+    pendingTokenRefreshPromise = null;
+  }
+}
+
+/**
  * Forsøker å veksle et Google ID-token inn mot Supabase GoTrue
  * (POST ${SUPABASE_URL}/auth/v1/token?grant_type=id_token).
  * Faller trygt tilbake uten feil dersom Supabase URL/nøkkel eller Google Provider ennå ikke er konfigurert.
@@ -456,13 +585,17 @@ export function getSupabaseAuthToken(): string | undefined {
 export async function exchangeGoogleIdTokenWithSupabase(googleIdToken: string): Promise<{
   accessToken?: string;
   refreshToken?: string;
+  expiresIn?: number;
   userId?: string;
   error?: string;
 }> {
   if (typeof window === 'undefined' || !googleIdToken) return {};
 
-  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://gjywizcxmnbqgfyttujm.supabase.co').replace(/\/$/, '');
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://gjywizcxmnbqgfyttujm.supabase.co')
+    .trim()
+    .replace(/^["']|["']$/g, '')
+    .replace(/\/$/, '');
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim().replace(/^["']|["']$/g, '');
 
   if (!supabaseUrl || !anonKey) {
     return {};
@@ -487,6 +620,7 @@ export async function exchangeGoogleIdTokenWithSupabase(googleIdToken: string): 
         return {
           accessToken: data.access_token,
           refreshToken: data.refresh_token,
+          expiresIn: Number(data.expires_in) || 3600,
           userId: data.user?.id
         };
       }

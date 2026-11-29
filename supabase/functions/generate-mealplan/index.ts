@@ -1,11 +1,60 @@
 // Supabase Edge Function: generate-mealplan (Deno)
-// Kaller Gemini 2.5 Flash med streng vegansk + peanøttfri validering på serversiden.
+// Kaller Gemini 2.5 Flash med streng vegansk + peanøttfri validering, CORS-hviteliste,
+// kryptografisk brukerverifisering, rate-limiting og input-begrensning på serversiden.
 
-const corsHeaders: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://aliimranutvikler.github.io',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+];
+
+const DEFAULT_GOOGLE_CLIENT_ID =
+  '605524032014-es9cn6hcjv83ljr1t3rmr3lehnvogsun.apps.googleusercontent.com';
+
+const MAX_BODY_BYTES = 65536;
+const RATE_LIMIT_PER_MINUTE = 4;
+const RATE_LIMIT_PER_HOUR = 15;
+const RATE_LIMIT_PER_24H = 40;
+
+const inMemoryRateLimitMap = new Map<string, number[]>();
+
+function getAllowedOrigins(): Set<string> {
+  const envOrigins = (Deno.env.get('ALLOWED_ORIGINS') || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  return new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]);
+}
+
+function isOriginAllowed(origin: string | null): boolean {
+  if (!origin) return true;
+  const cleanOrigin = origin.trim().replace(/\/$/, '');
+  return getAllowedOrigins().has(cleanOrigin);
+}
+
+function buildCorsHeaders(origin: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    'Access-Control-Allow-Headers':
+      'authorization, x-client-info, apikey, content-type, x-google-id-token',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    Vary: 'Origin',
+  };
+
+  if (origin && isOriginAllowed(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin.trim().replace(/\/$/, '');
+  }
+
+  return headers;
+}
+
+function sanitizeText(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
 
 const DAY_NAMES = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag'] as const;
 
@@ -114,7 +163,11 @@ interface MealDayPayload {
   prepTimeMinutes?: number;
 }
 
-function jsonResponse(body: unknown, status = 200): Response {
+function jsonResponse(
+  body: unknown,
+  status = 200,
+  corsHeaders: Record<string, string> = {}
+): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -122,6 +175,157 @@ function jsonResponse(body: unknown, status = 200): Response {
       'Content-Type': 'application/json',
     },
   });
+}
+
+async function verifyAuthenticatedUserEmail(req: Request): Promise<string | null> {
+  const supabaseUrl = (Deno.env.get('SUPABASE_URL') || '').trim().replace(/\/$/, '');
+  const envAnonKey = (Deno.env.get('SUPABASE_ANON_KEY') || '').trim();
+  const headerApiKey = (req.headers.get('apikey') || '').trim();
+  const authHeader = (req.headers.get('authorization') || '').trim();
+
+  // Forsøk 1: Supabase Auth JWT via /auth/v1/user
+  if (authHeader.toLowerCase().startsWith('bearer ')) {
+    const token = authHeader.slice(7).trim();
+    const isAnonToken =
+      !token ||
+      (envAnonKey && token === envAnonKey) ||
+      (headerApiKey && token === headerApiKey);
+
+    if (!isAnonToken && token.split('.').length === 3 && supabaseUrl) {
+      try {
+        const userRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            apikey: envAnonKey || headerApiKey,
+          },
+        });
+        if (userRes.ok) {
+          const userData = await userRes.json();
+          if (userData?.email) {
+            return String(userData.email).trim().toLowerCase();
+          }
+        }
+      } catch (err) {
+        console.error('[generate-mealplan] Feil ved verifisering av Supabase JWT:', err);
+      }
+    }
+  }
+
+  // Forsøk 2: Google ID-token verifisering via tokeninfo (trygg overgangsfase)
+  const googleIdToken = (req.headers.get('x-google-id-token') || '').trim();
+  if (googleIdToken && googleIdToken.split('.').length === 3) {
+    try {
+      const expectedAud = (Deno.env.get('GOOGLE_CLIENT_ID') || DEFAULT_GOOGLE_CLIENT_ID).trim();
+      const tokenInfoRes = await fetch(
+        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(googleIdToken)}`
+      );
+      if (tokenInfoRes.ok) {
+        const info = await tokenInfoRes.json();
+        const emailVerified = info?.email_verified === 'true' || info?.email_verified === true;
+        if (emailVerified && info?.aud === expectedAud && info?.email) {
+          return String(info.email).trim().toLowerCase();
+        }
+      }
+    } catch (err) {
+      console.error('[generate-mealplan] Feil ved Google tokeninfo-verifisering:', err);
+    }
+  }
+
+  return null;
+}
+
+async function checkAndRecordRateLimit(
+  verifiedEmail: string
+): Promise<{ allowed: boolean; message?: string }> {
+  const now = Date.now();
+  const oneMinuteAgo = now - 60_000;
+  const oneHourAgo = now - 3_600_000;
+
+  // 1. In-memory sliding window per verifiedEmail
+  const existingTimestamps = (inMemoryRateLimitMap.get(verifiedEmail) || []).filter(
+    (ts) => ts > oneHourAgo
+  );
+
+  const callsLastMinute = existingTimestamps.filter((ts) => ts > oneMinuteAgo).length;
+  if (callsLastMinute >= RATE_LIMIT_PER_MINUTE) {
+    inMemoryRateLimitMap.set(verifiedEmail, existingTimestamps);
+    return {
+      allowed: false,
+      message: `For mange forespørsler på kort tid (maks ${RATE_LIMIT_PER_MINUTE} kall per minutt). Vent et øyeblikk og prøv igjen.`,
+    };
+  }
+
+  if (existingTimestamps.length >= RATE_LIMIT_PER_HOUR) {
+    inMemoryRateLimitMap.set(verifiedEmail, existingTimestamps);
+    return {
+      allowed: false,
+      message: `Timegrensen er nådd (maks ${RATE_LIMIT_PER_HOUR} KI-genereringer per time). Prøv igjen senere.`,
+    };
+  }
+
+  // 2. Persistent DB-sjekk i public.ai_usage_log (hvis SERVICE_ROLE_KEY er konfigurert)
+  const supabaseUrl = (Deno.env.get('SUPABASE_URL') || '').trim().replace(/\/$/, '');
+  const serviceRoleKey = (Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+
+  if (supabaseUrl && serviceRoleKey) {
+    try {
+      const since24hIso = new Date(now - 24 * 3_600_000).toISOString();
+      const dbHeaders = {
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`,
+        Accept: 'application/json',
+      };
+
+      const checkRes = await fetch(
+        `${supabaseUrl}/rest/v1/ai_usage_log?user_email=eq.${encodeURIComponent(verifiedEmail)}&created_at=gte.${encodeURIComponent(since24hIso)}&select=created_at`,
+        { method: 'GET', headers: dbHeaders }
+      );
+
+      if (checkRes.ok) {
+        const rows = await checkRes.json();
+        if (Array.isArray(rows)) {
+          if (rows.length >= RATE_LIMIT_PER_24H) {
+            return {
+              allowed: false,
+              message: `Dagsgrensen er nådd (maks ${RATE_LIMIT_PER_24H} KI-genereringer per 24 timer).`,
+            };
+          }
+          const dbLastHour = rows.filter(
+            (r: { created_at?: string }) =>
+              r?.created_at && new Date(r.created_at).getTime() > oneHourAgo
+          ).length;
+          if (dbLastHour >= RATE_LIMIT_PER_HOUR) {
+            return {
+              allowed: false,
+              message: `Timegrensen er nådd (maks ${RATE_LIMIT_PER_HOUR} KI-genereringer per time).`,
+            };
+          }
+        }
+      }
+    } catch {
+      // Ignorer dersom tabellen ikke er opprettet ennå
+    }
+  }
+
+  // Registrer kallet i in-memory og DB før Gemini kalles
+  existingTimestamps.push(now);
+  inMemoryRateLimitMap.set(verifiedEmail, existingTimestamps);
+
+  if (supabaseUrl && serviceRoleKey) {
+    fetch(`${supabaseUrl}/rest/v1/ai_usage_log`, {
+      method: 'POST',
+      headers: {
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({ user_email: verifiedEmail }),
+    }).catch(() => {});
+  }
+
+  return { allowed: true };
 }
 
 function scrubSafeCompounds(text: string): string {
@@ -368,37 +572,105 @@ function buildGeminiResponseSchema(mode: 'WEEKLY_PLAN' | 'SINGLE_DAY') {
 }
 
 Deno.serve(async (req: Request) => {
+  const origin = req.headers.get('origin');
+  const corsHeaders = buildCorsHeaders(origin);
+
+  if (origin && !isOriginAllowed(origin)) {
+    return jsonResponse({ error: 'Opprinnelse ikke tillatt (CORS)' }, 403, corsHeaders);
+  }
+
   if (req.method === 'OPTIONS') {
     return new Response('ok', { status: 200, headers: corsHeaders });
   }
 
   if (req.method !== 'POST') {
-    return jsonResponse({ error: 'Kun POST-forespørsler er støttet' }, 405);
+    return jsonResponse({ error: 'Kun POST-forespørsler er støttet' }, 405, corsHeaders);
+  }
+
+  const verifiedEmail = await verifyAuthenticatedUserEmail(req);
+  if (!verifiedEmail) {
+    return jsonResponse(
+      { error: 'Du må være innlogget med Google for å bruke KI-kokken.' },
+      401,
+      corsHeaders
+    );
   }
 
   const geminiApiKey = Deno.env.get('GEMINI_API_KEY');
   if (!geminiApiKey) {
     return jsonResponse(
       { error: 'GEMINI_API_KEY mangler i Supabase Edge Function Secrets' },
-      500
+      500,
+      corsHeaders
     );
   }
 
   try {
-    const body = await req.json();
+    const rawBody = await req.text();
+    if (rawBody.length > MAX_BODY_BYTES) {
+      return jsonResponse(
+        { error: 'Forespørselen overskrider maksimal størrelse (64 KB).' },
+        413,
+        corsHeaders
+      );
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = rawBody ? JSON.parse(rawBody) : {};
+    } catch {
+      return jsonResponse({ error: 'Ugyldig JSON i forespørselen.' }, 400, corsHeaders);
+    }
+
+    const rateCheck = await checkAndRecordRateLimit(verifiedEmail);
+    if (!rateCheck.allowed) {
+      return jsonResponse(
+        { error: rateCheck.message || 'For mange forespørsler. Prøv igjen senere.' },
+        429,
+        corsHeaders
+      );
+    }
+
     const mode: 'WEEKLY_PLAN' | 'SINGLE_DAY' =
       body?.mode === 'SINGLE_DAY' ? 'SINGLE_DAY' : 'WEEKLY_PLAN';
 
-    const inventory = Array.isArray(body?.inventory) ? body.inventory : [];
-    const offers = Array.isArray(body?.offers) ? body.offers : [];
-    const macroTargets = body?.macroTargets || {};
-    const chefModes = body?.chefModes || {};
+    const rawInventory = Array.isArray(body?.inventory) ? body.inventory.slice(0, 80) : [];
+    const inventory = rawInventory.map((item: { inStock?: boolean; name?: unknown }) => ({
+      inStock: Boolean(item?.inStock),
+      name: sanitizeText(item?.name, 60),
+    }));
+
+    const rawOffers = Array.isArray(body?.offers) ? body.offers.slice(0, 60) : [];
+    const offers = rawOffers.map(
+      (o: {
+        isVeganSafe?: boolean;
+        productName?: unknown;
+        chain?: unknown;
+        offerPrice?: unknown;
+        discountAmountNok?: unknown;
+        unitDescription?: unknown;
+      }) => ({
+        isVeganSafe: o?.isVeganSafe !== false,
+        productName: sanitizeText(o?.productName, 80),
+        chain: sanitizeText(o?.chain, 24),
+        offerPrice: Number(o?.offerPrice) || 0,
+        discountAmountNok: Number(o?.discountAmountNok) || 0,
+        unitDescription: sanitizeText(o?.unitDescription, 40),
+      })
+    );
+
+    const macroTargets = (body?.macroTargets as Record<string, unknown>) || {};
+    const rawChefModes = (body?.chefModes as Record<string, unknown>) || {};
+    const chefModes = {
+      ...rawChefModes,
+      customNotes: sanitizeText(rawChefModes?.customNotes, 250),
+    };
     const dayNumber = Number(body?.dayNumber) || 1;
-    const dayName = String(body?.dayName || DAY_NAMES[(dayNumber - 1) % 5] || 'Mandag');
+    const dayName = sanitizeText(body?.dayName, 20) || DAY_NAMES[(dayNumber - 1) % 5] || 'Mandag';
     const excludeTitles: string[] = Array.isArray(body?.excludeTitles)
-      ? body.excludeTitles.map(String)
+      ? body.excludeTitles.slice(0, 15).map((t) => sanitizeText(t, 100)).filter(Boolean)
       : [];
-    const customPrompt = typeof body?.customPrompt === 'string' ? body.customPrompt.trim() : '';
+    const customPrompt = sanitizeText(body?.customPrompt, 250);
 
     const servings = Math.max(1, Number(macroTargets.servings) || 2);
     const minProtein = Number(macroTargets.minProteinGrams) || 42;
@@ -408,14 +680,15 @@ Deno.serve(async (req: Request) => {
     const minPlantCount = Math.max(6, Number(macroTargets.minPlantCount) || 6);
 
     const inStockItems = inventory
-      .filter((item: { inStock?: boolean; name?: string }) => item?.inStock && item?.name)
-      .map((item: { name: string }) => item.name);
+      .filter((item) => item.inStock && item.name)
+      .map((item) => item.name);
 
     const safeOffers = offers
-      .filter((o: { isVeganSafe?: boolean }) => o?.isVeganSafe !== false)
+      .filter((o) => o.isVeganSafe && o.productName)
       .slice(0, 60)
-      .map((o: { productName?: string; chain?: string; offerPrice?: number; discountAmountNok?: number; unitDescription?: string }) =>
-        `${o.productName} (${o.chain}: ${o.offerPrice},- kr${o.discountAmountNok ? `, spar ${o.discountAmountNok} kr` : ''}${o.unitDescription ? `, ${o.unitDescription}` : ''})`
+      .map(
+        (o) =>
+          `${o.productName} (${o.chain}: ${o.offerPrice},- kr${o.discountAmountNok ? `, spar ${o.discountAmountNok} kr` : ''}${o.unitDescription ? `, ${o.unitDescription}` : ''})`
       );
 
     const cuisineActive = Boolean(
@@ -500,16 +773,18 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
 
     if (!geminiRes.ok) {
       const errText = await geminiRes.text();
+      console.error(`[generate-mealplan] Gemini API-feil (${geminiRes.status}):`, errText.slice(0, 500));
       return jsonResponse(
-        { error: `Gemini API-feil (${geminiRes.status})`, details: errText.slice(0, 400) },
-        502
+        { error: 'KI-kokken kunne ikke svare akkurat nå. Prøv igjen om litt.' },
+        502,
+        corsHeaders
       );
     }
 
     const geminiJson = await geminiRes.json();
     const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!rawText) {
-      return jsonResponse({ error: 'Tomt svar fra Gemini 2.5 Flash' }, 502);
+      return jsonResponse({ error: 'Tomt svar fra Gemini 2.5 Flash' }, 502, corsHeaders);
     }
 
     const parsed = JSON.parse(rawText);
@@ -523,7 +798,8 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
             error: 'Sikkerhetsfilter avviste ikke-vegansk eller peanøttholdig rett',
             violations: check.violations,
           },
-          422
+          422,
+          corsHeaders
         );
       }
 
@@ -531,10 +807,14 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
         check.sanitized.prepTimeMinutes = 20;
       }
 
-      return jsonResponse({
-        mode: 'SINGLE_DAY',
-        day: check.sanitized,
-      });
+      return jsonResponse(
+        {
+          mode: 'SINGLE_DAY',
+          day: check.sanitized,
+        },
+        200,
+        corsHeaders
+      );
     }
 
     // WEEKLY_PLAN
@@ -566,17 +846,22 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
           error: 'Sikkerhetsfilter avviste en eller flere retter fra KI-kokken',
           violations: allViolations,
         },
-        422
+        422,
+        corsHeaders
       );
     }
 
-    return jsonResponse({
-      mode: 'WEEKLY_PLAN',
-      servingsPerMeal: servings,
-      days: sanitizedDays.slice(0, 5),
-    });
+    return jsonResponse(
+      {
+        mode: 'WEEKLY_PLAN',
+        servingsPerMeal: servings,
+        days: sanitizedDays.slice(0, 5),
+      },
+      200,
+      corsHeaders
+    );
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    return jsonResponse({ error: `Feil i generate-mealplan: ${message}` }, 500);
+    console.error('[generate-mealplan] Intern feil:', err);
+    return jsonResponse({ error: 'Intern feil i KI-kokken. Prøv igjen senere.' }, 500, corsHeaders);
   }
 });
