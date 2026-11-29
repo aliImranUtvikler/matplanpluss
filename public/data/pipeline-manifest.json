@@ -1,7 +1,7 @@
 {
-  "pipelineRunId": "run-1795949032221-8gm3d6",
-  "startedAt": "2026-11-29T10:43:52.220Z",
-  "completedAt": "2026-11-29T10:43:52.311Z",
+  "pipelineRunId": "run-1795950381378-c2mhxo",
+  "startedAt": "2026-11-29T11:06:21.378Z",
+  "completedAt": "2026-11-29T11:06:22.093Z",
   "trigger": "MANUAL_DISPATCH",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
@@ -37,14 +37,14 @@
   },
   "stage3_mapRouterTask": {
     "storesEvaluatedCount": 12,
-    "bestSingleStoreName": "KIWI Grünerløkka",
-    "bestSingleStoreAddress": "Thorvald Meyers gate 38, 0555 Oslo",
-    "bestSingleStoreSavingsNok": 112.3,
+    "bestSingleStoreName": "MENY Ringnes Park",
+    "bestSingleStoreAddress": "Sannergata 6C, 0557 Oslo",
+    "bestSingleStoreSavingsNok": 20,
     "bestComboStores": [
-      "KIWI Grünerløkka",
-      "EXTRA Markveien"
+      "EXTRA Markveien",
+      "MENY Ringnes Park"
     ],
-    "bestComboSavingsNok": 161.5,
+    "bestComboSavingsNok": 26.2,
     "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/routes-cache.json"
   }
 }

@@ -4,53 +4,274 @@ import type {
   ShoppingListItem,
   StoreChain
 } from '../../types/contracts';
-import { extractNormalizedTags } from './categorizer';
 
 /**
- * Beregner en match-score (0..100) mellom en ingrediens (med ev. ekstra `searchKeywords`)
- * og et `NormalizedOffer`.
+ * Kjente synonymer og søketermer for vanlige oppskriftsingredienser i matplanen.
+ * Strengt begrenset til ekte råvareidentiteter (ingen merkenavn eller vage paraplyord).
+ */
+const INGREDIENT_SYNONYMS: Record<string, string[]> = {
+  tofu: ['tofu', 'fast tofu', 'silketofu'],
+  'fast tofu': ['tofu', 'fast tofu', 'silketofu'],
+  'myk tofu': ['silketofu', 'myk tofu', 'silken tofu'],
+  edamame: ['edamame', 'edamamebønner', 'soyabønner'],
+  edamamebønner: ['edamame', 'edamamebønner', 'soyabønner'],
+  'svarte bønner': ['svarte bønner', 'sorte bønner'],
+  kidneybønner: ['kidneybønner'],
+  'hvite bønner': ['hvite bønner', 'cannellinibønner', 'store hvite bønner'],
+  'røde linser': ['røde linser'],
+  'røde linser (tørre)': ['røde linser'],
+  'grønne linser': ['grønne linser'],
+  'grønne linser (tørre)': ['grønne linser'],
+  kikerter: ['kikerter'],
+  kikertfusilli: ['kikertpasta', 'kikertfusilli', 'linsepasta', 'bønnepasta'],
+  kikertpasta: ['kikertpasta', 'kikertfusilli', 'linsepasta', 'bønnepasta'],
+  'glutenrik ris': ['sushiris', 'klebrig ris', 'jasminris'],
+  jasminris: ['jasminris'],
+  basmatiris: ['basmatiris'],
+  fullkornsris: ['fullkornsris', 'brun ris'],
+  ris: ['jasminris', 'basmatiris', 'fullkornsris', 'sushiris'],
+  brokkoli: ['brokkoli'],
+  vårløk: ['vårløk'],
+  rødløk: ['rødløk'],
+  'gul løk': ['gul løk', 'kepaløk'],
+  potet: ['potet', 'poteter', 'mandelpotet', 'mandelpoteter', 'småpoteter', 'perlepotet', 'morenepotet', 'nypoteter'],
+  poteter: ['potet', 'poteter', 'mandelpotet', 'mandelpoteter', 'småpoteter', 'perlepotet', 'morenepotet', 'nypoteter'],
+  søtpotet: ['søtpotet', 'søtpoteter'],
+  kimchi: ['kimchi'],
+  gochujang: ['gochujang', 'koreansk chilipasta'],
+  soyasaus: ['soyasaus', 'tamari'],
+  'soyasaus / tamari': ['soyasaus', 'tamari'],
+  sesamolje: ['sesamolje'],
+  riseddik: ['riseddik'],
+  hvitløk: ['hvitløk'],
+  ingefær: ['ingefær'],
+  'hvitløk & ingefær': ['hvitløk', 'ingefær'],
+  'soya chunks': ['soya chunks', 'soyagranulat', 'soya mince', 'soyabiter'],
+  'trs soya mince': ['soya chunks', 'soya mince', 'soyagranulat'],
+  spinat: ['babyspinat', 'spinat'],
+  tomater: ['tomat', 'tomater', 'cherrytomat', 'plommetomat', 'småtomat', 'klasetomat', 'bifftomat'],
+  'hakkede tomater': ['hakkede tomater', 'flådde tomater', 'knuste tomater', 'passata'],
+  kokosmelk: ['kokosmelk'],
+  solsikkekjerner: ['solsikkekjerner'],
+  pasta: ['fullkornspasta', 'fiberpasta', 'pasta', 'penne', 'fusilli', 'spaghetti'],
+  tahini: ['tahini', 'sesampasta'],
+  tempeh: ['tempeh'],
+  gulrot: ['gulrot', 'gulrøtter'],
+  gulrøtter: ['gulrot', 'gulrøtter'],
+  miso: ['miso', 'hvit miso', 'misopasta'],
+  'miso paste': ['miso', 'hvit miso', 'misopasta'],
+  cashew: ['cashewnøtter', 'cashew'],
+  cashewnøtter: ['cashewnøtter', 'cashew'],
+  quinoa: ['quinoa'],
+  avokado: ['avokado', 'avocado'],
+  mango: ['mango'],
+  paprika: ['paprika', 'spisspaprika', 'snackpaprika'],
+  'paprika rød': ['paprika', 'rød paprika', 'spisspaprika', 'snackpaprika'],
+  epler: ['epler', 'eple'],
+  klementiner: ['klementiner'],
+  pærer: ['pærer', 'pære'],
+  næringsgjær: ['næringsgjær', 'nooch'],
+  sesamfrø: ['sesamfrø']
+};
+
+/**
+ * Produktkategorier som aldri skal matche en råvare/grønnsak/belgvekst/ris/tofu,
+ * med mindre ingrediensen selv eksplisitt ber om det ordet.
+ */
+const NEGATIVE_GUARD_TERMS = [
+  'kaffe',
+  'filtermalt',
+  'kokmalt',
+  'potetgull',
+  'superchips',
+  'sørlandschips',
+  'chips',
+  'snacks',
+  'popcorn',
+  'melis',
+  'sukker',
+  'vaniljesukker',
+  'bakepulver',
+  'marsipan',
+  'pepperkake',
+  'sjokolade',
+  'kokesjokolade',
+  'glasur',
+  'vaniljestang',
+  'grøtris',
+  'risgrøt',
+  'brus',
+  'julebrus',
+  'battery',
+  'energidrikk',
+  'alkoholfritt øl',
+  'øl',
+  'gløgg',
+  'te',
+  'kornbrød',
+  'surdeigsbrød',
+  'grovbrød',
+  'speltbrød',
+  'solsikkebrød',
+  'bondebrød',
+  'flatbrød',
+  'rundstykker',
+  'familiebriks',
+  'brød'
+];
+
+const GENERIC_UMBRELLA_KEYWORDS = new Set([
+  'bønner',
+  'linser',
+  'ris',
+  'pasta',
+  'fusilli',
+  'soya',
+  'belgvekster',
+  'belgfrukter',
+  'tomater',
+  'løk'
+]);
+
+function buildWordBoundaryRegex(term: string): RegExp {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-zæøå0-9-])${escaped}($|[^a-zæøå0-9-])`, 'i');
+}
+
+function cleanIngredientName(ingredientName: string): string {
+  return ingredientName
+    .split('(')[0]
+    .replace(/[^\p{L}\p{N}\s\/\-&]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function getOfferPrimaryName(productName: string): string {
+  return productName
+    .split(/\s+(?:med\s+|m\/|m\s+|smak\s+av\s+)/i)[0]
+    .trim()
+    .toLowerCase();
+}
+
+function buildIngredientSearchKeywords(
+  ingredientName: string,
+  customSearchKeywords: string[] = []
+): { cleanName: string; keywords: string[] } {
+  const cleanName = cleanIngredientName(ingredientName);
+  if (cleanName.length < 2) {
+    return { cleanName, keywords: [] };
+  }
+
+  // Splitt sammensatte ingredienser (f.eks. "Soyasaus / Tamari", "Hvitløk & Ingefær")
+  const splitParts = cleanName
+    .split(/[\/&,]| og /)
+    .map((k) => k.trim())
+    .filter((k) => k.length >= 2);
+
+  const matchedSynonyms: string[] = [];
+  const hasExactSynonymEntry = Object.prototype.hasOwnProperty.call(INGREDIENT_SYNONYMS, cleanName);
+
+  if (hasExactSynonymEntry) {
+    matchedSynonyms.push(...INGREDIENT_SYNONYMS[cleanName]);
+  }
+
+  // Sjekk synonymer per splittet del (f.eks. "hvitløk" og "ingefær") eller eksakt helords-treff
+  for (const part of splitParts) {
+    if (Object.prototype.hasOwnProperty.call(INGREDIENT_SYNONYMS, part)) {
+      matchedSynonyms.push(...INGREDIENT_SYNONYMS[part]);
+    }
+  }
+
+  if (!hasExactSynonymEntry) {
+    const wordsInCleanName = cleanName.split(/\s+/);
+    for (const [key, synonyms] of Object.entries(INGREDIENT_SYNONYMS)) {
+      if (cleanName.includes('søtpotet') && key.includes('potet') && !key.includes('søtpotet')) {
+        continue;
+      }
+      const keyWords = key.split(/\s+/);
+      const isWordMatch = keyWords.every((kw) => wordsInCleanName.includes(kw));
+      if (isWordMatch) {
+        matchedSynonyms.push(...synonyms);
+      }
+    }
+  }
+
+  // Filtrer bort vage paraplyord fra customSearchKeywords når ingrediensen er mer spesifikk
+  const filteredCustom = customSearchKeywords
+    .map((k) => k.trim().toLowerCase())
+    .filter((k) => {
+      if (k.length < 2) return false;
+      if (k === cleanName) return true;
+      return !GENERIC_UMBRELLA_KEYWORDS.has(k);
+    });
+
+  // Ikke behold udelelig sammensatt navn hvis det har flere deler, eller behold for eksakt tag-treff
+  const keywords = Array.from(
+    new Set([cleanName, ...splitParts, ...matchedSynonyms, ...filteredCustom])
+  ).filter((k) => k.length >= 2);
+
+  return { cleanName, keywords };
+}
+
+function isBlockedByNegativeGuard(
+  cleanName: string,
+  customSearchKeywords: string[],
+  offerNameLower: string,
+  offerTagsLower: string[]
+): boolean {
+  const ingredientText = `${cleanName} ${customSearchKeywords.join(' ')}`.toLowerCase();
+
+  for (const guardTerm of NEGATIVE_GUARD_TERMS) {
+    const guardRegex = buildWordBoundaryRegex(guardTerm);
+    const offerHasGuard =
+      guardRegex.test(offerNameLower) || offerTagsLower.includes(guardTerm);
+
+    if (offerHasGuard && !guardRegex.test(ingredientText)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Beregner en streng match-score (0..100) mellom en ingrediens (med ev. ekstra `searchKeywords`)
+ * og et `NormalizedOffer` med ordgrense-matching og negative ekskluderingsvakter.
  */
 export function scoreOfferMatchForIngredient(
   ingredientName: string,
   offer: NormalizedOffer,
   customSearchKeywords: string[] = []
 ): number {
-  const ingredientLower = ingredientName.trim().toLowerCase();
-  const offerNameLower = offer.productName.toLowerCase();
-  const offerTagsLower = offer.normalizedTags.map((t) => t.toLowerCase());
+  const { cleanName, keywords } = buildIngredientSearchKeywords(
+    ingredientName,
+    customSearchKeywords
+  );
+  if (keywords.length === 0) return 0;
 
-  const candidateKeywords = Array.from(
-    new Set([
-      ingredientLower,
-      ...customSearchKeywords.map((k) => k.toLowerCase()),
-      ...extractNormalizedTags(ingredientName)
-    ])
-  ).filter((kw) => kw.length >= 3);
+  const offerNameLower = offer.productName.toLowerCase();
+  const offerPrimaryName = getOfferPrimaryName(offer.productName);
+  const offerTagsLower = offer.normalizedTags.map((t) => t.toLowerCase().trim());
+
+  if (isBlockedByNegativeGuard(cleanName, customSearchKeywords, offerNameLower, offerTagsLower)) {
+    return 0;
+  }
 
   let bestScore = 0;
 
-  // 1. Eksakt treff på hele ingrediensnavnet i normalizedTags
-  if (offerTagsLower.includes(ingredientLower)) {
+  if (offerTagsLower.includes(cleanName)) {
     bestScore = Math.max(bestScore, 100);
   }
 
-  // 2. Sjekk hvert søkeord fra ingrediensen mot tilbudets normalizedTags og produktnavn
-  for (const kw of candidateKeywords) {
-    for (const tag of offerTagsLower) {
-      if (tag === kw) {
-        bestScore = Math.max(bestScore, 90);
-      } else if (tag.includes(kw) || kw.includes(tag)) {
-        // Unngå for generiske deltreff som bare "bønner" mellom "svarte bønner" og "edamamebønner"
-        if (kw === 'bønner' || kw === 'linser' || kw === 'tomater' || kw === 'pasta') {
-          bestScore = Math.max(bestScore, 45);
-        } else {
-          bestScore = Math.max(bestScore, 75);
-        }
-      }
+  for (const kw of keywords) {
+    if (offerTagsLower.includes(kw)) {
+      bestScore = Math.max(bestScore, kw === cleanName ? 100 : 95);
     }
 
-    if (offerNameLower.includes(kw)) {
-      bestScore = Math.max(bestScore, 80);
+    const wordRegex = buildWordBoundaryRegex(kw);
+    if (wordRegex.test(offerPrimaryName)) {
+      bestScore = Math.max(bestScore, kw === cleanName ? 100 : 90);
     }
   }
 
@@ -125,71 +346,10 @@ export function groupOffersByChain(
 }
 
 /**
- * Kjente synonymer og søketermer for vanlige oppskriftsingredienser i matplanen.
- */
-const INGREDIENT_SYNONYMS: Record<string, string[]> = {
-  tofu: ['tofu', 'fast tofu', 'naturli', 'änglamark', 'yipin', 'eldorado'],
-  'fast tofu': ['tofu', 'fast tofu'],
-  edamame: ['edamame', 'edamamebønner'],
-  edamamebønner: ['edamame', 'edamamebønner'],
-  brokkoli: ['brokkoli'],
-  kimchi: ['kimchi', 'fermentert'],
-  gochujang: ['gochujang', 'chilipaste'],
-  soya: ['soyasaus', 'tamari'],
-  soyasaus: ['soyasaus', 'tamari'],
-  'soyasaus / tamari': ['soyasaus', 'tamari'],
-  sesamolje: ['sesamolje'],
-  riseddik: ['riseddik'],
-  hvitløk: ['hvitløk'],
-  ingefær: ['ingefær'],
-  'hvitløk & ingefær': ['hvitløk', 'ingefær'],
-  linser: ['røde linser', 'linser', 'belgvekster'],
-  'røde linser': ['røde linser', 'linser', 'belgvekster'],
-  'røde linser (tørre)': ['røde linser', 'linser', 'belgvekster'],
-  'soya chunks': ['soya chunks', 'soyagranulat', 'soya mince'],
-  'soya chunks (tørre)': ['soya chunks', 'soyagranulat', 'soya mince'],
-  'trs soya mince (tørr)': ['soya chunks', 'soya mince', 'soyagranulat'],
-  ris: ['jasminris', 'basmatiris', 'ris', 'fullkornsris'],
-  'glutenrik ris': ['jasminris', 'basmatiris', 'klebrig ris', 'ris'],
-  basmatiris: ['basmatiris', 'brun basmatiris', 'ris'],
-  jasminris: ['jasminris', 'ris'],
-  spinat: ['babyspinat', 'spinat'],
-  tomater: ['hakkede tomater', 'hverdagstomater', 'tomater', 'tomatmiks'],
-  'hakkede tomater': ['hakkede tomater', 'tomatsaus', 'pizzasaus'],
-  kokosmelk: ['kokosmelk'],
-  solsikkekjerner: ['solsikkekjerner', 'solsikkefrø'],
-  kikertfusilli: ['kikertfusilli', 'fusilli', 'pasta'],
-  pasta: ['fullkornspasta', 'fiberpasta', 'pasta', 'penne', 'fusilli'],
-  tahini: ['tahini', 'sesampasta'],
-  kikerter: ['kikerter', 'belgvekster'],
-  tempeh: ['tempeh'],
-  bønner: ['svarte bønner', 'kidneybønner', 'bønner'],
-  'svarte bønner': ['svarte bønner', 'bønner'],
-  søtpotet: ['søtpotet', 'søtpoteter'],
-  potet: ['poteter', 'potet', 'mandelpotet'],
-  poteter: ['poteter', 'potet', 'mandelpotet'],
-  gulrot: ['gulrot', 'gulrøtter'],
-  gulrøtter: ['gulrot', 'gulrøtter'],
-  miso: ['miso', 'hvit miso'],
-  'miso paste': ['miso', 'hvit miso'],
-  cashew: ['cashewnøtter', 'cashew'],
-  cashewnøtter: ['cashewnøtter', 'cashew'],
-  quinoa: ['quinoa'],
-  avokado: ['avokado'],
-  mango: ['mango'],
-  epler: ['epler', 'eple'],
-  klementiner: ['klementiner'],
-  pærer: ['pærer'],
-  vårløk: ['vårløk'],
-  næringsgjær: ['næringsgjær', 'nooch'],
-  sesamfrø: ['sesamfrø']
-};
-
-/**
  * Finner de beste matchende tilbudene for et oppgitt ingrediensnavn (f.eks. "Fast tofu", "Edamamebønner", "Brokkoli", "Kimchi").
- * 
+ *
  * - Tar hensyn til parenteser og mengdebeskrivelser (f.eks. "(198g (99g per pers))")
- * - Bruker synonymer og normaliserte søketermer
+ * - Bruker strenge synonymer, ordgrense-matching og negative ekskluderingsvakter
  * - Returnerer unike tilbud sortert etter treffscore og lavest pris / høyest rabatt
  * - 100% browser-sikker (ingen Node-avhengigheter, perfekt for direkte bruk i React-komponenter)
  */
@@ -200,95 +360,16 @@ export function findMatchingOffersForIngredientName(
 ): NormalizedOffer[] {
   if (!ingredientName || !offers || offers.length === 0) return [];
 
-  // 1. Rens navnet for parenteser, vektangivelser og ekstra støy
-  const cleanName = ingredientName
-    .split('(')[0]
-    .replace(/[^\p{L}\p{N}\s\/\-&]/gu, ' ')
-    .trim()
-    .toLowerCase();
-
-  if (cleanName.length < 2) return [];
-
-  // 2. Finn synonymer og relevante søkeord med nøyaktig ordmatching
-  const matchedSynonyms: string[] = [];
-  const wordsInCleanName = cleanName.split(/\s+/);
-  for (const [key, synonyms] of Object.entries(INGREDIENT_SYNONYMS)) {
-    // Unngå at "søtpotet" feilaktig matcher vanlige poteter
-    if (cleanName.includes('søtpotet') && key.includes('potet') && !key.includes('søtpotet')) {
-      continue;
-    }
-    const keyWords = key.split(/\s+/);
-    const isWordMatch = keyWords.every((kw) => wordsInCleanName.includes(kw));
-    if (cleanName === key || isWordMatch || (key.length >= 5 && cleanName.includes(key))) {
-      matchedSynonyms.push(...synonyms);
-    }
-  }
-
-  // 3. Splitt sammensatte ingredienser (f.eks. "Soyasaus / Tamari", "Hvitløk & Ingefær")
-  const splitKeywords = cleanName
-    .split(/[\/&,]| og /)
-    .map((k) => k.trim())
-    .filter((k) => k.length >= 3);
-
-  const allSearchKeywords = Array.from(
-    new Set([cleanName, ...splitKeywords, ...matchedSynonyms])
-  )
-    .map((k) => k.trim().toLowerCase())
-    .filter((k) => k.length >= 2);
-
-  // 4. Score alle trygge tilbud mot ingrediensen
   const safeOffers = offers.filter((o) => o.isVeganSafe);
   const scoredOffers: Array<{ offer: NormalizedOffer; score: number }> = [];
 
   for (const offer of safeOffers) {
-    const offerName = offer.productName.toLowerCase();
-    const offerTags = offer.normalizedTags.map((t) => t.toLowerCase());
-
-    let matchScore = 0;
-
-    // Prioriter eksakt treff på hele ingrediensnavnet
-    if (offerTags.includes(cleanName)) {
-      matchScore = Math.max(matchScore, 100);
-    }
-
-    for (const kw of allSearchKeywords) {
-      // Eksakt treff i tags
-      if (offerTags.includes(kw)) {
-        matchScore = Math.max(matchScore, 95);
-      }
-
-      // Eksakt ordtreff i produktnavn (regex-escaped)
-      const escapedKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const wordRegex = new RegExp(`(^|[^a-zæøå])${escapedKw}($|[^a-zæøå])`, 'i');
-      if (wordRegex.test(offerName)) {
-        matchScore = Math.max(matchScore, 90);
-      } else if (offerName.includes(kw)) {
-        // Unngå for brede deltreff som bare "soya" i "soyasaus" hvis vi ser etter "soya chunks"
-        if (kw === 'soya' && offerName.includes('soyasaus')) {
-          matchScore = Math.max(matchScore, 40);
-        } else {
-          matchScore = Math.max(matchScore, 75);
-        }
-      }
-
-      // Deltreff i tags (unngå generiske kategoritagger som 'saus', 'olje', 'krydder', 'kjøl')
-      const GENERIC_CATEGORY_TAGS = ['saus', 'olje', 'krydder', 'kjøl', 'frukt', 'grønt', 'grønnsaker', 'tørrvarer', 'karbohydrat', 'belgvekster', 'drikke', 'brus'];
-      for (const tag of offerTags) {
-        if (GENERIC_CATEGORY_TAGS.includes(tag)) continue;
-        if (tag.includes(kw) && kw.length >= 3) {
-          matchScore = Math.max(matchScore, 75);
-        } else if (kw.includes(tag) && tag.length >= 4) {
-          matchScore = Math.max(matchScore, 70);
-        }
-      }
-    }
-
-    if (matchScore >= 75) {
-      scoredOffers.push({ offer, score: matchScore });
+    const score = scoreOfferMatchForIngredient(ingredientName, offer);
+    if (score >= 75) {
+      scoredOffers.push({ offer, score });
     }
   }
 
-  // 5. Sorter etter: 1. Score synkende, 2. Rabattkroner synkende, 3. Tilbudspris stigende
   scoredOffers.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
     const savingA = a.offer.discountAmountNok ?? 0;
@@ -297,7 +378,7 @@ export function findMatchingOffersForIngredientName(
     return a.offer.offerPrice - b.offer.offerPrice;
   });
 
-  // 6. Dedupliser: Maks 1 tilbud per butikkjede for å gi brukeren mangfold (f.eks. KIWI vs EXTRA)
+  // Dedupliser: Maks 1 tilbud per butikkjede for å gi brukeren mangfold (f.eks. KIWI vs EXTRA)
   const seenChains = new Set<string>();
   const result: NormalizedOffer[] = [];
 

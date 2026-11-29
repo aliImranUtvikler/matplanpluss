@@ -412,24 +412,28 @@ const CANONICAL_TAG_MAP: Array<{ pattern: RegExp; tags: string[] }> = [
   { pattern: /\b(søtpotet|søtpoteter)\b/i, tags: ['søtpotet', 'rotgrønnsaker'] },
   { pattern: /\b(spinat|babyspinat)\b/i, tags: ['spinat', 'babyspinat', 'bladgrønt'] },
   { pattern: /\b(grønnkål|grønnkålmiks)\b/i, tags: ['grønnkål', 'bladgrønt'] },
-  { pattern: /\b(avokado)\b/i, tags: ['avokado', 'sunt fett'] },
+  { pattern: /\b(avokado|avocado)\b/i, tags: ['avokado', 'sunt fett'] },
   { pattern: /\b(sopp|sjampinjong|aromasopp|østerssopp|shiitake)\b/i, tags: ['sopp', 'sjampinjong', 'aromasopp'] },
-  { pattern: /\b(paprika|spisspaprika)\b/i, tags: ['paprika', 'spisspaprika'] },
+  { pattern: /\b(paprika|spisspaprika|snackpaprika)\b/i, tags: ['paprika', 'spisspaprika'] },
   { pattern: /\b(tahini|sesampasta)\b/i, tags: ['tahini', 'sesampasta'] },
   { pattern: /\b(miso|misopasta)\b/i, tags: ['miso', 'misopasta', 'fermentert'] },
   { pattern: /\b(gochujang)\b/i, tags: ['gochujang', 'koreansk chilipasta', 'fermentert'] },
   { pattern: /\b(kimchi)\b/i, tags: ['kimchi', 'fermentert'] },
   { pattern: /\b(kokosmelk)\b/i, tags: ['kokosmelk'] },
-  { pattern: /\b(hakkede tomater|flådde tomater|passata)\b/i, tags: ['hakkede tomater', 'hermetiske tomater', 'tomater'] },
+  { pattern: /\b(hakkede tomater|flådde tomater|knuste tomater|passata)\b/i, tags: ['hakkede tomater', 'hermetiske tomater', 'tomater'] },
+  { pattern: /\b(grøtris|risgrøt)\b/i, tags: ['grøtris'] },
   { pattern: /\b(basmatiris)\b/i, tags: ['basmatiris', 'ris'] },
-  { pattern: /\b(jasminris|fullkornsris)\b/i, tags: ['ris', 'jasminris', 'fullkornsris'] },
+  { pattern: /\b(jasminris)\b/i, tags: ['jasminris', 'ris'] },
+  { pattern: /\b(fullkornsris)\b/i, tags: ['fullkornsris', 'ris'] },
   { pattern: /\b(quinoa)\b/i, tags: ['quinoa'] },
   { pattern: /\b(fullkornspasta|spaghetti|fusilli|penne)\b/i, tags: ['fullkornspasta', 'pasta'] },
   { pattern: /\b(nudler|risnudler|sobanudler|udonnudler)\b/i, tags: ['nudler', 'risnudler', 'sobanudler'] },
   { pattern: /\b(soyasaus|tamari)\b/i, tags: ['soyasaus', 'tamari'] },
   { pattern: /\b(hvitløk)\b/i, tags: ['hvitløk', 'løkvekster'] },
   { pattern: /\b(ingefær)\b/i, tags: ['ingefær'] },
-  { pattern: /\b(rødløk|gul løk|vårløk)\b/i, tags: ['løk', 'rødløk', 'vårløk'] },
+  { pattern: /\b(rødløk)\b/i, tags: ['rødløk'] },
+  { pattern: /\b(vårløk)\b/i, tags: ['vårløk'] },
+  { pattern: /\b(gul løk|kepaløk)\b/i, tags: ['gul løk', 'løk'] },
   { pattern: /\b(gulrot|gulrøtter)\b/i, tags: ['gulrot', 'gulrøtter', 'rotgrønnsaker'] },
   { pattern: /\b(lime|sitron)\b/i, tags: ['lime', 'sitron', 'sitrus'] },
   { pattern: /\b(koriander|persille|basilikum)\b/i, tags: ['friske urter', 'koriander', 'persille', 'basilikum'] },
@@ -439,6 +443,24 @@ const CANONICAL_TAG_MAP: Array<{ pattern: RegExp; tags: string[] }> = [
   { pattern: /\b(hummus)\b/i, tags: ['hummus', 'kikerter'] },
   { pattern: /\b(oumph|soyafilet|soyabiter)\b/i, tags: ['soyafilet', 'oumph', 'plantekjøtt'] }
 ];
+
+const NON_RAW_INGREDIENT_PRODUCT_PATTERN =
+  /\b(potetgull|superchips|sørlandschips|chips|snacks|popcorn|kaffe|filtermalt|kokmalt|sjokolade|kokesjokolade|marsipan|melis|sukker|vaniljesukker|bakepulver|glasur|pepperkake|julebrus|brus|energidrikk|battery|alkoholfritt|øl|gløgg|kornbrød|surdeigsbrød|grovbrød|speltbrød|solsikkebrød|bondebrød|flatbrød|rundstykker|te)\b/i;
+
+const GRØTRIS_PRODUCT_PATTERN = /\b(grøtris|risgrøt)\b/i;
+
+const NON_RAW_STRIPPED_TAGS = new Set([
+  'bønner',
+  'paprika',
+  'spisspaprika',
+  'mango',
+  'solsikkekjerner',
+  'ris',
+  'hvitløk',
+  'vårløk',
+  'rødløk',
+  'gul løk'
+]);
 
 const BRAND_STOPWORDS = new Set([
   'eldorado',
@@ -462,7 +484,24 @@ const BRAND_STOPWORDS = new Set([
   'blue',
   'dragon',
   'mutti',
-  ' økologisk',
+  'evergood',
+  'maarud',
+  'toro',
+  'bama',
+  'gartner',
+  'cevita',
+  'folkets',
+  'unil',
+  'berthas',
+  'dansukker',
+  'nora',
+  'xtra',
+  'mills',
+  'mesterbakeren',
+  'bakerens',
+  'lipton',
+  'geisha',
+  'oetker',
   'økologisk',
   'øko',
   'stk',
@@ -478,28 +517,48 @@ const BRAND_STOPWORDS = new Set([
  */
 export function extractNormalizedTags(productName: string, initialTags: string[] = []): string[] {
   const tagSet = new Set<string>();
+  const isNonRawProduct = NON_RAW_INGREDIENT_PRODUCT_PATTERN.test(productName);
+  const isGrotrisProduct = GRØTRIS_PRODUCT_PATTERN.test(productName);
+
+  // Analyser hovedproduktet FØR preposisjoner/smakstilsetninger ("med", "m/", "smak av")
+  const primaryProductName = productName
+    .split(/\s+(?:med\s+|m\/|m\s+|smak\s+av\s+)/i)[0]
+    .trim();
 
   for (const t of initialTags) {
     const cleaned = t.trim().toLowerCase();
-    if (cleaned) tagSet.add(cleaned);
+    if (!cleaned) continue;
+    if (isGrotrisProduct && cleaned === 'ris') continue;
+    if (isNonRawProduct && NON_RAW_STRIPPED_TAGS.has(cleaned)) continue;
+    tagSet.add(cleaned);
   }
 
-  for (const rule of CANONICAL_TAG_MAP) {
-    if (rule.pattern.test(productName)) {
-      for (const tag of rule.tags) {
-        tagSet.add(tag.toLowerCase());
+  if (!isNonRawProduct) {
+    for (const rule of CANONICAL_TAG_MAP) {
+      if (rule.pattern.test(primaryProductName)) {
+        for (const tag of rule.tags) {
+          if (isGrotrisProduct && tag === 'ris') continue;
+          tagSet.add(tag.toLowerCase());
+        }
       }
     }
   }
 
-  // Rens også selve produktnavnet for mengdeangivelser og merkevarer
-  const cleanedTokens = productName
+  // Rens hovedproduktets navn for mengdeangivelser og merkevarer
+  const cleanedTokens = primaryProductName
     .toLowerCase()
     .replace(/\b\d+\s*(g|kg|ml|l|cl|stk|pk)\b/gi, ' ')
     .replace(/[^a-zæøå0-9\s-]/gi, ' ')
     .split(/\s+/)
     .map((w) => w.trim())
-    .filter((w) => w.length >= 3 && !BRAND_STOPWORDS.has(w) && !/^\d+$/.test(w));
+    .filter(
+      (w) =>
+        w.length >= 3 &&
+        !BRAND_STOPWORDS.has(w) &&
+        !/^\d+$/.test(w) &&
+        !(isGrotrisProduct && w === 'ris') &&
+        !(isNonRawProduct && NON_RAW_STRIPPED_TAGS.has(w))
+    );
 
   for (const token of cleanedTokens) {
     tagSet.add(token);

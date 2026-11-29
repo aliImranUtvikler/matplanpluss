@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T10:43:52.252Z",
+  "fetchedAt": "2026-11-29T11:06:21.432Z",
   "weekNumber": 48,
   "year": 2026,
   "totalOffers": 162,
@@ -202,6 +202,7 @@
       "normalizedTags": [
         "grønnsaker",
         "paprika",
+        "spisspaprika",
         "snackpaprika"
       ],
       "chain": "COOP_EXTRA",
@@ -222,8 +223,7 @@
       "productName": "Xtra klementiner",
       "normalizedTags": [
         "frukt",
-        "klementiner",
-        "xtra"
+        "klementiner"
       ],
       "chain": "COOP_EXTRA",
       "category": "Annet",
@@ -332,7 +332,6 @@
       "normalizedTags": [
         "tilbehør",
         "rødbeter",
-        "xtra",
         "skiver"
       ],
       "chain": "COOP_EXTRA",
@@ -354,7 +353,6 @@
       "normalizedTags": [
         "tilbehør",
         "sylteagurk",
-        "xtra",
         "agurker",
         "skiver"
       ],
@@ -377,7 +375,6 @@
       "normalizedTags": [
         "tilbehør",
         "syltetøy",
-        "xtra",
         "tyttebærsyltetøy"
       ],
       "chain": "COOP_EXTRA",
@@ -399,8 +396,7 @@
       "normalizedTags": [
         "tilbehør",
         "surkål",
-        "rødkål",
-        "xtra"
+        "rødkål"
       ],
       "chain": "COOP_EXTRA",
       "category": "Kjøl/Tofu",
@@ -421,7 +417,6 @@
       "normalizedTags": [
         "baking",
         "glasur",
-        "oetker",
         "glue"
       ],
       "chain": "COOP_EXTRA",
@@ -641,8 +636,7 @@
       "productName": "Lipton te",
       "normalizedTags": [
         "drikke",
-        "te",
-        "lipton"
+        "te"
       ],
       "chain": "COOP_EXTRA",
       "category": "Annet",
@@ -870,8 +864,7 @@
         "drikke",
         "sukkerfri",
         "uten",
-        "sukker",
-        "unil"
+        "sukker"
       ],
       "chain": "KIWI",
       "category": "Annet",
@@ -894,8 +887,7 @@
         "evergood",
         "drikke",
         "filtermalt",
-        "hele",
-        "bønner"
+        "hele"
       ],
       "chain": "KIWI",
       "category": "Tørrvarer/Belgvekster",
@@ -1013,8 +1005,7 @@
       "normalizedTags": [
         "brød",
         "kornbrød",
-        "bakervarer",
-        "bakerens"
+        "bakervarer"
       ],
       "chain": "KIWI",
       "category": "Annet",
@@ -1040,7 +1031,6 @@
         "surdeigsbrød",
         "grovbrød",
         "bakervarer",
-        "bakerens",
         "grovt"
       ],
       "chain": "KIWI",
@@ -1067,7 +1057,6 @@
         "speltbrød",
         "solsikkebrød",
         "bakervarer",
-        "bakerens",
         "spelt-"
       ],
       "chain": "KIWI",
@@ -1092,8 +1081,7 @@
       "normalizedTags": [
         "brød",
         "speltbrød",
-        "bakervarer",
-        "bakerens"
+        "bakervarer"
       ],
       "chain": "KIWI",
       "category": "Annet",
@@ -1116,9 +1104,9 @@
       "productName": "Toro Risgrøt Original (tørrpose)",
       "normalizedTags": [
         "risgrøt",
-        "ris",
         "tørrvare",
         "toro",
+        "grøtris",
         "original",
         "tørrpose"
       ],
@@ -1169,8 +1157,7 @@
         "kål",
         "grønnsaker",
         "rød",
-        "grønn",
-        "gartner"
+        "grønn"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1194,8 +1181,7 @@
       "normalizedTags": [
         "kålrot",
         "rotgrønnsaker",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1219,8 +1205,7 @@
       "normalizedTags": [
         "kinakål",
         "kål",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1244,8 +1229,7 @@
       "normalizedTags": [
         "purre",
         "løk",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1270,8 +1254,7 @@
         "gulrot",
         "rotgrønnsaker",
         "grønnsaker",
-        "gulrøtter",
-        "gartner"
+        "gulrøtter"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1295,8 +1278,7 @@
       "normalizedTags": [
         "mandelpoteter",
         "poteter",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1321,8 +1303,7 @@
         "poteter",
         "grønnsaker",
         "små",
-        "gule",
-        "gartner"
+        "gule"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1346,8 +1327,7 @@
       "normalizedTags": [
         "rødbeter",
         "rotgrønnsaker",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1372,8 +1352,7 @@
         "betemiks",
         "beter",
         "rotgrønnsaker",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Annet",
@@ -1397,8 +1376,7 @@
       "normalizedTags": [
         "rotmiks",
         "rotgrønnsaker",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Annet",
@@ -1422,8 +1400,7 @@
       "normalizedTags": [
         "rødkål",
         "kål",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1447,8 +1424,7 @@
       "normalizedTags": [
         "hodekål",
         "kål",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1472,8 +1448,7 @@
       "normalizedTags": [
         "rosenkål",
         "kål",
-        "grønnsaker",
-        "gartner"
+        "grønnsaker"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1498,9 +1473,7 @@
         "rødløk",
         "løk",
         "grønnsaker",
-        "vårløk",
-        "strømpe",
-        "gartner"
+        "strømpe"
       ],
       "chain": "KIWI",
       "category": "Frukt & Grønt",
@@ -1592,8 +1565,7 @@
         "krydderurter",
         "grønnsaker",
         "friske",
-        "minipotte",
-        "gartner"
+        "minipotte"
       ],
       "chain": "KIWI",
       "category": "Tørrvarer/Belgvekster",
@@ -1663,8 +1635,6 @@
         "potetgull",
         "snacks",
         "maarud",
-        "paprika",
-        "spisspaprika",
         "classic",
         "salt",
         "pepper"
@@ -2021,8 +1991,7 @@
       "normalizedTags": [
         "pepperkakedeig",
         "baking",
-        "jul",
-        "berthas"
+        "jul"
       ],
       "chain": "KIWI",
       "category": "Annet",
@@ -2148,9 +2117,7 @@
       "productName": "Toro Grøtris",
       "normalizedTags": [
         "grøtris",
-        "ris",
-        "tørrvare",
-        "toro"
+        "tørrvare"
       ],
       "chain": "KIWI",
       "category": "Tørrvarer/Belgvekster",
@@ -2399,7 +2366,6 @@
         "fripa",
         "alkoholfritt",
         "jul",
-        "mango",
         "ipa",
         "klokk"
       ],
@@ -2448,8 +2414,7 @@
       "productName": "Cevita klementiner",
       "normalizedTags": [
         "klementiner",
-        "frukt",
-        "cevita"
+        "frukt"
       ],
       "chain": "MENY",
       "category": "Annet",
@@ -2469,8 +2434,7 @@
       "productName": "Cevita mango",
       "normalizedTags": [
         "mango",
-        "frukt",
-        "cevita"
+        "frukt"
       ],
       "chain": "MENY",
       "category": "Frukt & Grønt",
@@ -2491,7 +2455,6 @@
       "normalizedTags": [
         "pærer",
         "frukt",
-        "cevita",
         "eden",
         "gold"
       ],
@@ -2513,9 +2476,7 @@
       "productName": "Klementiner med blader",
       "normalizedTags": [
         "klementiner",
-        "frukt",
-        "med",
-        "blader"
+        "frukt"
       ],
       "chain": "MENY",
       "category": "Annet",
@@ -2536,7 +2497,6 @@
       "normalizedTags": [
         "epler",
         "frukt",
-        "cevita",
         "kissabel"
       ],
       "chain": "MENY",
@@ -2581,8 +2541,6 @@
         "potetgull",
         "snacks",
         "maarud",
-        "paprika",
-        "spisspaprika",
         "salt"
       ],
       "chain": "MENY",
@@ -2634,9 +2592,7 @@
       "normalizedTags": [
         "julebrus",
         "brus",
-        "drikke",
-        "med",
-        "sukker"
+        "drikke"
       ],
       "chain": "MENY",
       "category": "Annet",
@@ -2851,11 +2807,9 @@
       "id": "rema_1000-rema-p6-grotis-toro-geisha",
       "productName": "Geisha Grøtris (Toro)",
       "normalizedTags": [
-        "ris",
         "grøtris",
         "tørrvare",
-        "toro",
-        "geisha"
+        "toro"
       ],
       "chain": "REMA_1000",
       "category": "Tørrvarer/Belgvekster",
@@ -2953,10 +2907,7 @@
         "middag",
         "hakkede tomater",
         "hermetiske tomater",
-        "hvitløk",
-        "løkvekster",
-        "hakkede",
-        "med"
+        "hakkede"
       ],
       "chain": "REMA_1000",
       "category": "Tørrvarer/Belgvekster",
@@ -3028,6 +2979,7 @@
         "grønnsaker",
         "avokado",
         "bama",
+        "sunt fett",
         "avocado",
         "moden"
       ],
@@ -3324,8 +3276,7 @@
         "bakeri",
         "grovbrød",
         "grovt",
-        "godt",
-        "mesterbakeren"
+        "godt"
       ],
       "chain": "REMA_1000",
       "category": "Annet",
@@ -3421,8 +3372,7 @@
       "normalizedTags": [
         "baking",
         "sukker",
-        "melis",
-        "dansukker"
+        "melis"
       ],
       "chain": "REMA_1000",
       "category": "Annet",
