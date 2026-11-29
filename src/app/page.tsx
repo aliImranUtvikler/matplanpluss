@@ -65,8 +65,10 @@ export default function HomePage() {
   const [shoppingListCount, setShoppingListCount] = useState<number>(23);
   const [estimatedSavingsNok, setEstimatedSavingsNok] = useState<number>(65);
 
-  // Aktiv handleliste på tvers av Ukeplan og Radar
+  // Aktiv handleliste og ukeplan på tvers av Ukeplan og Radar
   const [activeShoppingList, setActiveShoppingList] = useState<ShoppingListItem[]>([]);
+  const [activeMealPlan, setActiveMealPlan] = useState<WeeklyMealPlanResponse | null>(null);
+  const [initialShoppingScope, setInitialShoppingScope] = useState<'ALL' | 'BY_RECIPE' | 1 | 2 | 3 | 4 | 5>('ALL');
 
   // Global rutedata og kart-modal (tilgjengelig på tvers av ALLE faner)
   const [globalRouteData, setGlobalRouteData] = useState<RouteOptimizationResponse | null>(null);
@@ -391,6 +393,13 @@ export default function HomePage() {
   // Håndter oppdatering av dashboard fra preferanser eller andre visninger
   const handleDashboardUpdated = (updated: UserDashboardData) => {
     setUserDashboard(updated);
+    if (updated.customMealPlan) {
+      setActiveMealPlan(updated.customMealPlan);
+      if (updated.customMealPlan.shoppingList) {
+        setActiveShoppingList(updated.customMealPlan.shoppingList);
+        setShoppingListCount(updated.customMealPlan.shoppingList.length);
+      }
+    }
     if (updated.macroTargets) {
       const minP = updated.macroTargets.minProteinGrams;
       const maxP = updated.macroTargets.maxProteinGrams;
@@ -401,6 +410,7 @@ export default function HomePage() {
 
   // Håndter oppdatering av ukeplan fra MealPlanView (f.eks. ved makrojustering)
   const handleMealPlanUpdated = (newPlan: WeeklyMealPlanResponse) => {
+    setActiveMealPlan(newPlan);
     if (newPlan.shoppingList) {
       setActiveShoppingList(newPlan.shoppingList);
       setShoppingListCount(newPlan.shoppingList.length);
@@ -418,6 +428,7 @@ export default function HomePage() {
     signOutGoogleSession();
     setCurrentUser(null);
     setUserDashboard(null);
+    setActiveMealPlan(null);
   };
 
   if (!authInitialized) {
@@ -541,7 +552,10 @@ export default function HomePage() {
 
               <button
                 type="button"
-                onClick={() => setActiveTab('RADAR')}
+                onClick={() => {
+                  setInitialShoppingScope('ALL');
+                  setActiveTab('RADAR');
+                }}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[44px] ${
                   activeTab === 'RADAR'
                     ? 'bg-[#FFFDF9] text-[#26221E] shadow-sm'
@@ -698,7 +712,10 @@ export default function HomePage() {
             onPlanUpdated={handleMealPlanUpdated}
             onDashboardUpdated={handleDashboardUpdated}
             onNavigateToPreferences={() => setActiveTab('PREFERENCES')}
-            onNavigateToShopping={() => setActiveTab('RADAR')}
+            onNavigateToShopping={(dayNum) => {
+              setInitialShoppingScope(dayNum || 'ALL');
+              setActiveTab('RADAR');
+            }}
           />
         )}
 
@@ -708,7 +725,16 @@ export default function HomePage() {
             dashboard={userDashboard || undefined}
             onDashboardUpdated={handleDashboardUpdated}
             initialShoppingList={activeShoppingList}
-            onRouteCalculated={(route) => setGlobalRouteData(route)}
+            mealPlan={activeMealPlan || userDashboard?.customMealPlan}
+            initialScope={initialShoppingScope}
+            onRouteCalculated={(route) => {
+              setGlobalRouteData(route);
+              const savings =
+                route?.bestComboRoute?.combinedSavingsNok ??
+                route?.singleStoreRanking?.[0]?.estimatedTotalSavingsNok ??
+                0;
+              setEstimatedSavingsNok(savings);
+            }}
             onOpenMapModal={() => setIsGlobalMapModalOpen(true)}
           />
         )}
@@ -747,7 +773,10 @@ export default function HomePage() {
 
         <button
           type="button"
-          onClick={() => setActiveTab('RADAR')}
+          onClick={() => {
+            setInitialShoppingScope('ALL');
+            setActiveTab('RADAR');
+          }}
           className={`flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-2xl transition-all min-h-[48px] flex-1 relative ${
             activeTab === 'RADAR' ? 'text-[#4E6E58] font-semibold' : 'text-[#665D53] hover:text-[#26221E]'
           }`}

@@ -115,7 +115,7 @@ interface MealPlanViewProps {
   onPlanUpdated?: (newPlan: WeeklyMealPlanResponse) => void;
   onDashboardUpdated?: (updated: UserDashboardData) => void;
   onNavigateToPreferences?: () => void;
-  onNavigateToShopping?: () => void;
+  onNavigateToShopping?: (dayNumber?: 1 | 2 | 3 | 4 | 5) => void;
   className?: string;
 }
 
@@ -796,7 +796,7 @@ export default function MealPlanView({
             <div className="pt-1">
               <button
                 type="button"
-                onClick={onNavigateToShopping}
+                onClick={() => onNavigateToShopping?.(selectedDayNumber)}
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F9ECE7] hover:bg-[#F3DFD7] text-[#8F3F29] border border-[#E8CEC5] transition-all text-xs font-semibold active:scale-[0.98]"
               >
                 <ShoppingCart className="w-4 h-4 text-[#8F3F29]" />
