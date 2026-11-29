@@ -1,0 +1,130 @@
+{
+  "chain": "JOKER",
+  "weekKey": "2026-W48",
+  "updatedAt": "2026-11-29T10:45:00.000Z",
+  "description": "Verifiserte veganske og peanøttfrie tilbudsfunn fra ukens kundeavis (2026-W48).",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "joker_2026-W48_page-1.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "joker_2026-W48_page-2.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "joker_2026-W48_page-3.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "joker_2026-W48_page-4.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "joker_2026-W48_page-5.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "joker_2026-W48_page-6.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "joker_2026-W48_page-7.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "joker_2026-W48_page-8.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "joker_2026-W48_page-9.webp",
+      "items": [
+        {
+          "rawId": "joker-p9-nystekt-gullkorn",
+          "productName": "Nystekt Gullkorn (Bakehuset)",
+          "offerPrice": 20.0,
+          "regularPrice": 29.9,
+          "unitDescription": "500 g",
+          "unitPrice": 40.0,
+          "tags": ["brød", "bakeri", "grovbrød", "bakehuset"]
+        },
+        {
+          "rawId": "joker-p9-nystekt-rundstykker",
+          "productName": "Nystekt Rundstykker Solstykker/Gullkornbriks/Valmue (Bakehuset)",
+          "offerPrice": 15.0,
+          "unitDescription": "2 stk à 75 g",
+          "tags": ["brød", "rundstykker", "bakeri", "bakehuset", "2-for-15"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "joker_2026-W48_page-10.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "joker_2026-W48_page-11.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "joker_2026-W48_page-12.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "joker_2026-W48_page-13.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "joker_2026-W48_page-14.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "joker_2026-W48_page-15.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "joker_2026-W48_page-16.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "joker_2026-W48_page-17.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "joker_2026-W48_page-18.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "joker_2026-W48_page-19.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "joker_2026-W48_page-20.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "joker_2026-W48_page-21.webp",
+      "items": []
+    }
+  ]
+}

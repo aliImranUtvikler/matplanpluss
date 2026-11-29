@@ -4,25 +4,15 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Boxes,
   UtensilsCrossed,
-  Radar,
   ShoppingBag,
-  Dumbbell,
-  Flame,
-  ShieldCheck,
-  ChevronRight,
-  TrendingDown,
-  Wheat,
-  Activity,
   CheckCircle2,
   SlidersHorizontal,
-  User,
   LogOut,
-  Sparkles,
-  ArrowRight,
-  Store,
   RefreshCw,
   Users,
-  MapPin
+  MapPin,
+  ShieldCheck,
+  AlertCircle
 } from 'lucide-react';
 import InventoryView from '../components/inventory/InventoryView';
 import MealPlanView from '../components/mealplan/MealPlanView';
@@ -30,20 +20,16 @@ import OffersRadarView from '../components/radar/OffersRadarView';
 import FloatingRouteMapButton from '../components/radar/FloatingRouteMapButton';
 import PreferencesAdminView from '../components/admin/PreferencesAdminView';
 import type {
-  InventoryItem,
   RouteOptimizationResponse,
   ShoppingListItem,
   WeeklyMealPlanResponse
 } from '../types/contracts';
 import type {
-  GoogleUserProfile,
-  AuthSession
+  GoogleUserProfile
 } from '../services/auth/googleSsoService';
 import {
   getCurrentAuthSession,
-  DEMO_GOOGLE_ACCOUNTS,
-  signInWithGoogleProfile,
-  switchDemoAccount,
+  isDemoAccount,
   signOutGoogleSession,
   subscribeToAuthChange,
   initGoogleIdentityServices,
@@ -53,8 +39,6 @@ import {
 import type { UserDashboardData, CloudSyncStatus } from '../services/db/userDatabaseService';
 import {
   loadUserDashboard,
-  saveUserDashboard,
-  createDefaultUserDashboard,
   subscribeToHouseholdSync,
   pullLatestFromSupabase,
   getCloudSyncStatus
@@ -70,10 +54,8 @@ export default function HomePage() {
   const [userDashboard, setUserDashboard] = useState<UserDashboardData | null>(null);
   const [isDashboardLoading, setIsDashboardLoading] = useState<boolean>(true);
   const [authInitialized, setAuthInitialized] = useState<boolean>(false);
-
-  // Egendefinert e-post login input
-  const [customEmail, setCustomEmail] = useState<string>('');
-  const [customName, setCustomName] = useState<string>('');
+  const [googleAuthState, setGoogleAuthState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [googleAuthError, setGoogleAuthError] = useState<string | null>(null);
 
   // Globale nøkkeltall for header-indikatorene
   const [inStockCount, setInStockCount] = useState<number>(18);
@@ -205,17 +187,30 @@ export default function HomePage() {
     }
 
     const session = getCurrentAuthSession();
-    if (session?.user) {
+    if (
+      session?.user &&
+      !isDemoAccount(session.user) &&
+      session.user.provider !== 'google_email'
+    ) {
       setCurrentUser(session.user);
     } else {
-      // Standard: La brukeren starte med Alex Nordmann (Styrke & Sykkel) som standard demo-profil
-      const defaultDemo = DEMO_GOOGLE_ACCOUNTS[0];
-      setCurrentUser(defaultDemo);
+      if (session?.user) {
+        signOutGoogleSession();
+      }
+      setCurrentUser(null);
     }
     setAuthInitialized(true);
 
     const unsubscribe = subscribeToAuthChange((newSession) => {
-      setCurrentUser(newSession?.user || null);
+      if (
+        newSession?.user &&
+        !isDemoAccount(newSession.user) &&
+        newSession.user.provider !== 'google_email'
+      ) {
+        setCurrentUser(newSession.user);
+      } else {
+        setCurrentUser(null);
+      }
     });
 
     return () => {
@@ -333,23 +328,64 @@ export default function HomePage() {
     };
   }, [currentUser?.id, currentUser?.email, userDashboard?.updatedAt]);
 
-  // 3. Render ekte Google Identity Services knapp hvis konfigurert
+  // 3. Render ekte Google Identity Services knapp
   useEffect(() => {
-    if (!currentUser && googleButtonContainerRef.current) {
-      initGoogleIdentityServices({
-        onSignIn: (session) => {
+    if (currentUser || !authInitialized) return;
+    let cancelled = false;
+    setGoogleAuthState('loading');
+    setGoogleAuthError(null);
+
+    if (!isGoogleGsiConfigured()) {
+      setGoogleAuthState('error');
+      setGoogleAuthError('Google-innlogging er ikke konfigurert i miljøet ennå.');
+      return;
+    }
+
+    initGoogleIdentityServices({
+      onSignIn: (session) => {
+        if (!cancelled) {
           setCurrentUser(session.user);
         }
-      }).then((ready) => {
+      },
+      onError: () => {
+        if (!cancelled) {
+          setGoogleAuthState('error');
+          setGoogleAuthError('Kunne ikke fullføre Google-innlogging. Prøv igjen eller last siden på nytt.');
+        }
+      }
+    })
+      .then((ready) => {
+        if (cancelled) return;
         if (ready && googleButtonContainerRef.current) {
-          renderGoogleSignInButton(googleButtonContainerRef.current, {
+          googleButtonContainerRef.current.innerHTML = '';
+          const rendered = renderGoogleSignInButton(googleButtonContainerRef.current, {
             theme: 'outline',
             shape: 'pill',
-            size: 'large'
+            size: 'large',
+            text: 'signin_with',
+            locale: 'nb'
           });
+          if (rendered) {
+            setGoogleAuthState('ready');
+          } else {
+            setGoogleAuthState('error');
+            setGoogleAuthError('Kunne ikke vise Google-knappen. Sjekk om en adblocker hindrer skriptet.');
+          }
+        } else {
+          setGoogleAuthState('error');
+          setGoogleAuthError('Google-innlogging ble stoppet av adblocker eller nettverksfeil.');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setGoogleAuthState('error');
+          setGoogleAuthError('Uventet feil ved lasting av Google-innlogging.');
         }
       });
-    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [currentUser, authInitialized]);
 
   // Håndter oppdatering av dashboard fra preferanser eller andre visninger
@@ -377,19 +413,6 @@ export default function HomePage() {
     }
   };
 
-  // Logg inn med egendefinert navn/e-post
-  const handleCustomLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customEmail.trim()) return;
-    const session = signInWithGoogleProfile({
-      email: customEmail.trim(),
-      name: customName.trim() || undefined
-    });
-    setCurrentUser(session.user);
-    setCustomEmail('');
-    setCustomName('');
-  };
-
   // Logg ut
   const handleLogOut = () => {
     signOutGoogleSession();
@@ -405,78 +428,73 @@ export default function HomePage() {
     );
   }
 
-  // 4. INNLOGGINGSSKJERM DERSOM INGEN BRUKER ER VALGT
+  // 4. INNLOGGINGSSKJERM DERSOM INGEN BRUKER ER LOGGET INN
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-[#FAF7F2] text-[#26221E] flex flex-col justify-center items-center p-4 selection:bg-[#EBF1EC] selection:text-[#26221E]">
-        <div className="max-w-md w-full bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-6 sm:p-8 shadow-soft-card space-y-6 text-center">
+      <div className="min-h-screen bg-[#FAF7F2] text-[#26221E] flex flex-col justify-center items-center p-4 sm:p-6 selection:bg-[#EBF1EC] selection:text-[#26221E]">
+        <div className="max-w-md w-full bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-7 sm:p-9 shadow-soft-card space-y-6 text-center">
           {/* Logo & Tittel */}
-          <div className="flex flex-col items-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#EBF1EC] border border-[#C9DEC9] flex items-center justify-center text-[#4E6E58] mb-3">
+          <div className="flex flex-col items-center space-y-2.5">
+            <div className="w-14 h-14 rounded-2xl bg-[#EBF1EC] border border-[#C9DEC9] flex items-center justify-center text-[#4E6E58]">
               <UtensilsCrossed className="w-7 h-7 text-[#4E6E58]" />
             </div>
-            <h1 className="text-2xl font-serif font-medium text-[#26221E] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-serif font-medium text-[#26221E] tracking-tight">
               Matplan & Tilbuds-Radar
             </h1>
-            <p className="text-xs text-[#5C544B] mt-1">
-              100% Vegansk • 100% Peanøttfri • Dynamiske Makroer • Rute-radar for 7 kjeder
+            <p className="text-xs sm:text-sm text-[#5C544B] leading-relaxed max-w-sm">
+              Ditt private kjøkken eller felles samboer-husstand. Logg inn med Google for å synkronisere ukeplan, kjøkkenskap og handleliste på tvers av enheter.
             </p>
           </div>
 
-          {/* Ekte Google Identity Services container hvis tilgjengelig */}
-          <div ref={googleButtonContainerRef} className="flex justify-center min-h-[44px]" />
-
-          {/* 1-klikks valg av Google Demo-kontoer */}
-          <div className="space-y-3 pt-2 border-t border-[#E6DFD3]">
-            <span className="text-xs font-semibold text-[#5C544B] block">
-              Eller velg en ferdig Google-demoprofil:
+          {/* Trygghetsmerker */}
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#36513F]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBF1EC] border border-[#C9DEC9]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#4E6E58]" />
+              100 % Vegansk & Peanøttfri
             </span>
-            <div className="space-y-2">
-              {DEMO_GOOGLE_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.id}
-                  type="button"
-                  onClick={() => {
-                    const session = switchDemoAccount(acc.id);
-                    setCurrentUser(session.user);
-                  }}
-                  className="w-full p-3.5 rounded-2xl bg-[#FAF7F2] hover:bg-[#F2EDE4] border border-[#E6DFD3] transition-all flex items-center gap-3 text-left min-h-[48px]"
-                >
-                  <img
-                    src={acc.pictureUrl}
-                    alt={acc.name}
-                    className="w-9 h-9 rounded-full border border-[#D4CBB9] object-cover shrink-0"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <span className="font-semibold text-xs text-[#26221E] block truncate">{acc.name}</span>
-                    <span className="text-[10px] text-[#665D53] block truncate">{acc.dietaryFocus}</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#665D53] shrink-0" />
-                </button>
-              ))}
-            </div>
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F2EDE4] border border-[#E6DFD3] text-[#5C544B]">
+              Privat eller Samboer-synk
+            </span>
           </div>
 
-          {/* Manuell innlogging med egen e-post */}
-          <form onSubmit={handleCustomLogin} className="pt-2 border-t border-[#E6DFD3] space-y-2">
-            <span className="text-xs font-semibold text-[#5C544B] block text-left">
-              Eller logg inn med din egen e-post:
-            </span>
-            <input
-              type="email"
-              value={customEmail}
-              onChange={(e) => setCustomEmail(e.target.value)}
-              placeholder="din.epost@example.com"
-              className="w-full bg-[#FAF7F2] border border-[#E6DFD3] rounded-xl px-3.5 py-2.5 text-base text-[#26221E] placeholder-[#665D53] focus:outline-none focus:border-[#4E6E58] min-h-[48px]"
-              required
+          {/* Google Identity Services innlogging */}
+          <div className="pt-2 border-t border-[#E6DFD3] space-y-4">
+            {googleAuthState === 'loading' && (
+              <div className="flex items-center justify-center gap-2 py-2 text-xs text-[#5C544B]">
+                <RefreshCw className="w-4 h-4 animate-spin text-[#4E6E58]" />
+                <span>Klargjør sikker Google-innlogging...</span>
+              </div>
+            )}
+
+            <div
+              ref={googleButtonContainerRef}
+              className={`flex justify-center min-h-[44px] ${googleAuthState === 'error' ? 'hidden' : ''}`}
             />
-            <button
-              type="submit"
-              className="w-full py-3 rounded-xl bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] font-medium text-xs transition-colors min-h-[48px] shadow-sm"
-            >
-              Fortsett med e-post
-            </button>
-          </form>
+
+            {googleAuthState === 'error' && (
+              <div className="p-4 rounded-2xl bg-[#F9ECE7] border border-[#E8CEC5] text-left space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#A64E36] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="text-xs font-semibold text-[#8F3F29]">
+                      Google-innlogging kunne ikke lastes
+                    </p>
+                    <p className="text-xs text-[#5C544B] leading-relaxed">
+                      {googleAuthError || 'En annonseblokkerer eller nettverksinnstilling kan ha stoppet Google-skriptet.'}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => typeof window !== 'undefined' && window.location.reload()}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] text-xs font-semibold transition-colors min-h-[44px]"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Last siden på nytt</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     );
@@ -678,6 +696,7 @@ export default function HomePage() {
             macroTargets={activeMacroTargets}
             chefModes={userDashboard?.chefModes}
             onPlanUpdated={handleMealPlanUpdated}
+            onDashboardUpdated={handleDashboardUpdated}
             onNavigateToPreferences={() => setActiveTab('PREFERENCES')}
             onNavigateToShopping={() => setActiveTab('RADAR')}
           />

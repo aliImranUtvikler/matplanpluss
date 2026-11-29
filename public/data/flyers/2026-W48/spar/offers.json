@@ -1,0 +1,263 @@
+{
+  "chain": "SPAR",
+  "weekKey": "2026-W48",
+  "updatedAt": "2026-11-29T10:45:00.000Z",
+  "description": "Verifiserte veganske og peanøttfrie tilbudsfunn fra ukens kundeavis (2026-W48).",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "spar_2026-W48_page-1.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "spar_2026-W48_page-2.webp",
+      "items": [
+        {
+          "rawId": "spar-p2-pepsi-max-6-pk",
+          "productName": "Pepsi Max 6-pk.",
+          "offerPrice": 89.9,
+          "regularPrice": 129.0,
+          "unitDescription": "6x1,5 l + pant",
+          "unitPrice": 9.99,
+          "tags": ["drikke", "brus"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "spar_2026-W48_page-3.webp",
+      "items": [
+        {
+          "rawId": "spar-p3-isbergsalat",
+          "productName": "Isbergsalat",
+          "offerPrice": 19.9,
+          "unitDescription": "Season",
+          "tags": ["grønnsaker", "salat"]
+        },
+        {
+          "rawId": "spar-p3-avokado-2-pk",
+          "productName": "Avokado 2-pk.",
+          "offerPrice": 29.9,
+          "unitDescription": "Season, spisemoden",
+          "tags": ["grønnsaker", "avokado"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "spar_2026-W48_page-4.webp",
+      "items": [
+        {
+          "rawId": "spar-p4-mango-2-pk",
+          "productName": "Mango 2-pk.",
+          "offerPrice": 29.9,
+          "unitDescription": "Eat Me",
+          "tags": ["frukt", "mango"]
+        },
+        {
+          "rawId": "spar-p4-blabaer",
+          "productName": "Blåbær",
+          "offerPrice": 59.9,
+          "unitDescription": "Cevita, 400 g",
+          "unitPrice": 149.75,
+          "tags": ["frukt", "bær", "blåbær"]
+        },
+        {
+          "rawId": "spar-p4-hele-meloner",
+          "productName": "Hele meloner",
+          "offerPrice": 29.9,
+          "unitDescription": "Cevita, et utvalg, pr. kg",
+          "unitPrice": 29.9,
+          "tags": ["frukt", "melon"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "spar_2026-W48_page-5.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "spar_2026-W48_page-6.webp",
+      "items": [
+        {
+          "rawId": "spar-p6-coca-cola-fanta-sprite",
+          "productName": "Coca-Cola/Fanta/Sprite",
+          "offerPrice": 9.9,
+          "regularPrice": 20.9,
+          "unitDescription": "et utvalg, 0,33 l + pant",
+          "unitPrice": 30.0,
+          "tags": ["drikke", "brus"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "spar_2026-W48_page-7.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "spar_2026-W48_page-8.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "spar_2026-W48_page-9.webp",
+      "items": [
+        {
+          "rawId": "spar-p9-norsk-bondebrod",
+          "productName": "Norsk Bondebrød",
+          "offerPrice": 34.9,
+          "regularPrice": 49.9,
+          "unitDescription": "Bakehuset, 750 g",
+          "unitPrice": 46.53,
+          "tags": ["bakevarer", "brød"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "spar_2026-W48_page-10.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "spar_2026-W48_page-11.webp",
+      "items": [
+        {
+          "rawId": "spar-p11-nescafe-gull",
+          "productName": "Nescafé Gull",
+          "offerPrice": 59.9,
+          "regularPrice": 73.9,
+          "unitDescription": "refill, 100 g",
+          "unitPrice": 599.0,
+          "tags": ["drikke", "kaffe"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "spar_2026-W48_page-12.webp",
+      "items": [
+        {
+          "rawId": "spar-p12-battery",
+          "productName": "Battery",
+          "offerPrice": 12.9,
+          "regularPrice": 29.9,
+          "unitDescription": "et stort utvalg, 0,5 l + pant",
+          "unitPrice": 25.8,
+          "tags": ["drikke", "energidrikk"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "spar_2026-W48_page-13.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "spar_2026-W48_page-14.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "spar_2026-W48_page-15.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "spar_2026-W48_page-16.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "spar_2026-W48_page-17.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "spar_2026-W48_page-18.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "spar_2026-W48_page-19.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "spar_2026-W48_page-20.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "spar_2026-W48_page-21.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 22,
+      "imageFile": "spar_2026-W48_page-22.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 23,
+      "imageFile": "spar_2026-W48_page-23.webp",
+      "items": [
+        {
+          "rawId": "spar-p23-kalrot",
+          "productName": "Kålrot",
+          "offerPrice": 9.9,
+          "unitDescription": "pr. kg",
+          "unitPrice": 9.9,
+          "tags": ["grønnsaker", "kålrot"]
+        },
+        {
+          "rawId": "spar-p23-bananer",
+          "productName": "Bananer",
+          "offerPrice": 29.9,
+          "unitDescription": "Bendit, pr. kg",
+          "unitPrice": 29.9,
+          "tags": ["frukt", "banan"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 24,
+      "imageFile": "spar_2026-W48_page-24.webp",
+      "items": [
+        {
+          "rawId": "spar-p24-ali-kaffe",
+          "productName": "Ali kaffe",
+          "offerPrice": 42.9,
+          "unitDescription": "et utvalg, 250 g",
+          "unitPrice": 171.6,
+          "tags": ["drikke", "kaffe"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 25,
+      "imageFile": "spar_2026-W48_page-25.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 26,
+      "imageFile": "spar_2026-W48_page-26.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 27,
+      "imageFile": "spar_2026-W48_page-27.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 28,
+      "imageFile": "spar_2026-W48_page-28.webp",
+      "items": []
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "chain": "MENY",
+  "weekKey": "2026-W48",
+  "updatedAt": "2026-11-29T10:45:00.000Z",
+  "description": "Verifiserte veganske og peanøttfrie tilbudsfunn fra ukens kundeavis (2026-W48).",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "meny_2026-W48_page-1.webp",
+      "items": [
+        {
+          "rawId": "meny-p1-mini-plommetomat",
+          "productName": "Mini Plommetomat",
+          "offerPrice": 49.9,
+          "unitDescription": "1 kg",
+          "unitPrice": 49.9,
+          "tags": ["plommetomat", "tomat", "grønnsaker"]
+        },
+        {
+          "rawId": "meny-p1-coca-cola-zero",
+          "productName": "Coca-Cola Zero 8 x 1,5 l",
+          "offerPrice": 119,
+          "regularPrice": 155,
+          "unitDescription": "8 x 1,5 liter (+ pant)",
+          "unitPrice": 9.92,
+          "tags": ["coca-cola", "brus", "drikke", "sukkerfri"]
+        },
+        {
+          "rawId": "meny-p1-coca-cola-original",
+          "productName": "Coca-Cola Original 8 x 1,5 l",
+          "offerPrice": 129,
+          "regularPrice": 155,
+          "unitDescription": "8 x 1,5 liter (+ pant)",
+          "unitPrice": 10.75,
+          "tags": ["coca-cola", "brus", "drikke"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "meny_2026-W48_page-2.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "meny_2026-W48_page-3.webp",
+      "items": [
+        {
+          "rawId": "meny-p3-smapoteter",
+          "productName": "Perfekte Småpoteter (Morene- / Perlepotet, Bjertnæs & Hoel)",
+          "offerPrice": 29.9,
+          "unitDescription": "400-1500 g",
+          "tags": ["poteter", "småpoteter", "grønnsaker"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "meny_2026-W48_page-4.webp",
+      "items": [
+        {
+          "rawId": "meny-p4-moden-avokado",
+          "productName": "Moden Avokado",
+          "offerPrice": 39.9,
+          "unitDescription": "6 stk",
+          "tags": ["avokado", "frukt", "grønnsaker", "taco"]
+        },
+        {
+          "rawId": "meny-p4-mini-plommetomat",
+          "productName": "Mini Plommetomat",
+          "offerPrice": 49.9,
+          "unitDescription": "1 kg",
+          "unitPrice": 49.9,
+          "tags": ["plommetomat", "tomat", "grønnsaker", "taco"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "meny_2026-W48_page-5.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "meny_2026-W48_page-6.webp",
+      "items": [
+        {
+          "rawId": "meny-p6-sofies-grovbrod",
+          "productName": "Nystekt Sofies grovbrød",
+          "offerPrice": 35,
+          "regularPrice": 44.9,
+          "unitDescription": "700 g",
+          "unitPrice": 50,
+          "tags": ["brød", "grovbrød", "bakervarer"]
+        },
+        {
+          "rawId": "meny-p6-musserende-askim-blaane",
+          "productName": "Musserende drikke eple & kirsebær (Askim / Blaane)",
+          "offerPrice": 69.9,
+          "unitDescription": "0,75 liter",
+          "unitPrice": 93.2,
+          "tags": ["musserende", "eplemost", "drikke"]
+        },
+        {
+          "rawId": "meny-p6-musserende-balholm",
+          "productName": "Musserende drikke Margaret&Emma sprudlande (Balholm)",
+          "offerPrice": 69.9,
+          "unitDescription": "0,75 liter",
+          "unitPrice": 93.2,
+          "tags": ["musserende", "eplemost", "drikke"]
+        },
+        {
+          "rawId": "meny-p6-fripa-klokk",
+          "productName": "Fripa alkoholfritt øl (jul/mango/IPA, Klokk & Co)",
+          "offerPrice": 19.9,
+          "regularPrice": 24.9,
+          "unitDescription": "0,33 liter (+ pant)",
+          "unitPrice": 60.3,
+          "tags": ["alkoholfritt øl", "øl", "drikke"]
+        },
+        {
+          "rawId": "meny-p6-clausthaler",
+          "productName": "Clausthaler alkoholfritt øl (Santa / Original)",
+          "offerPrice": 7.9,
+          "unitDescription": "0,33 liter (+ pant)",
+          "unitPrice": 23.94,
+          "tags": ["alkoholfritt øl", "øl", "drikke"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "meny_2026-W48_page-7.webp",
+      "items": [
+        {
+          "rawId": "meny-p7-cevita-klementiner",
+          "productName": "Cevita klementiner",
+          "offerPrice": 19.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 19.9,
+          "tags": ["klementiner", "frukt"]
+        },
+        {
+          "rawId": "meny-p7-cevita-mango",
+          "productName": "Cevita mango",
+          "offerPrice": 29.9,
+          "unitDescription": "pr stk",
+          "unitPrice": 29.9,
+          "tags": ["mango", "frukt"]
+        },
+        {
+          "rawId": "meny-p7-cevita-paerer",
+          "productName": "Cevita pærer Eden Gold",
+          "offerPrice": 29.9,
+          "unitDescription": "450 g (3 pk)",
+          "unitPrice": 66.44,
+          "tags": ["pærer", "frukt"]
+        },
+        {
+          "rawId": "meny-p7-klementiner-med-blader",
+          "productName": "Klementiner med blader",
+          "offerPrice": 39.9,
+          "unitDescription": "750 g",
+          "unitPrice": 53.2,
+          "tags": ["klementiner", "frukt"]
+        },
+        {
+          "rawId": "meny-p7-cevita-epler",
+          "productName": "Cevita epler Kissabel",
+          "offerPrice": 29.9,
+          "unitDescription": "650 g (4 pk)",
+          "unitPrice": 46,
+          "tags": ["epler", "frukt"]
+        },
+        {
+          "rawId": "meny-p7-rod-kiwi",
+          "productName": "Rød kiwi",
+          "offerPrice": 34.9,
+          "unitDescription": "300 g (4 pk)",
+          "unitPrice": 116.33,
+          "tags": ["kiwi", "frukt"]
+        },
+        {
+          "rawId": "meny-p7-maarud-superchips",
+          "productName": "Maarud Superchips (salt / paprika)",
+          "offerPrice": 29.9,
+          "regularPrice": 39.9,
+          "unitDescription": "130 g",
+          "unitPrice": 230,
+          "tags": ["superchips", "potetgull", "snacks", "maarud"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "meny_2026-W48_page-8.webp",
+      "items": [
+        {
+          "rawId": "meny-p8-coca-cola-zero",
+          "productName": "Coca-Cola Zero 8 x 1,5 l",
+          "offerPrice": 119,
+          "regularPrice": 155,
+          "unitDescription": "8 x 1,5 liter (+ pant)",
+          "unitPrice": 9.92,
+          "tags": ["coca-cola", "brus", "drikke", "sukkerfri"]
+        },
+        {
+          "rawId": "meny-p8-coca-cola-original",
+          "productName": "Coca-Cola Original 8 x 1,5 l",
+          "offerPrice": 129,
+          "regularPrice": 155,
+          "unitDescription": "8 x 1,5 liter (+ pant)",
+          "unitPrice": 10.75,
+          "tags": ["coca-cola", "brus", "drikke"]
+        },
+        {
+          "rawId": "meny-p8-julebrus-uten-sukker",
+          "productName": "Julebrus uten sukker",
+          "offerPrice": 9.9,
+          "regularPrice": 18.9,
+          "unitDescription": "1,5 liter (+ pant)",
+          "unitPrice": 6.6,
+          "tags": ["julebrus", "brus", "drikke", "sukkerfri"]
+        },
+        {
+          "rawId": "meny-p8-julebrus-med-sukker",
+          "productName": "Julebrus med sukker",
+          "offerPrice": 11.9,
+          "regularPrice": 18.9,
+          "unitDescription": "1,5 liter (+ pant)",
+          "unitPrice": 7.93,
+          "tags": ["julebrus", "brus", "drikke"]
+        },
+        {
+          "rawId": "meny-p8-nora-agurker-rodbeter",
+          "productName": "Nora Skivede agurker / rødbeter",
+          "offerPrice": 24.9,
+          "unitDescription": "580 g",
+          "tags": ["agurk", "rødbeter", "tilbehør", "nora"]
+        },
+        {
+          "rawId": "meny-p8-nora-pariseragurker",
+          "productName": "Nora Pariseragurker",
+          "offerPrice": 19.9,
+          "regularPrice": 39.9,
+          "unitDescription": "580 g",
+          "unitPrice": 71.07,
+          "tags": ["agurk", "pariseragurker", "tilbehør", "nora"]
+        },
+        {
+          "rawId": "meny-p8-nora-surkal-rodkal",
+          "productName": "Nora Surkål / Rødkål",
+          "offerPrice": 14.9,
+          "unitDescription": "450 g",
+          "unitPrice": 33.11,
+          "tags": ["surkål", "rødkål", "grønnsaker", "tilbehør", "nora"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "meny_2026-W48_page-9.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "meny_2026-W48_page-10.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "meny_2026-W48_page-11.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "meny_2026-W48_page-12.webp",
+      "items": [
+        {
+          "rawId": "meny-p12-pizzadeig",
+          "productName": "Pizzadeig italiensk type (Meny)",
+          "offerPrice": 30,
+          "unitDescription": "230 g",
+          "unitPrice": 130.43,
+          "tags": ["pizzadeig", "deig", "pizza", "bakervarer"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "meny_2026-W48_page-13.webp",
+      "items": []
+    }
+  ]
+}

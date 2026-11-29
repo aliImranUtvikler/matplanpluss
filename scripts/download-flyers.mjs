@@ -518,8 +518,13 @@ async function main() {
     summaryPath: `data/flyers/${weekKey}/download_summary.json`,
     weekDir: `data/flyers/${weekKey}`
   };
-  fs.writeFileSync(path.join(DATA_FLYERS_DIR, 'latest-week.json'), JSON.stringify(latestWeekPointer, null, 2), 'utf-8');
-  fs.copyFileSync(path.join(DATA_FLYERS_DIR, 'latest-week.json'), path.join(PUBLIC_FLYERS_DIR, 'latest-week.json'));
+  const latestWeekDataPath = path.join(DATA_FLYERS_DIR, 'latest-week.json');
+  const latestWeekPublicPath = path.join(PUBLIC_FLYERS_DIR, 'latest-week.json');
+  ensureDir(DATA_FLYERS_DIR);
+  ensureDir(PUBLIC_FLYERS_DIR);
+  const latestWeekJson = JSON.stringify(latestWeekPointer, null, 2);
+  fs.writeFileSync(latestWeekDataPath, latestWeekJson, 'utf-8');
+  fs.writeFileSync(latestWeekPublicPath, latestWeekJson, 'utf-8');
 
   const totalPagesAllChains = summary.reduce((sum, c) => sum + (c.filesCount || 0), 0);
   console.log('\n======================================================');

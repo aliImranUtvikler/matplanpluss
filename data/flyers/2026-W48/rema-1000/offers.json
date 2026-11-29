@@ -1,0 +1,485 @@
+{
+  "chain": "REMA_1000",
+  "weekKey": "2026-W48",
+  "updatedAt": "2026-11-29T10:45:00.000Z",
+  "description": "Verifiserte veganske og peanøttfrie tilbudsfunn fra ukens kundeavis (2026-W48).",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "rema-1000_2026-W48_page-1.webp",
+      "items": [
+        {
+          "rawId": "rema-p1-klementiner",
+          "productName": "Klementiner (BAMA)",
+          "offerPrice": 19.9,
+          "regularPrice": 34.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 19.9,
+          "tags": ["frukt", "klementiner", "bama"]
+        },
+        {
+          "rawId": "rema-p1-frokostkaffe-friele-250g",
+          "productName": "Frokostkaffe Friele",
+          "offerPrice": 39.9,
+          "unitDescription": "250 g",
+          "unitPrice": 159.6,
+          "tags": ["drikke", "kaffe", "friele"]
+        },
+        {
+          "rawId": "rema-p1-frokostkaffe-friele-500g",
+          "productName": "Frokostkaffe Friele",
+          "offerPrice": 77.9,
+          "unitDescription": "500 g",
+          "unitPrice": 155.6,
+          "tags": ["drikke", "kaffe", "friele"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "rema-1000_2026-W48_page-2.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "rema-1000_2026-W48_page-3.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "rema-1000_2026-W48_page-4.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "rema-1000_2026-W48_page-5.webp",
+      "items": [
+        {
+          "rawId": "rema-p5-potetgull-maarud",
+          "productName": "Potetgull Classic Salt / Salt + Pepper (Maarud)",
+          "offerPrice": 24.9,
+          "regularPrice": 41.9,
+          "unitDescription": "240-250 g",
+          "tags": ["snacks", "potetgull", "maarud"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "rema-1000_2026-W48_page-6.webp",
+      "items": [
+        {
+          "rawId": "rema-p6-ertestuing-toro",
+          "productName": "Ertestuing Snarkokt (Toro)",
+          "offerPrice": 10.7,
+          "regularPrice": 28.9,
+          "unitDescription": "164 g",
+          "unitPrice": 21.4,
+          "tags": ["middag", "ertestuing", "toro", "belgvekster"]
+        },
+        {
+          "rawId": "rema-p6-grotis-toro-geisha",
+          "productName": "Geisha Grøtris (Toro)",
+          "offerPrice": 24.9,
+          "regularPrice": 46.9,
+          "unitDescription": "800 g",
+          "unitPrice": 31.12,
+          "tags": ["ris", "grøtris", "tørrvare", "toro"]
+        },
+        {
+          "rawId": "rema-p6-tomteglogg",
+          "productName": "Tomtegløgg",
+          "offerPrice": 17.9,
+          "regularPrice": 39.9,
+          "unitDescription": "500 ml (+ pant)",
+          "unitPrice": 11.93,
+          "tags": ["drikke", "gløgg", "jul"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "rema-1000_2026-W48_page-7.webp",
+      "items": [
+        {
+          "rawId": "rema-p7-woksaus-sweetchili",
+          "productName": "Woksaus Sweet Chili (Blue Dragon)",
+          "offerPrice": 19.9,
+          "unitDescription": "120 g",
+          "unitPrice": 165.83,
+          "tags": ["saus", "wok", "middag"]
+        },
+        {
+          "rawId": "rema-p7-wok-mix-bama",
+          "productName": "Wok Mix (BAMA)",
+          "offerPrice": 44.9,
+          "unitDescription": "300 g",
+          "unitPrice": 149.67,
+          "tags": ["grønnsaker", "wok", "bama"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "rema-1000_2026-W48_page-8.webp",
+      "items": [
+        {
+          "rawId": "rema-p8-hakkede-tomater-hvitlok",
+          "productName": "Hakkede tomater med hvitløk (REMA 1000)",
+          "offerPrice": 12.9,
+          "unitDescription": "390 g",
+          "unitPrice": 33.08,
+          "tags": ["tomater", "hermetikk", "middag"]
+        },
+        {
+          "rawId": "rema-p8-taco-spice-mix",
+          "productName": "Taco Spice Mix (REMA 1000)",
+          "offerPrice": 11.0,
+          "unitDescription": "40 g",
+          "unitPrice": 275.0,
+          "tags": ["krydder", "taco", "middag"]
+        },
+        {
+          "rawId": "rema-p8-tortilla-large-8pk",
+          "productName": "Tortilla Large 8pk Original (Old El Paso)",
+          "offerPrice": 46.4,
+          "unitDescription": "467 g / 8 pk",
+          "unitPrice": 99.36,
+          "tags": ["brød", "tortilla", "taco", "middag"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "rema-1000_2026-W48_page-9.webp",
+      "items": [
+        {
+          "rawId": "rema-p9-klementiner",
+          "productName": "Klementiner (BAMA)",
+          "offerPrice": 19.9,
+          "regularPrice": 34.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 19.9,
+          "tags": ["frukt", "klementiner", "bama"]
+        },
+        {
+          "rawId": "rema-p9-avocado-moden-2pk",
+          "productName": "Avocado Moden 2pk (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "320 g / 2 pk",
+          "unitPrice": 93.44,
+          "tags": ["frukt", "grønnsaker", "avokado", "bama"]
+        },
+        {
+          "rawId": "rema-p9-rosenkal",
+          "productName": "Rosenkål (BAMA)",
+          "offerPrice": 19.9,
+          "unitDescription": "400 g",
+          "unitPrice": 49.75,
+          "tags": ["grønnsaker", "rosenkål", "bama"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "rema-1000_2026-W48_page-10.webp",
+      "items": [
+        {
+          "rawId": "rema-p10-kalrot",
+          "productName": "Kålrot (BAMA)",
+          "offerPrice": 8.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 8.9,
+          "tags": ["grønnsaker", "rotgrønnsaker", "kålrot", "bama"]
+        },
+        {
+          "rawId": "rema-p10-hodekal",
+          "productName": "Hodekål (BAMA)",
+          "offerPrice": 9.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 9.9,
+          "tags": ["grønnsaker", "kål", "hodekål", "bama"]
+        },
+        {
+          "rawId": "rema-p10-rodkal",
+          "productName": "Rødkål (BAMA)",
+          "offerPrice": 9.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 9.9,
+          "tags": ["grønnsaker", "kål", "rødkål", "bama"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "rema-1000_2026-W48_page-11.webp",
+      "items": [
+        {
+          "rawId": "rema-p11-mandelpotet-2500g",
+          "productName": "Mandelpotet (BAMA)",
+          "offerPrice": 24.9,
+          "unitDescription": "2,5 kg",
+          "unitPrice": 9.96,
+          "tags": ["poteter", "grønnsaker", "mandelpotet", "bama"]
+        },
+        {
+          "rawId": "rema-p11-kiwi-6pk",
+          "productName": "Kiwi 6pk (BAMA)",
+          "offerPrice": 24.9,
+          "unitDescription": "450 g / 6 pk",
+          "unitPrice": 55.33,
+          "tags": ["frukt", "kiwi", "bama"]
+        },
+        {
+          "rawId": "rema-p11-smatomat",
+          "productName": "Småtomat (BAMA)",
+          "offerPrice": 39.9,
+          "unitDescription": "500 g",
+          "unitPrice": 79.8,
+          "tags": ["grønnsaker", "tomat", "bama"]
+        },
+        {
+          "rawId": "rema-p11-mango-moden-2pk",
+          "productName": "Mango Moden 2pk (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "600 g / 2 pk",
+          "unitPrice": 49.83,
+          "tags": ["frukt", "mango", "bama"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "rema-1000_2026-W48_page-12.webp",
+      "items": [
+        {
+          "rawId": "rema-p12-mandelpotet-preppa-1kg",
+          "productName": "Mandelpotet ferdig preppa (BAMA)",
+          "offerPrice": 39.9,
+          "unitDescription": "1 kg",
+          "unitPrice": 39.9,
+          "tags": ["poteter", "grønnsaker", "mandelpotet", "bama"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "rema-1000_2026-W48_page-13.webp",
+      "items": [
+        {
+          "rawId": "rema-p13-svisker-rema",
+          "productName": "Svisker (REMA 1000)",
+          "offerPrice": 14.9,
+          "regularPrice": 19.9,
+          "unitDescription": "227 g",
+          "unitPrice": 65.64,
+          "tags": ["tørket frukt", "svisker", "baking"]
+        },
+        {
+          "rawId": "rema-p13-rodkal-nora",
+          "productName": "Rødkål (Nora)",
+          "offerPrice": 14.9,
+          "regularPrice": 19.9,
+          "unitDescription": "450 g",
+          "unitPrice": 33.11,
+          "tags": ["grønnsaker", "rødkål", "tilbehør", "nora"]
+        },
+        {
+          "rawId": "rema-p13-surkal-nora",
+          "productName": "Surkål (Nora)",
+          "offerPrice": 14.9,
+          "regularPrice": 24.9,
+          "unitDescription": "450 g",
+          "unitPrice": 33.11,
+          "tags": ["grønnsaker", "surkål", "tilbehør", "nora"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "rema-1000_2026-W48_page-14.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "rema-1000_2026-W48_page-15.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "rema-1000_2026-W48_page-16.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "rema-1000_2026-W48_page-17.webp",
+      "items": [
+        {
+          "rawId": "rema-p17-grovt-godt-brod",
+          "productName": "Grovt & Godt Brød (Mesterbakeren)",
+          "offerPrice": 29.9,
+          "unitDescription": "620-740 g",
+          "tags": ["brød", "bakeri", "grovbrød"]
+        },
+        {
+          "rawId": "rema-p17-rodbeter-skivede-nora",
+          "productName": "Rødbeter skivede (Nora)",
+          "offerPrice": 19.9,
+          "regularPrice": 27.9,
+          "unitDescription": "580 g",
+          "unitPrice": 58.53,
+          "tags": ["pålegg", "grønnsaker", "rødbeter", "nora"]
+        },
+        {
+          "rawId": "rema-p17-pariseragurker-nora",
+          "productName": "Pariseragurker (Nora)",
+          "offerPrice": 19.9,
+          "regularPrice": 29.9,
+          "unitDescription": "580 g",
+          "unitPrice": 73.7,
+          "tags": ["pålegg", "grønnsaker", "sylteagurk", "nora"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "rema-1000_2026-W48_page-18.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "rema-1000_2026-W48_page-19.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "rema-1000_2026-W48_page-20.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "rema-1000_2026-W48_page-21.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 22,
+      "imageFile": "rema-1000_2026-W48_page-22.webp",
+      "items": [
+        {
+          "rawId": "rema-p22-mandler-rema",
+          "productName": "Mandler (REMA 1000)",
+          "offerPrice": 29.9,
+          "regularPrice": 39.0,
+          "unitDescription": "250 g",
+          "unitPrice": 119.6,
+          "tags": ["nøtter", "mandler", "baking"]
+        },
+        {
+          "rawId": "rema-p22-melis-dansukker",
+          "productName": "Melis (Dansukker)",
+          "offerPrice": 13.9,
+          "regularPrice": 19.9,
+          "unitDescription": "500 g",
+          "unitPrice": 27.8,
+          "tags": ["baking", "sukker", "melis"]
+        },
+        {
+          "rawId": "rema-p22-kanel-malt-toro",
+          "productName": "Kanel malt (Toro)",
+          "offerPrice": 4.9,
+          "regularPrice": 7.8,
+          "unitDescription": "17 g",
+          "unitPrice": 288.24,
+          "tags": ["krydder", "kanel", "baking", "toro"]
+        },
+        {
+          "rawId": "rema-p22-vaniljestang-toro",
+          "productName": "Vaniljestang (Toro)",
+          "offerPrice": 24.9,
+          "regularPrice": 36.7,
+          "unitDescription": "3 g",
+          "unitPrice": 24.9,
+          "tags": ["krydder", "vanilje", "baking", "toro"]
+        },
+        {
+          "rawId": "rema-p22-marsipan-rema",
+          "productName": "Marsipan til kaker og konfekt (REMA 1000)",
+          "offerPrice": 19.9,
+          "regularPrice": 34.9,
+          "unitDescription": "500 g",
+          "unitPrice": 39.8,
+          "tags": ["baking", "marsipan", "mandler"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 23,
+      "imageFile": "rema-1000_2026-W48_page-23.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 24,
+      "imageFile": "rema-1000_2026-W48_page-24.webp",
+      "items": [
+        {
+          "rawId": "rema-p24-rodbeter-skivede-nora",
+          "productName": "Rødbeter skivede (Nora)",
+          "offerPrice": 19.9,
+          "regularPrice": 27.9,
+          "unitDescription": "580 g",
+          "unitPrice": 58.53,
+          "tags": ["pålegg", "grønnsaker", "rødbeter", "nora"]
+        },
+        {
+          "rawId": "rema-p24-pariseragurker-nora",
+          "productName": "Pariseragurker (Nora)",
+          "offerPrice": 19.9,
+          "regularPrice": 29.9,
+          "unitDescription": "580 g",
+          "unitPrice": 73.7,
+          "tags": ["pålegg", "grønnsaker", "sylteagurk", "nora"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 25,
+      "imageFile": "rema-1000_2026-W48_page-25.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 26,
+      "imageFile": "rema-1000_2026-W48_page-26.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 27,
+      "imageFile": "rema-1000_2026-W48_page-27.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 28,
+      "imageFile": "rema-1000_2026-W48_page-28.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 29,
+      "imageFile": "rema-1000_2026-W48_page-29.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 30,
+      "imageFile": "rema-1000_2026-W48_page-30.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 31,
+      "imageFile": "rema-1000_2026-W48_page-31.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 32,
+      "imageFile": "rema-1000_2026-W48_page-32.webp",
+      "items": []
+    }
+  ]
+}

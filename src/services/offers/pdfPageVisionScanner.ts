@@ -171,6 +171,33 @@ export function clearStoreOffersCache(): void {
 }
 
 /**
+ * Utleder aktiv uke-nøkkel (f.eks. 2026-W48) dynamisk fra lokal filsti eller latest-week.json.
+ */
+export function resolveActiveWeekKey(localFilePath?: string): string {
+  if (localFilePath) {
+    const match = localFilePath.match(/(\d{4}-W\d{2})/);
+    if (match) {
+      return match[1];
+    }
+  }
+
+  const pointerPath = path.resolve(process.cwd(), 'data/flyers/latest-week.json');
+  if (fs.existsSync(pointerPath)) {
+    try {
+      const pointer = JSON.parse(fs.readFileSync(pointerPath, 'utf-8'));
+      if (typeof pointer?.weekKey === 'string' && /^\d{4}-W\d{2}$/.test(pointer.weekKey)) {
+        return pointer.weekKey;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const weekRange = getCurrentWeekDateRange();
+  return `${weekRange.year}-W${String(weekRange.weekNumber).padStart(2, '0')}`;
+}
+
+/**
  * Finner filbanen til offers.json for en gitt kjede eller lokal filbane
  */
 export function resolveStoreOffersJsonPath(chain: StoreChain, localFilePath?: string): string | null {
@@ -1729,10 +1756,11 @@ export async function scanSingleFlyerPageWithVision(
 
   // Beregn public nettleser-URL til den faktiske nedlastede kundeavis-siden
   const folder = mapStoreChainToFolder(page.chain);
+  const weekKey = resolveActiveWeekKey(page.localFilePath);
   const imageFileName = page.localFilePath
     ? path.basename(page.localFilePath)
-    : `${folder}_2026-W47_page-${page.pageNumber}.webp`;
-  const flyerImageUrl = `/data/flyers/2026-W47/${folder}/${imageFileName}`;
+    : `${folder}_${weekKey}_page-${page.pageNumber}.webp`;
+  const flyerImageUrl = `/data/flyers/${weekKey}/${folder}/${imageFileName}`;
 
   for (const cand of rawCandidates) {
     const result = normalizeCandidate(

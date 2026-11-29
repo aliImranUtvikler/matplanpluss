@@ -48,32 +48,25 @@ import {
 import type {
   GoogleUserProfile
 } from '../../services/auth/googleSsoService';
-import {
-  DEMO_GOOGLE_ACCOUNTS,
-  signOutGoogleSession,
-  switchDemoAccount,
-  isDemoAccount
-} from '../../services/auth/googleSsoService';
 import type {
   UserDashboardData,
   UserDashboardLocation,
-  UserDashboardHouseholdInfo,
   CloudSyncStatus
 } from '../../services/db/userDatabaseService';
 import {
   saveUserDashboard,
-  linkAccountsToHousehold,
-  linkAlexAndLunaHousehold,
-  unlinkAccountFromHousehold,
-  getHouseholdStatusForUser,
   createHouseholdInviteInCloud,
   joinHouseholdByCodeOrEmail,
   leaveHousehold,
-  getCloudSyncStatus
+  getCloudSyncStatus,
+  syncInventoryWithUserStock
 } from '../../services/db/userDatabaseService';
+import { generatePersonalWeeklyPlanWithAi } from '../../services/mealplan/aiChefClient';
 import type {
   ChefModePreferences,
   CuisineStyle,
+  InventoryItem,
+  NormalizedOffer,
   UserMacroTargets
 } from '../../types/contracts';
 import { DEFAULT_CHEF_MODE_PREFERENCES } from '../../types/contracts';
@@ -82,7 +75,7 @@ interface PreferencesAdminViewProps {
   currentUser: GoogleUserProfile;
   dashboard: UserDashboardData;
   onDashboardUpdated: (updated: UserDashboardData) => void;
-  onUserSwitched: (newUser: GoogleUserProfile) => void;
+  onUserSwitched?: (newUser: GoogleUserProfile) => void;
   onLoggedOut: () => void;
   className?: string;
 }
@@ -114,7 +107,6 @@ export default function PreferencesAdminView({
   currentUser,
   dashboard,
   onDashboardUpdated,
-  onUserSwitched,
   onLoggedOut,
   className = ''
 }: PreferencesAdminViewProps) {
@@ -159,7 +151,6 @@ export default function PreferencesAdminView({
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
   const [createdInviteCode, setCreatedInviteCode] = useState<string | null>(null);
   const [cloudSync, setCloudSync] = useState<CloudSyncStatus>(getCloudSyncStatus());
-  const [showDemoPartners, setShowDemoPartners] = useState<boolean>(false);
 
   React.useEffect(() => {
     const handleSyncStatus = (e: Event) => {
@@ -188,8 +179,49 @@ export default function PreferencesAdminView({
   const [aiGenerating, setAiGenerating] = useState<boolean>(false);
   const [aiMessage, setAiMessage] = useState<string | null>(null);
 
-  // Toggle for å skjule/vise test- og demoprofiler
-  const [showDemoProfiles, setShowDemoProfiles] = useState<boolean>(false);
+  // Henter brukerens aktive kjøkkenskap og ukens tilbud for KI-kokken
+  const loadInventoryAndOffersForAi = async (): Promise<{
+    inventory: InventoryItem[];
+    offers: NormalizedOffer[];
+  }> => {
+    let baseItems: InventoryItem[] = [];
+    if (
+      dashboard?.customInventoryItems &&
+      Array.isArray(dashboard.customInventoryItems) &&
+      dashboard.customInventoryItems.length > 0
+    ) {
+      baseItems = [...dashboard.customInventoryItems];
+    } else {
+      try {
+        const res = await fetch('./data/inventory.json')
+          .catch(() => fetch('/matplanpluss/data/inventory.json'))
+          .catch(() => fetch('/data/inventory.json'));
+        if (res.ok) {
+          baseItems = (await res.json()) as InventoryItem[];
+        }
+      } catch {}
+    }
+
+    const inventory =
+      dashboard?.inventoryStockMap && baseItems.length > 0
+        ? syncInventoryWithUserStock(baseItems, dashboard.inventoryStockMap)
+        : baseItems;
+
+    let offers: NormalizedOffer[] = [];
+    try {
+      const offerRes = await fetch('./data/weekly-offers.json')
+        .catch(() => fetch('/matplanpluss/data/weekly-offers.json'))
+        .catch(() => fetch('/data/weekly-offers.json'));
+      if (offerRes.ok) {
+        const offerJson = await offerRes.json();
+        if (Array.isArray(offerJson?.offers)) {
+          offers = offerJson.offers;
+        }
+      }
+    } catch {}
+
+    return { inventory, offers };
+  };
 
   // Lagre oppdaterte makromål og adresse til brukerens dashboard
   const handleSavePreferences = async (
@@ -257,37 +289,38 @@ export default function PreferencesAdminView({
     }
   };
 
-  // Lagre kun kokkens moduser og oppdater ukeplan umiddelbart
+  // Lagre kokkens moduser og generer ny ukeplan med KI-kokk (eller lokal motor som fallback)
   const handleSaveChefModes = async (newModes = chefModes) => {
     setChefSaving(true);
     setChefMessage(null);
-    const startTime = Date.now();
 
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('matplan_plan_status', {
-        detail: { state: 'working', message: 'Jobber med ny ukeplan & stil...' }
+        detail: { state: 'working', message: 'KI-kokken komponerer ny ukeplan & stil...' }
       }));
     }
 
     try {
+      const { inventory, offers } = await loadInventoryAndOffersForAi();
+      const aiResult = await generatePersonalWeeklyPlanWithAi({
+        inventory,
+        offers,
+        macroTargets,
+        chefModes: newModes
+      });
+
       const updatedData: UserDashboardData = {
         ...dashboard,
         macroTargets,
         preferredLocation,
         chefModes: newModes,
+        customMealPlan: aiResult.plan,
         updatedAt: new Date().toISOString()
       };
 
       const result = await saveUserDashboard(dashboard.userId, updatedData);
-      // Tøm gammel ukeplan-cache slik at MealPlanView rekalkulerer umiddelbart med de nye preferansene
       if (typeof window !== 'undefined') {
         localStorage.removeItem('user_mealplan');
-      }
-
-      // Minst 1100ms slik at brukeren rekker å se den oransje/gule spinner-boblen
-      const elapsed = Date.now() - startTime;
-      if (elapsed < 1100) {
-        await new Promise((resolve) => setTimeout(resolve, 1100 - elapsed));
       }
 
       const now = new Date();
@@ -302,14 +335,15 @@ export default function PreferencesAdminView({
         localStorage.setItem('matplan_chef_modes_saved_at', stamp);
       }
 
+      const engineLabel = aiResult.usedAi ? 'KI-kokk' : 'lokal motor';
       onDashboardUpdated(result);
-      setChefMessage(`Kokkens modus og oppskriftsstil er oppdatert! (kl. ${formattedTime})`);
+      setChefMessage(`Ukeplan oppdatert med ${engineLabel}! (kl. ${formattedTime})`);
 
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('matplan_plan_status', {
           detail: {
             state: 'done',
-            message: `Stil & ukeplan oppdatert · kl. ${formattedTime}`,
+            message: `${aiResult.usedAi ? '✨ KI-kokk' : '✓ Lokal motor'}: Stil & ukeplan oppdatert · kl. ${formattedTime}`,
             timestamp: formattedTime
           }
         }));
@@ -320,16 +354,6 @@ export default function PreferencesAdminView({
       setChefMessage('Feil ved lagring: ' + (err instanceof Error ? err.message : String(err)));
     } finally {
       setChefSaving(false);
-    }
-  };
-
-  // 1-klikks kontoveksler
-  const handleSwitchAccount = (demoId: string) => {
-    try {
-      const session = switchDemoAccount(demoId);
-      onUserSwitched(session.user);
-    } catch (err) {
-      alert('Kunne ikke bytte konto: ' + String(err));
     }
   };
 
@@ -347,27 +371,6 @@ export default function PreferencesAdminView({
     } catch (err) {
       setHouseholdMessage({
         text: 'Kunne ikke generere samboer-kode: ' + (err instanceof Error ? err.message : String(err)),
-        isError: true
-      });
-    } finally {
-      setHouseholdLoading(false);
-    }
-  };
-
-  // 1-klikks partner-demo binding: Alex & Luna
-  const handleLinkAlexLunaDemo = async () => {
-    setHouseholdLoading(true);
-    setHouseholdMessage(null);
-    try {
-      const updated = await linkAlexAndLunaHousehold(currentUser.id, currentUser.email);
-      onDashboardUpdated(updated);
-      setHouseholdMessage({
-        text: '💑 Felles Husstand aktivert! Alex & Luna deler nå Single Source of Truth for kjøkkenskap, ukeplan og handleliste i sanntid.'
-      });
-      setTimeout(() => setHouseholdMessage(null), 5000);
-    } catch (err) {
-      setHouseholdMessage({
-        text: 'Feil ved kobling: ' + (err instanceof Error ? err.message : String(err)),
         isError: true
       });
     } finally {
@@ -465,33 +468,60 @@ export default function PreferencesAdminView({
     }
   };
 
-  // Generer ny AI Ukeplan fra preferansesiden
+  // Generer ny AI Ukeplan fra preferansesiden med live KI-kokk
   const handleGenerateAiPlan = async () => {
     setAiGenerating(true);
     setAiMessage(null);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('matplan_plan_status', {
+        detail: { state: 'working', message: 'KI-kokken komponerer ny ukeplan...' }
+      }));
+    }
+
     try {
-      const res = await fetch('/api/mealplan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          forceRegenerate: true,
-          servings: macroTargets.servings,
-          customPrompt: customPrompt.trim() || undefined
-        })
+      const { inventory, offers } = await loadInventoryAndOffersForAi();
+      const aiResult = await generatePersonalWeeklyPlanWithAi({
+        inventory,
+        offers,
+        macroTargets,
+        chefModes,
+        customPrompt: customPrompt.trim() || undefined
       });
-      if (!res.ok) throw new Error('Kunne ikke generere ny ukeplan');
-      const data = await res.json();
-      if (data.mealPlan) {
-        const updatedDashboard: UserDashboardData = {
-          ...dashboard,
-          customMealPlan: data.mealPlan
-        };
-        const saved = await saveUserDashboard(dashboard.userId, updatedDashboard);
-        onDashboardUpdated(saved);
-        setAiMessage('Ny AI-ukeplan er kalkulert og lagret i din profil!');
-        setCustomPrompt('');
-        setTimeout(() => setAiMessage(null), 3500);
+
+      const updatedDashboard: UserDashboardData = {
+        ...dashboard,
+        macroTargets,
+        preferredLocation,
+        chefModes,
+        customMealPlan: aiResult.plan,
+        updatedAt: new Date().toISOString()
+      };
+
+      const saved = await saveUserDashboard(dashboard.userId, updatedDashboard);
+      onDashboardUpdated(saved);
+
+      const engineMsg = aiResult.usedAi
+        ? 'Ny ukeplan generert av KI-kokk og lagret i din profil!'
+        : 'Ny ukeplan beregnet med lokal motor (fallback) og lagret i din profil!';
+      setAiMessage(engineMsg);
+      setCustomPrompt('');
+
+      if (typeof window !== 'undefined') {
+        const timeStr = new Date().toLocaleTimeString('nb-NO', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        window.dispatchEvent(new CustomEvent('matplan_plan_status', {
+          detail: {
+            state: 'done',
+            message: `${aiResult.usedAi ? '✨ KI-kokk' : '✓ Lokal motor'}: Ny ukeplan lagret · kl. ${timeStr}`,
+            timestamp: timeStr
+          }
+        }));
       }
+
+      setTimeout(() => setAiMessage(null), 4000);
     } catch (err) {
       setAiMessage('Feil ved generering: ' + (err instanceof Error ? err.message : String(err)));
     } finally {
@@ -572,7 +602,7 @@ export default function PreferencesAdminView({
       {/* QUICK PANEL 1: KONTO */}
       {activeQuickPanel === 'ACCOUNT' && (
         <div className="bg-[#FFFDF9] border border-[#E6DFD3] rounded-2xl p-4 sm:p-5 shadow-soft-card space-y-3 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E6DFD3]">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
               {currentUser.pictureUrl ? (
                 <img
@@ -588,7 +618,7 @@ export default function PreferencesAdminView({
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h3 className="font-extrabold text-sm sm:text-base text-[#26221E] truncate">{currentUser.name}</h3>
-                  <span className="w-2 h-2 rounded-full bg-[#4E6E58] shrink-0" title="Aktiv innlogget profil" />
+                  <span className="w-2 h-2 rounded-full bg-[#4E6E58] shrink-0" title="Aktiv innlogget Google-konto" />
                 </div>
                 <p className="text-xs text-[#5C544B] truncate">{currentUser.email}</p>
               </div>
@@ -612,49 +642,6 @@ export default function PreferencesAdminView({
                 <XCircle className="w-4 h-4" />
               </button>
             </div>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              onClick={() => setShowDemoProfiles(!showDemoProfiles)}
-              className="text-[11px] text-[#5C544B] hover:text-[#26221E] flex items-center gap-1 transition-colors py-1 cursor-pointer"
-            >
-              <span>{showDemoProfiles ? 'Skjul testprofiler ▴' : 'Bytt til en test-/demoprofil ▾'}</span>
-            </button>
-
-            {showDemoProfiles && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
-                {DEMO_GOOGLE_ACCOUNTS.map((acc) => {
-                  const isCurrent = currentUser.id === acc.id || currentUser.email === acc.email;
-                  return (
-                    <button
-                      key={acc.id}
-                      type="button"
-                      onClick={() => {
-                        handleSwitchAccount(acc.id);
-                        setActiveQuickPanel('NONE');
-                      }}
-                      className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
-                        isCurrent
-                          ? 'bg-[#EBF1EC] border-[#4E6E58]'
-                          : 'bg-[#FAF7F2] border-[#E6DFD3] hover:bg-[#F2EDE4]'
-                      }`}
-                    >
-                      <img
-                        src={acc.pictureUrl}
-                        alt={acc.name}
-                        className="w-7 h-7 rounded-full border border-[#D4CBB9] object-cover shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <span className="font-bold text-xs text-[#26221E] block truncate">{acc.name}</span>
-                        <span className="text-[10px] text-[#5C544B] block truncate">{acc.dietaryFocus}</span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
         </div>
       )}
@@ -813,46 +800,6 @@ export default function PreferencesAdminView({
                   </button>
                 </div>
               </form>
-
-              {/* Demokobling */}
-              {!isDemoAccount(currentUser) ? (
-                <div className="pt-2 border-t border-[#E6DFD3]">
-                  <button
-                    type="button"
-                    onClick={() => setShowDemoPartners(!showDemoPartners)}
-                    className="text-[11px] text-[#5C544B] hover:text-[#26221E] flex items-center gap-1 transition-colors py-1 cursor-pointer"
-                  >
-                    <span>{showDemoPartners ? 'Skjul demotesting ▴' : 'Vis demo-kobling for testing ▾'}</span>
-                  </button>
-                  {showDemoPartners && (
-                    <div className="pt-2 flex items-center justify-between">
-                      <span className="text-[11px] text-[#5C544B]">Test partner-synk med ett klikk:</span>
-                      <button
-                        type="button"
-                        onClick={handleLinkAlexLunaDemo}
-                        disabled={householdLoading}
-                        className="px-2.5 py-1 rounded-lg bg-[#F3EDF2] hover:bg-[#EAE1E9] border border-[#DFD0DC] text-[#5E445A] text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
-                      >
-                        <Users2 className="w-3 h-3 text-[#7A5C75]" />
-                        <span>Koble Alex & Luna</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="pt-2 flex items-center justify-between border-t border-[#E6DFD3]">
-                  <span className="text-[11px] text-[#5C544B]">Test partner-synk med ett klikk:</span>
-                  <button
-                    type="button"
-                    onClick={handleLinkAlexLunaDemo}
-                    disabled={householdLoading}
-                    className="px-2.5 py-1 rounded-lg bg-[#F3EDF2] hover:bg-[#EAE1E9] border border-[#DFD0DC] text-[#5E445A] text-[11px] font-semibold transition-all min-h-[32px] flex items-center gap-1"
-                  >
-                    <Users2 className="w-3 h-3 text-[#7A5C75]" />
-                    <span>Koble Alex & Luna</span>
-                  </button>
-                </div>
-              )}
             </div>
           )}
 

@@ -1,0 +1,239 @@
+{
+  "chain": "KIWI",
+  "slug": "kiwi",
+  "weekKey": "2026-W48",
+  "chainId": "257bxm",
+  "publicationId": "rdVmpnEM",
+  "title": "Kundeavis",
+  "validFrom": "2026-11-22T23:00:00+0000",
+  "validUntil": "2026-11-29T22:59:59+0000",
+  "totalPagesInFlyer": 32,
+  "hotspotsCount": 148,
+  "downloadedAt": "2026-11-29T10:36:57.037Z",
+  "downloadedFiles": [
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 1,
+      "fileName": "kiwi_2026-W48_page-1.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-1.webp",
+      "sizeBytes": 110144
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 2,
+      "fileName": "kiwi_2026-W48_page-2.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-2.webp",
+      "sizeBytes": 127238
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 3,
+      "fileName": "kiwi_2026-W48_page-3.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-3.webp",
+      "sizeBytes": 94474
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 4,
+      "fileName": "kiwi_2026-W48_page-4.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-4.webp",
+      "sizeBytes": 96868
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 5,
+      "fileName": "kiwi_2026-W48_page-5.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
+      "sizeBytes": 91206
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 6,
+      "fileName": "kiwi_2026-W48_page-6.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-6.webp",
+      "sizeBytes": 94042
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 7,
+      "fileName": "kiwi_2026-W48_page-7.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-7.webp",
+      "sizeBytes": 94522
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 8,
+      "fileName": "kiwi_2026-W48_page-8.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-8.webp",
+      "sizeBytes": 82884
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 9,
+      "fileName": "kiwi_2026-W48_page-9.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-9.webp",
+      "sizeBytes": 90174
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 10,
+      "fileName": "kiwi_2026-W48_page-10.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-10.webp",
+      "sizeBytes": 76342
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 11,
+      "fileName": "kiwi_2026-W48_page-11.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-11.webp",
+      "sizeBytes": 89712
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 12,
+      "fileName": "kiwi_2026-W48_page-12.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-12.webp",
+      "sizeBytes": 105048
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 13,
+      "fileName": "kiwi_2026-W48_page-13.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-13.webp",
+      "sizeBytes": 105404
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 14,
+      "fileName": "kiwi_2026-W48_page-14.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-14.webp",
+      "sizeBytes": 107188
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 15,
+      "fileName": "kiwi_2026-W48_page-15.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-15.webp",
+      "sizeBytes": 92814
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 16,
+      "fileName": "kiwi_2026-W48_page-16.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-16.webp",
+      "sizeBytes": 97058
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 17,
+      "fileName": "kiwi_2026-W48_page-17.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-17.webp",
+      "sizeBytes": 77750
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 18,
+      "fileName": "kiwi_2026-W48_page-18.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-18.webp",
+      "sizeBytes": 99978
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 19,
+      "fileName": "kiwi_2026-W48_page-19.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-19.webp",
+      "sizeBytes": 107688
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 20,
+      "fileName": "kiwi_2026-W48_page-20.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-20.webp",
+      "sizeBytes": 112208
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 21,
+      "fileName": "kiwi_2026-W48_page-21.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-21.webp",
+      "sizeBytes": 108872
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 22,
+      "fileName": "kiwi_2026-W48_page-22.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-22.webp",
+      "sizeBytes": 91364
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 23,
+      "fileName": "kiwi_2026-W48_page-23.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-23.webp",
+      "sizeBytes": 75150
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 24,
+      "fileName": "kiwi_2026-W48_page-24.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
+      "sizeBytes": 89566
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 25,
+      "fileName": "kiwi_2026-W48_page-25.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-25.webp",
+      "sizeBytes": 73772
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 26,
+      "fileName": "kiwi_2026-W48_page-26.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-26.webp",
+      "sizeBytes": 97920
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 27,
+      "fileName": "kiwi_2026-W48_page-27.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-27.webp",
+      "sizeBytes": 84160
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 28,
+      "fileName": "kiwi_2026-W48_page-28.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-28.webp",
+      "sizeBytes": 94656
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 29,
+      "fileName": "kiwi_2026-W48_page-29.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-29.webp",
+      "sizeBytes": 101970
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 30,
+      "fileName": "kiwi_2026-W48_page-30.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-30.webp",
+      "sizeBytes": 47894
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 31,
+      "fileName": "kiwi_2026-W48_page-31.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-31.webp",
+      "sizeBytes": 119794
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 32,
+      "fileName": "kiwi_2026-W48_page-32.webp",
+      "localPath": "/Users/alianjum/dev/Antigravity/matplan/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-32.webp",
+      "sizeBytes": 84238
+    }
+  ]
+}

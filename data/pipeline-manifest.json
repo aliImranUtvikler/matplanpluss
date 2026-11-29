@@ -1,7 +1,7 @@
 {
-  "pipelineRunId": "run-1795387295532-jo3e3s",
-  "startedAt": "2026-11-22T22:41:35.531Z",
-  "completedAt": "2026-11-22T22:41:35.638Z",
+  "pipelineRunId": "run-1795949032221-8gm3d6",
+  "startedAt": "2026-11-29T10:43:52.220Z",
+  "completedAt": "2026-11-29T10:43:52.311Z",
   "trigger": "MANUAL_DISPATCH",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
@@ -22,9 +22,9 @@
       "JOKER",
       "ODA"
     ],
-    "pagesScannedCount": 127,
-    "totalOffersExtracted": 71,
-    "rejectedUnsafeItems": 19,
+    "pagesScannedCount": 157,
+    "totalOffersExtracted": 162,
+    "rejectedUnsafeItems": 0,
     "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {
@@ -37,14 +37,14 @@
   },
   "stage3_mapRouterTask": {
     "storesEvaluatedCount": 12,
-    "bestSingleStoreName": "REMA 1000 Vulkan",
-    "bestSingleStoreAddress": "Maridalsveien 17, 0178 Oslo",
-    "bestSingleStoreSavingsNok": 134.9,
+    "bestSingleStoreName": "KIWI Grünerløkka",
+    "bestSingleStoreAddress": "Thorvald Meyers gate 38, 0555 Oslo",
+    "bestSingleStoreSavingsNok": 112.3,
     "bestComboStores": [
       "KIWI Grünerløkka",
-      "REMA 1000 Vulkan"
+      "EXTRA Markveien"
     ],
-    "bestComboSavingsNok": 196.6,
+    "bestComboSavingsNok": 161.5,
     "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/routes-cache.json"
   }
 }

@@ -38,9 +38,9 @@ on:
   push:
     branches: [main]
 
-# Tillatelser som kreves for å deploye til GitHub Pages
+# Tillatelser som kreves for å committe oppdaterte kundeaviser og deploye til GitHub Pages
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -68,7 +68,12 @@ jobs:
       - name: 📦 Installer avhengigheter
         run: npm ci || npm install
 
+      - name: 📥 Last ned ukens kundeaviser fra mattilbud.no
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/download-flyers.mjs
+
       - name: 🤖 Kjør 3-trinns AI Vision & Tilbudspipeline
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         # API-nøkler hentes KUN fra GitHub Repository Secrets inn i Actions-runneren.
         # Ingen av disse nøklene bakes inn i klient-koden eller eksponeres på GitHub Pages!
         env:
@@ -83,6 +88,14 @@ jobs:
             --carbGrams="${{ inputs.carb_dry_weight || '80' }}" \
             --servings="${{ inputs.servings || '2' }}" \
             --trigger="${{ github.event_name == 'schedule' && 'CRON_SCHEDULE' || 'MANUAL_DISPATCH' }}"
+
+      - name: 💾 Commit og push oppdaterte tilbud til main
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ public/data/
+          git diff --staged --quiet || (git commit -m "chore(offers): auto-update weekly flyers and offers [skip ci]" && git push)
 
       - name: 🌐 Konfigurer GitHub Pages
         uses: actions/configure-pages@v5

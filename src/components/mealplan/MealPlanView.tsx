@@ -23,9 +23,13 @@ import {
 } from 'lucide-react';
 import {
   DEFAULT_USER_MACRO_TARGETS,
-  scaleMealPlanToMacroTargets,
-  getAlternativeRecipeForDay
+  scaleMealPlanToMacroTargets
 } from '../../services/mealplan/dynamicMacroScaler';
+import {
+  buildNormalizedWeeklyPlan,
+  generatePersonalWeeklyPlanWithAi,
+  swapSingleDayRecipeWithAi
+} from '../../services/mealplan/aiChefClient';
 import {
   findMatchingOffersForIngredientName,
   getStoreChainBadgeStyle
@@ -106,6 +110,7 @@ interface MealPlanViewProps {
   chefModes?: ChefModePreferences;
   weeklyOffers?: NormalizedOffer[];
   onPlanUpdated?: (newPlan: WeeklyMealPlanResponse) => void;
+  onDashboardUpdated?: (updated: UserDashboardData) => void;
   onNavigateToPreferences?: () => void;
   onNavigateToShopping?: () => void;
   className?: string;
@@ -119,6 +124,7 @@ export default function MealPlanView({
   chefModes,
   weeklyOffers: weeklyOffersProp,
   onPlanUpdated,
+  onDashboardUpdated,
   onNavigateToPreferences,
   onNavigateToShopping,
   className = ''
@@ -151,6 +157,7 @@ export default function MealPlanView({
   const [isIngredientsOpen, setIsIngredientsOpen] = useState<boolean>(false);
   const [isStepsOpen, setIsStepsOpen] = useState<boolean>(false);
   const [swappingDay, setSwappingDay] = useState<boolean>(false);
+  const [generatingWeeklyAi, setGeneratingWeeklyAi] = useState<boolean>(false);
 
   // Henter effektivt inventar ved å flette base-inventar med userDashboard
   const getEffectiveInventory = async (): Promise<InventoryItem[]> => {
@@ -191,66 +198,141 @@ export default function MealPlanView({
     };
   };
 
-  // Bytt ut dagens rett med en alternativ nøytral/tilbudsbasert oppskrift
-  const handleSwapCurrentDayRecipe = async () => {
-    if (!mealPlanData?.days || !currentDay) return;
-    setSwappingDay(true);
+  // Generer helt ny ukeplan med KI-kokken (eller lokal motor som fallback)
+  const handleGenerateAiWeeklyPlan = async () => {
+    if (generatingWeeklyAi) return;
+    setGeneratingWeeklyAi(true);
+    setError(null);
 
-    const inventory = await getEffectiveInventory();
-
-    const usedTitles = mealPlanData.days
-      .filter((d) => d.dayNumber !== currentDay.dayNumber)
-      .map((d) => d.title);
-
-    const alternative = getAlternativeRecipeForDay(
-      currentDay.title,
-      currentDay.dayNumber,
-      chefModes,
-      inventory,
-      weeklyOffersState,
-      usedTitles
-    );
-
-    if (!alternative) {
-      setSwappingDay(false);
-      return;
-    }
-
-    const updatedDays = mealPlanData.days.map((d) =>
-      d.dayNumber === currentDay.dayNumber ? alternative : d
-    );
-
-    const rescaleResponse = scaleMealPlanToMacroTargets(
-      updatedDays,
-      macroTargets,
-      inventory,
-      weeklyOffersState,
-      chefModes
-    );
-
-    setMealPlanData(rescaleResponse);
     if (typeof window !== 'undefined') {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
       window.dispatchEvent(
         new CustomEvent('matplan_plan_status', {
           detail: {
-            state: 'done',
-            message: `✓ Oppskrift byttet til ${getShortDishName(alternative.title)} · kl. ${timeStr}`,
-            timestamp: timeStr
+            state: 'working',
+            message: 'KI-kokken komponerer ny ukeplan tilpasset dine mål & tilbud...'
           }
         })
       );
     }
-    // Synk byttet oppskrift til Supabase
-    if (currentUser?.id) {
-      saveUserDashboard(currentUser.id, {
-        email: currentUser.email,
-        customMealPlan: rescaleResponse
-      }).catch((err) => console.warn('Kunne ikke synke byttet oppskrift til skyen:', err));
+
+    try {
+      const inventory = await getEffectiveInventory();
+      const result = await generatePersonalWeeklyPlanWithAi({
+        inventory,
+        offers: weeklyOffersState,
+        macroTargets,
+        chefModes
+      });
+
+      setMealPlanData(result.plan);
+      onPlanUpdated?.(result.plan);
+
+      if (currentUser?.id) {
+        const saved = await saveUserDashboard(currentUser.id, {
+          email: currentUser.email,
+          customMealPlan: result.plan
+        });
+        onDashboardUpdated?.(saved);
+      }
+
+      if (typeof window !== 'undefined') {
+        const timeStr = new Date().toLocaleTimeString('nb-NO', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        window.dispatchEvent(
+          new CustomEvent('matplan_plan_status', {
+            detail: {
+              state: 'done',
+              message: `${result.usedAi ? '✨ KI-kokk' : '✓ Lokal motor'}: Ny ukeplan klar · kl. ${timeStr}`,
+              timestamp: timeStr
+            }
+          })
+        );
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Kunne ikke generere ny ukeplan');
+    } finally {
+      setGeneratingWeeklyAi(false);
     }
-    onPlanUpdated?.(rescaleResponse);
-    setTimeout(() => setSwappingDay(false), 350);
+  };
+
+  // Bytt ut dagens rett med KI-kokken (eller lokal motor som fallback)
+  const handleSwapCurrentDayRecipe = async () => {
+    if (!mealPlanData?.days || !currentDay || swappingDay) return;
+    setSwappingDay(true);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('matplan_plan_status', {
+          detail: {
+            state: 'working',
+            message: `Finner ny oppskrift for ${currentDay.dayName}...`
+          }
+        })
+      );
+    }
+
+    try {
+      const inventory = await getEffectiveInventory();
+      const usedTitles = mealPlanData.days
+        .filter((d) => d.dayNumber !== currentDay.dayNumber)
+        .map((d) => d.title);
+
+      const swapResult = await swapSingleDayRecipeWithAi({
+        currentTitle: currentDay.title,
+        dayNumber: currentDay.dayNumber,
+        dayName: currentDay.dayName,
+        inventory,
+        offers: weeklyOffersState,
+        macroTargets,
+        chefModes,
+        excludeTitles: usedTitles
+      });
+
+      const updatedDays = mealPlanData.days.map((d) =>
+        d.dayNumber === currentDay.dayNumber ? swapResult.day : d
+      );
+
+      const normalized = buildNormalizedWeeklyPlan(
+        updatedDays,
+        inventory,
+        weeklyOffersState,
+        macroTargets,
+        chefModes
+      );
+
+      setMealPlanData(normalized.plan);
+      onPlanUpdated?.(normalized.plan);
+
+      if (currentUser?.id) {
+        const saved = await saveUserDashboard(currentUser.id, {
+          email: currentUser.email,
+          customMealPlan: normalized.plan
+        });
+        onDashboardUpdated?.(saved);
+      }
+
+      if (typeof window !== 'undefined') {
+        const timeStr = new Date().toLocaleTimeString('nb-NO', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        window.dispatchEvent(
+          new CustomEvent('matplan_plan_status', {
+            detail: {
+              state: 'done',
+              message: `${swapResult.usedAi ? '✨ KI-kokk' : '✓'}: Byttet til ${getShortDishName(swapResult.day.title)} · kl. ${timeStr}`,
+              timestamp: timeStr
+            }
+          })
+        );
+      }
+    } catch (err) {
+      console.warn('Feil ved bytte av oppskrift:', err);
+    } finally {
+      setSwappingDay(false);
+    }
   };
 
   // Hent og skaler ukeplan basert på brukerens makromål og kokkens modus
@@ -407,30 +489,52 @@ export default function MealPlanView({
   return (
     <div className={`space-y-4 max-w-4xl mx-auto ${className}`}>
       {/* 1. ROLIG VELKOMSTHILSEN MED KOMPAKT MAKRO & MODUS-STATUS */}
-      <div className="pb-1">
-        <h2 className="text-2xl sm:text-[26px] font-serif font-medium text-[#26221E] tracking-tight">
-          Hei {firstName}
-        </h2>
+      <div className="pb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 className="text-2xl sm:text-[26px] font-serif font-medium text-[#26221E] tracking-tight">
+            Hei {firstName}
+          </h2>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5C544B] mt-1 tabular-nums">
-          <span className="font-semibold text-[#26221E]">
-            {macroTargets.minProteinGrams}–{macroTargets.maxProteinGrams}g prot
-          </span>
-          <span className="text-[#D4CBB9]">·</span>
-          <span>Maks {macroTargets.maxKcal} kcal</span>
-          <span className="text-[#D4CBB9]">·</span>
-          <span>{macroTargets.servings} pers</span>
-          <span className="text-[#D4CBB9]">·</span>
-          <span className="text-[#4E6E58] font-medium">{chefModeSummaryText}</span>
-          <button
-            type="button"
-            onClick={onNavigateToPreferences}
-            className="p-1 text-[#665D53] hover:text-[#26221E] transition-colors ml-0.5 inline-flex items-center"
-            title="Endre makromål og kokkens modus i Preferanser"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5C544B] mt-1 tabular-nums">
+            <span className="font-semibold text-[#26221E]">
+              {macroTargets.minProteinGrams}–{macroTargets.maxProteinGrams}g prot
+            </span>
+            <span className="text-[#D4CBB9]">·</span>
+            <span>Maks {macroTargets.maxKcal} kcal</span>
+            <span className="text-[#D4CBB9]">·</span>
+            <span>{macroTargets.servings} pers</span>
+            <span className="text-[#D4CBB9]">·</span>
+            <span className="text-[#4E6E58] font-medium">{chefModeSummaryText}</span>
+            <button
+              type="button"
+              onClick={onNavigateToPreferences}
+              className="p-1 text-[#665D53] hover:text-[#26221E] transition-colors ml-0.5 inline-flex items-center"
+              title="Endre makromål og kokkens modus i Preferanser"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={handleGenerateAiWeeklyPlan}
+          disabled={generatingWeeklyAi || loading}
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EBF1EC] hover:bg-[#DDEADF] text-[#36513F] border border-[#C9DEC9] text-xs font-semibold transition-all min-h-[40px] shrink-0 disabled:opacity-60 self-start sm:self-auto"
+          title="La KI-kokken lage en ny ukeplan basert på kjøkkenskap, makromål og ukens tilbud"
+        >
+          {generatingWeeklyAi ? (
+            <>
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#4E6E58]" />
+              <span>Lager ukeplan...</span>
+            </>
+          ) : (
+            <>
+              <Sparkles className="w-3.5 h-3.5 text-[#4E6E58]" />
+              <span>Ny ukeplan med KI</span>
+            </>
+          )}
+        </button>
       </div>
 
       {/* 2. HORISONTAL UKEVELGER: UKEDAGEN ØVERST, RETTENS KORTNAVN SOM MYK UNDERTEKST */}
@@ -512,11 +616,11 @@ export default function MealPlanView({
               type="button"
               onClick={handleSwapCurrentDayRecipe}
               disabled={swappingDay}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F2EDE4] border border-[#E6DFD3] text-xs font-medium text-[#5C544B] hover:text-[#26221E] transition-all shrink-0 min-h-[36px]"
-              title="Bytt ut denne oppskriften med en annen nøytral tilbudsrett"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F2EDE4] border border-[#E6DFD3] text-xs font-medium text-[#5C544B] hover:text-[#26221E] transition-all shrink-0 min-h-[36px] disabled:opacity-60"
+              title="Bytt ut denne oppskriften med et nytt forslag fra KI-kokken"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-[#4E6E58] ${swappingDay ? 'animate-spin' : ''}`} />
-              <span>Bytt oppskrift</span>
+              <span>{swappingDay ? 'Bytter...' : 'Bytt oppskrift'}</span>
             </button>
           </div>
 
