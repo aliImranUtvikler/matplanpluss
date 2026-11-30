@@ -1,8 +1,8 @@
 {
-  "pipelineRunId": "run-1795950381378-c2mhxo",
-  "startedAt": "2026-11-29T11:06:21.378Z",
-  "completedAt": "2026-11-29T11:06:22.093Z",
-  "trigger": "MANUAL_DISPATCH",
+  "pipelineRunId": "run-1796059967438-0mearh",
+  "startedAt": "2026-11-30T17:32:47.438Z",
+  "completedAt": "2026-11-30T17:34:26.104Z",
+  "trigger": "CRON_SCHEDULE",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
     "maxProteinGrams": 50,
@@ -22,10 +22,10 @@
       "JOKER",
       "ODA"
     ],
-    "pagesScannedCount": 157,
-    "totalOffersExtracted": 162,
-    "rejectedUnsafeItems": 0,
-    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/weekly-offers.json"
+    "pagesScannedCount": 164,
+    "totalOffersExtracted": 13,
+    "rejectedUnsafeItems": 11,
+    "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {
     "daysGenerated": 5,
@@ -33,18 +33,13 @@
     "avgKcal": 754,
     "shoppingListCount": 19,
     "pantryItemsUsedCount": 15,
-    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/default-mealplan.json"
+    "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/default-mealplan.json"
   },
   "stage3_mapRouterTask": {
     "storesEvaluatedCount": 12,
-    "bestSingleStoreName": "MENY Ringnes Park",
-    "bestSingleStoreAddress": "Sannergata 6C, 0557 Oslo",
-    "bestSingleStoreSavingsNok": 20,
-    "bestComboStores": [
-      "EXTRA Markveien",
-      "MENY Ringnes Park"
-    ],
-    "bestComboSavingsNok": 26.2,
-    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/routes-cache.json"
+    "bestSingleStoreName": "KIWI Grünerløkka",
+    "bestSingleStoreAddress": "Thorvald Meyers gate 38, 0555 Oslo",
+    "bestSingleStoreSavingsNok": 0,
+    "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/routes-cache.json"
   }
 }

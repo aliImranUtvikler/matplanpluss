@@ -7,315 +7,24 @@
   "singleStoreRanking": [
     {
       "store": {
-        "placeId": "seed-meny-ringnes-park",
-        "name": "MENY Ringnes Park",
-        "chain": "MENY",
-        "address": "Sannergata 6C, 0557 Oslo",
+        "placeId": "seed-kiwi-grunerlokka",
+        "name": "KIWI Grünerløkka",
+        "chain": "KIWI",
+        "address": "Thorvald Meyers gate 38, 0555 Oslo",
         "location": {
-          "lat": 59.9295,
-          "lng": 10.7595
+          "lat": 59.9232,
+          "lng": 10.7583
         },
         "isOpenNow": true,
-        "distanceMeters": 802,
-        "travelTimeMinutes": 4
+        "distanceMeters": 118,
+        "travelTimeMinutes": 2
       },
-      "matchedItemsCount": 1,
+      "matchedItemsCount": 0,
       "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 19.9,
-      "estimatedTotalSavingsNok": 20,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "agurk",
-            "ingredientName": "Agurk",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "meny-meny-p8-nora-pariseragurker",
-                "productName": "Nora Pariseragurker",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "tilbehør",
-                  "nora"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "regularPrice": 39.9,
-                "discountAmountNok": 20,
-                "discountPercent": 50,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-                "productName": "First Price Rødbeter / Agurk i skiver",
-                "normalizedTags": [
-                  "rødbeter",
-                  "agurk",
-                  "sylteagurk",
-                  "tilbehør",
-                  "skiver"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 17.9,
-                "unitDescription": "490 g",
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "pageNumber": 24,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p5-nora-pariseragurker",
-                "productName": "Nora Pariseragurker skivede",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "sylteagurk",
-                  "tilbehør",
-                  "nora",
-                  "skivede"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "pageNumber": 5,
-                "isVeganSafe": true
-              },
-              {
-                "id": "meny-meny-p8-nora-agurker-rodbeter",
-                "productName": "Nora Skivede agurker / rødbeter",
-                "normalizedTags": [
-                  "agurk",
-                  "rødbeter",
-                  "tilbehør",
-                  "nora",
-                  "skivede",
-                  "agurker"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "580 g",
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "meny-meny-p8-nora-pariseragurker",
-            "productName": "Nora Pariseragurker",
-            "normalizedTags": [
-              "agurk",
-              "pariseragurker",
-              "tilbehør",
-              "nora"
-            ],
-            "chain": "MENY",
-            "category": "Frukt & Grønt",
-            "offerPrice": 19.9,
-            "regularPrice": 39.9,
-            "discountAmountNok": 20,
-            "discountPercent": 50,
-            "unitDescription": "580 g",
-            "unitPrice": 71.07,
-            "validFrom": "2026-11-29T23:00:00+0000",
-            "validUntil": "2026-12-05T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-            "pageNumber": 8,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 20
-        }
-      ],
-      "rankScore": 38.8
-    },
-    {
-      "store": {
-        "placeId": "seed-meny-oslo-city",
-        "name": "MENY Oslo City",
-        "chain": "MENY",
-        "address": "Stenersgata 1, 0050 Oslo",
-        "location": {
-          "lat": 59.9128,
-          "lng": 10.7514
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1689,
-        "travelTimeMinutes": 6
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 19.9,
-      "estimatedTotalSavingsNok": 20,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "agurk",
-            "ingredientName": "Agurk",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "meny-meny-p8-nora-pariseragurker",
-                "productName": "Nora Pariseragurker",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "tilbehør",
-                  "nora"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "regularPrice": 39.9,
-                "discountAmountNok": 20,
-                "discountPercent": 50,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-                "productName": "First Price Rødbeter / Agurk i skiver",
-                "normalizedTags": [
-                  "rødbeter",
-                  "agurk",
-                  "sylteagurk",
-                  "tilbehør",
-                  "skiver"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 17.9,
-                "unitDescription": "490 g",
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "pageNumber": 24,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p5-nora-pariseragurker",
-                "productName": "Nora Pariseragurker skivede",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "sylteagurk",
-                  "tilbehør",
-                  "nora",
-                  "skivede"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "pageNumber": 5,
-                "isVeganSafe": true
-              },
-              {
-                "id": "meny-meny-p8-nora-agurker-rodbeter",
-                "productName": "Nora Skivede agurker / rødbeter",
-                "normalizedTags": [
-                  "agurk",
-                  "rødbeter",
-                  "tilbehør",
-                  "nora",
-                  "skivede",
-                  "agurker"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "580 g",
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "meny-meny-p8-nora-pariseragurker",
-            "productName": "Nora Pariseragurker",
-            "normalizedTags": [
-              "agurk",
-              "pariseragurker",
-              "tilbehør",
-              "nora"
-            ],
-            "chain": "MENY",
-            "category": "Frukt & Grønt",
-            "offerPrice": 19.9,
-            "regularPrice": 39.9,
-            "discountAmountNok": 20,
-            "discountPercent": 50,
-            "unitDescription": "580 g",
-            "unitPrice": 71.07,
-            "validFrom": "2026-11-29T23:00:00+0000",
-            "validUntil": "2026-12-05T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-            "pageNumber": 8,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 20
-        }
-      ],
-      "rankScore": 36.2
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -2.6
     },
     {
       "store": {
@@ -331,876 +40,12 @@
         "distanceMeters": 361,
         "travelTimeMinutes": 3
       },
-      "matchedItemsCount": 1,
+      "matchedItemsCount": 0,
       "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 24.9,
-      "estimatedTotalSavingsNok": 6.2,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "paprika-rod",
-            "ingredientName": "Paprika rød",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "coop_extra-extra-p7-coop-snackpaprika",
-                "productName": "Coop snackpaprika",
-                "normalizedTags": [
-                  "grønnsaker",
-                  "paprika",
-                  "spisspaprika",
-                  "snackpaprika"
-                ],
-                "chain": "COOP_EXTRA",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "300 g. Pr pk",
-                "unitPrice": 83,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-                "pageNumber": 7,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "coop_extra-extra-p7-coop-snackpaprika",
-            "productName": "Coop snackpaprika",
-            "normalizedTags": [
-              "grønnsaker",
-              "paprika",
-              "spisspaprika",
-              "snackpaprika"
-            ],
-            "chain": "COOP_EXTRA",
-            "category": "Frukt & Grønt",
-            "offerPrice": 24.9,
-            "unitDescription": "300 g. Pr pk",
-            "unitPrice": 83,
-            "validFrom": "2026-11-22T23:00:00+0000",
-            "validUntil": "2026-11-29T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-            "pageNumber": 7,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 6.2
-        }
-      ],
-      "rankScore": 18
-    },
-    {
-      "store": {
-        "placeId": "seed-kiwi-grunerlokka",
-        "name": "KIWI Grünerløkka",
-        "chain": "KIWI",
-        "address": "Thorvald Meyers gate 38, 0555 Oslo",
-        "location": {
-          "lat": 59.9232,
-          "lng": 10.7583
-        },
-        "isOpenNow": true,
-        "distanceMeters": 118,
-        "travelTimeMinutes": 2
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 19.9,
-      "estimatedTotalSavingsNok": 5,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "agurk",
-            "ingredientName": "Agurk",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "meny-meny-p8-nora-pariseragurker",
-                "productName": "Nora Pariseragurker",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "tilbehør",
-                  "nora"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "regularPrice": 39.9,
-                "discountAmountNok": 20,
-                "discountPercent": 50,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-                "productName": "First Price Rødbeter / Agurk i skiver",
-                "normalizedTags": [
-                  "rødbeter",
-                  "agurk",
-                  "sylteagurk",
-                  "tilbehør",
-                  "skiver"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 17.9,
-                "unitDescription": "490 g",
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "pageNumber": 24,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p5-nora-pariseragurker",
-                "productName": "Nora Pariseragurker skivede",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "sylteagurk",
-                  "tilbehør",
-                  "nora",
-                  "skivede"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "pageNumber": 5,
-                "isVeganSafe": true
-              },
-              {
-                "id": "meny-meny-p8-nora-agurker-rodbeter",
-                "productName": "Nora Skivede agurker / rødbeter",
-                "normalizedTags": [
-                  "agurk",
-                  "rødbeter",
-                  "tilbehør",
-                  "nora",
-                  "skivede",
-                  "agurker"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "580 g",
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "kiwi-kiwi-p5-nora-pariseragurker",
-            "productName": "Nora Pariseragurker skivede",
-            "normalizedTags": [
-              "agurk",
-              "pariseragurker",
-              "sylteagurk",
-              "tilbehør",
-              "nora",
-              "skivede"
-            ],
-            "chain": "KIWI",
-            "category": "Frukt & Grønt",
-            "offerPrice": 19.9,
-            "unitDescription": "580 g",
-            "unitPrice": 71.07,
-            "validFrom": "2026-11-22T23:00:00+0000",
-            "validUntil": "2026-11-29T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-            "pageNumber": 5,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 5
-        }
-      ],
-      "rankScore": 17.4
-    },
-    {
-      "store": {
-        "placeId": "seed-kiwi-markveien",
-        "name": "KIWI Markveien",
-        "chain": "KIWI",
-        "address": "Markveien 25, 0554 Oslo",
-        "location": {
-          "lat": 59.9202,
-          "lng": 10.7582
-        },
-        "isOpenNow": true,
-        "distanceMeters": 550,
-        "travelTimeMinutes": 3
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 19.9,
-      "estimatedTotalSavingsNok": 5,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "agurk",
-            "ingredientName": "Agurk",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "meny-meny-p8-nora-pariseragurker",
-                "productName": "Nora Pariseragurker",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "tilbehør",
-                  "nora"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "regularPrice": 39.9,
-                "discountAmountNok": 20,
-                "discountPercent": 50,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-                "productName": "First Price Rødbeter / Agurk i skiver",
-                "normalizedTags": [
-                  "rødbeter",
-                  "agurk",
-                  "sylteagurk",
-                  "tilbehør",
-                  "skiver"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 17.9,
-                "unitDescription": "490 g",
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "pageNumber": 24,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p5-nora-pariseragurker",
-                "productName": "Nora Pariseragurker skivede",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "sylteagurk",
-                  "tilbehør",
-                  "nora",
-                  "skivede"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "pageNumber": 5,
-                "isVeganSafe": true
-              },
-              {
-                "id": "meny-meny-p8-nora-agurker-rodbeter",
-                "productName": "Nora Skivede agurker / rødbeter",
-                "normalizedTags": [
-                  "agurk",
-                  "rødbeter",
-                  "tilbehør",
-                  "nora",
-                  "skivede",
-                  "agurker"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "580 g",
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "kiwi-kiwi-p5-nora-pariseragurker",
-            "productName": "Nora Pariseragurker skivede",
-            "normalizedTags": [
-              "agurk",
-              "pariseragurker",
-              "sylteagurk",
-              "tilbehør",
-              "nora",
-              "skivede"
-            ],
-            "chain": "KIWI",
-            "category": "Frukt & Grønt",
-            "offerPrice": 19.9,
-            "unitDescription": "580 g",
-            "unitPrice": 71.07,
-            "validFrom": "2026-11-22T23:00:00+0000",
-            "validUntil": "2026-11-29T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-            "pageNumber": 5,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 5
-        }
-      ],
-      "rankScore": 16.1
-    },
-    {
-      "store": {
-        "placeId": "seed-extra-toyen",
-        "name": "EXTRA Tøyen Torg",
-        "chain": "COOP_EXTRA",
-        "address": "Hagegata 22, 0653 Oslo",
-        "location": {
-          "lat": 59.9136,
-          "lng": 10.7711
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1778,
-        "travelTimeMinutes": 6
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 24.9,
-      "estimatedTotalSavingsNok": 6.2,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "paprika-rod",
-            "ingredientName": "Paprika rød",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "coop_extra-extra-p7-coop-snackpaprika",
-                "productName": "Coop snackpaprika",
-                "normalizedTags": [
-                  "grønnsaker",
-                  "paprika",
-                  "spisspaprika",
-                  "snackpaprika"
-                ],
-                "chain": "COOP_EXTRA",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "300 g. Pr pk",
-                "unitPrice": 83,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-                "pageNumber": 7,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "coop_extra-extra-p7-coop-snackpaprika",
-            "productName": "Coop snackpaprika",
-            "normalizedTags": [
-              "grønnsaker",
-              "paprika",
-              "spisspaprika",
-              "snackpaprika"
-            ],
-            "chain": "COOP_EXTRA",
-            "category": "Frukt & Grønt",
-            "offerPrice": 24.9,
-            "unitDescription": "300 g. Pr pk",
-            "unitPrice": 83,
-            "validFrom": "2026-11-22T23:00:00+0000",
-            "validUntil": "2026-11-29T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-            "pageNumber": 7,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 6.2
-        }
-      ],
-      "rankScore": 14.1
-    },
-    {
-      "store": {
-        "placeId": "seed-kiwi-st-hanshaugen",
-        "name": "KIWI Waldemar Thranes gate",
-        "chain": "KIWI",
-        "address": "Waldemar Thranes gate 45, 0173 Oslo",
-        "location": {
-          "lat": 59.9262,
-          "lng": 10.7428
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1147,
-        "travelTimeMinutes": 5
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 19.9,
-      "estimatedTotalSavingsNok": 5,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "agurk",
-            "ingredientName": "Agurk",
-            "totalAmountGrams": 150,
-            "displayAmount": "150g totalt (Dag 5)",
-            "category": "Frukt & Grønt",
-            "usedOnDays": [
-              5
-            ],
-            "matchedOffers": [
-              {
-                "id": "meny-meny-p8-nora-pariseragurker",
-                "productName": "Nora Pariseragurker",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "tilbehør",
-                  "nora"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "regularPrice": 39.9,
-                "discountAmountNok": 20,
-                "discountPercent": 50,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-                "productName": "First Price Rødbeter / Agurk i skiver",
-                "normalizedTags": [
-                  "rødbeter",
-                  "agurk",
-                  "sylteagurk",
-                  "tilbehør",
-                  "skiver"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 17.9,
-                "unitDescription": "490 g",
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                "pageNumber": 24,
-                "isVeganSafe": true
-              },
-              {
-                "id": "kiwi-kiwi-p5-nora-pariseragurker",
-                "productName": "Nora Pariseragurker skivede",
-                "normalizedTags": [
-                  "agurk",
-                  "pariseragurker",
-                  "sylteagurk",
-                  "tilbehør",
-                  "nora",
-                  "skivede"
-                ],
-                "chain": "KIWI",
-                "category": "Frukt & Grønt",
-                "offerPrice": 19.9,
-                "unitDescription": "580 g",
-                "unitPrice": 71.07,
-                "validFrom": "2026-11-22T23:00:00+0000",
-                "validUntil": "2026-11-29T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                "pageNumber": 5,
-                "isVeganSafe": true
-              },
-              {
-                "id": "meny-meny-p8-nora-agurker-rodbeter",
-                "productName": "Nora Skivede agurker / rødbeter",
-                "normalizedTags": [
-                  "agurk",
-                  "rødbeter",
-                  "tilbehør",
-                  "nora",
-                  "skivede",
-                  "agurker"
-                ],
-                "chain": "MENY",
-                "category": "Frukt & Grønt",
-                "offerPrice": 24.9,
-                "unitDescription": "580 g",
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "kiwi-kiwi-p5-nora-pariseragurker",
-            "productName": "Nora Pariseragurker skivede",
-            "normalizedTags": [
-              "agurk",
-              "pariseragurker",
-              "sylteagurk",
-              "tilbehør",
-              "nora",
-              "skivede"
-            ],
-            "chain": "KIWI",
-            "category": "Frukt & Grønt",
-            "offerPrice": 19.9,
-            "unitDescription": "580 g",
-            "unitPrice": 71.07,
-            "validFrom": "2026-11-22T23:00:00+0000",
-            "validUntil": "2026-11-29T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-            "pageNumber": 5,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 5
-        }
-      ],
-      "rankScore": 13.5
-    },
-    {
-      "store": {
-        "placeId": "seed-rema-vulkan",
-        "name": "REMA 1000 Vulkan",
-        "chain": "REMA_1000",
-        "address": "Maridalsveien 17, 0178 Oslo",
-        "location": {
-          "lat": 59.9237,
-          "lng": 10.7516
-        },
-        "isOpenNow": true,
-        "distanceMeters": 465,
-        "travelTimeMinutes": 3
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 12.9,
-      "estimatedTotalSavingsNok": 3.2,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "hakkede-tomater",
-            "ingredientName": "Hakkede tomater",
-            "totalAmountGrams": 440,
-            "displayAmount": "440g totalt (Dag 2, Dag 3)",
-            "category": "Krydder/Sauser",
-            "usedOnDays": [
-              2,
-              3
-            ],
-            "matchedOffers": [
-              {
-                "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-                "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-                "normalizedTags": [
-                  "tomater",
-                  "hermetikk",
-                  "middag",
-                  "hakkede tomater",
-                  "hermetiske tomater",
-                  "hakkede"
-                ],
-                "chain": "REMA_1000",
-                "category": "Tørrvarer/Belgvekster",
-                "offerPrice": 12.9,
-                "unitDescription": "390 g",
-                "unitPrice": 33.08,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-            "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-            "normalizedTags": [
-              "tomater",
-              "hermetikk",
-              "middag",
-              "hakkede tomater",
-              "hermetiske tomater",
-              "hakkede"
-            ],
-            "chain": "REMA_1000",
-            "category": "Tørrvarer/Belgvekster",
-            "offerPrice": 12.9,
-            "unitDescription": "390 g",
-            "unitPrice": 33.08,
-            "validFrom": "2026-11-29T23:00:00+0000",
-            "validUntil": "2026-12-05T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-            "pageNumber": 8,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 3.2
-        }
-      ],
-      "rankScore": 13.2
-    },
-    {
-      "store": {
-        "placeId": "seed-rema-st-hanshaugen",
-        "name": "REMA 1000 St. Hanshaugen",
-        "chain": "REMA_1000",
-        "address": "Ullevålsveien 39, 0171 Oslo",
-        "location": {
-          "lat": 59.9258,
-          "lng": 10.7392
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1387,
-        "travelTimeMinutes": 5
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 12.9,
-      "estimatedTotalSavingsNok": 3.2,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "hakkede-tomater",
-            "ingredientName": "Hakkede tomater",
-            "totalAmountGrams": 440,
-            "displayAmount": "440g totalt (Dag 2, Dag 3)",
-            "category": "Krydder/Sauser",
-            "usedOnDays": [
-              2,
-              3
-            ],
-            "matchedOffers": [
-              {
-                "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-                "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-                "normalizedTags": [
-                  "tomater",
-                  "hermetikk",
-                  "middag",
-                  "hakkede tomater",
-                  "hermetiske tomater",
-                  "hakkede"
-                ],
-                "chain": "REMA_1000",
-                "category": "Tørrvarer/Belgvekster",
-                "offerPrice": 12.9,
-                "unitDescription": "390 g",
-                "unitPrice": 33.08,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-            "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-            "normalizedTags": [
-              "tomater",
-              "hermetikk",
-              "middag",
-              "hakkede tomater",
-              "hermetiske tomater",
-              "hakkede"
-            ],
-            "chain": "REMA_1000",
-            "category": "Tørrvarer/Belgvekster",
-            "offerPrice": 12.9,
-            "unitDescription": "390 g",
-            "unitPrice": 33.08,
-            "validFrom": "2026-11-29T23:00:00+0000",
-            "validUntil": "2026-12-05T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-            "pageNumber": 8,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 3.2
-        }
-      ],
-      "rankScore": 10.6
-    },
-    {
-      "store": {
-        "placeId": "seed-rema-torggata",
-        "name": "REMA 1000 Torggata",
-        "chain": "REMA_1000",
-        "address": "Torggata 2-4, 0181 Oslo",
-        "location": {
-          "lat": 59.9148,
-          "lng": 10.7495
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1465,
-        "travelTimeMinutes": 5
-      },
-      "matchedItemsCount": 1,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 12.9,
-      "estimatedTotalSavingsNok": 3.2,
-      "matchedItems": [
-        {
-          "shoppingListItem": {
-            "id": "hakkede-tomater",
-            "ingredientName": "Hakkede tomater",
-            "totalAmountGrams": 440,
-            "displayAmount": "440g totalt (Dag 2, Dag 3)",
-            "category": "Krydder/Sauser",
-            "usedOnDays": [
-              2,
-              3
-            ],
-            "matchedOffers": [
-              {
-                "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-                "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-                "normalizedTags": [
-                  "tomater",
-                  "hermetikk",
-                  "middag",
-                  "hakkede tomater",
-                  "hermetiske tomater",
-                  "hakkede"
-                ],
-                "chain": "REMA_1000",
-                "category": "Tørrvarer/Belgvekster",
-                "offerPrice": 12.9,
-                "unitDescription": "390 g",
-                "unitPrice": 33.08,
-                "validFrom": "2026-11-29T23:00:00+0000",
-                "validUntil": "2026-12-05T22:59:59+0000",
-                "source": "MATTILBUD_SCRAPER",
-                "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-                "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-                "pageNumber": 8,
-                "isVeganSafe": true
-              }
-            ]
-          },
-          "offer": {
-            "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-            "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-            "normalizedTags": [
-              "tomater",
-              "hermetikk",
-              "middag",
-              "hakkede tomater",
-              "hermetiske tomater",
-              "hakkede"
-            ],
-            "chain": "REMA_1000",
-            "category": "Tørrvarer/Belgvekster",
-            "offerPrice": 12.9,
-            "unitDescription": "390 g",
-            "unitPrice": 33.08,
-            "validFrom": "2026-11-29T23:00:00+0000",
-            "validUntil": "2026-12-05T22:59:59+0000",
-            "source": "MATTILBUD_SCRAPER",
-            "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-            "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-            "pageNumber": 8,
-            "isVeganSafe": true
-          },
-          "estimatedSavingsNok": 3.2
-        }
-      ],
-      "rankScore": 10.6
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -3.9
     },
     {
       "store": {
@@ -1225,6 +70,153 @@
     },
     {
       "store": {
+        "placeId": "seed-rema-vulkan",
+        "name": "REMA 1000 Vulkan",
+        "chain": "REMA_1000",
+        "address": "Maridalsveien 17, 0178 Oslo",
+        "location": {
+          "lat": 59.9237,
+          "lng": 10.7516
+        },
+        "isOpenNow": true,
+        "distanceMeters": 465,
+        "travelTimeMinutes": 3
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -3.9
+    },
+    {
+      "store": {
+        "placeId": "seed-kiwi-markveien",
+        "name": "KIWI Markveien",
+        "chain": "KIWI",
+        "address": "Markveien 25, 0554 Oslo",
+        "location": {
+          "lat": 59.9202,
+          "lng": 10.7582
+        },
+        "isOpenNow": true,
+        "distanceMeters": 550,
+        "travelTimeMinutes": 3
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -3.9
+    },
+    {
+      "store": {
+        "placeId": "seed-meny-ringnes-park",
+        "name": "MENY Ringnes Park",
+        "chain": "MENY",
+        "address": "Sannergata 6C, 0557 Oslo",
+        "location": {
+          "lat": 59.9295,
+          "lng": 10.7595
+        },
+        "isOpenNow": true,
+        "distanceMeters": 802,
+        "travelTimeMinutes": 4
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -5.2
+    },
+    {
+      "store": {
+        "placeId": "seed-kiwi-st-hanshaugen",
+        "name": "KIWI Waldemar Thranes gate",
+        "chain": "KIWI",
+        "address": "Waldemar Thranes gate 45, 0173 Oslo",
+        "location": {
+          "lat": 59.9262,
+          "lng": 10.7428
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1147,
+        "travelTimeMinutes": 5
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -6.5
+    },
+    {
+      "store": {
+        "placeId": "seed-rema-st-hanshaugen",
+        "name": "REMA 1000 St. Hanshaugen",
+        "chain": "REMA_1000",
+        "address": "Ullevålsveien 39, 0171 Oslo",
+        "location": {
+          "lat": 59.9258,
+          "lng": 10.7392
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1387,
+        "travelTimeMinutes": 5
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -6.5
+    },
+    {
+      "store": {
+        "placeId": "seed-rema-torggata",
+        "name": "REMA 1000 Torggata",
+        "chain": "REMA_1000",
+        "address": "Torggata 2-4, 0181 Oslo",
+        "location": {
+          "lat": 59.9148,
+          "lng": 10.7495
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1465,
+        "travelTimeMinutes": 5
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -6.5
+    },
+    {
+      "store": {
+        "placeId": "seed-meny-oslo-city",
+        "name": "MENY Oslo City",
+        "chain": "MENY",
+        "address": "Stenersgata 1, 0050 Oslo",
+        "location": {
+          "lat": 59.9128,
+          "lng": 10.7514
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1689,
+        "travelTimeMinutes": 6
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -7.8
+    },
+    {
+      "store": {
         "placeId": "seed-spar-torshov",
         "name": "SPAR Torshov",
         "chain": "SPAR",
@@ -1243,284 +235,28 @@
       "estimatedTotalSavingsNok": 0,
       "matchedItems": [],
       "rankScore": -7.8
+    },
+    {
+      "store": {
+        "placeId": "seed-extra-toyen",
+        "name": "EXTRA Tøyen Torg",
+        "chain": "COOP_EXTRA",
+        "address": "Hagegata 22, 0653 Oslo",
+        "location": {
+          "lat": 59.9136,
+          "lng": 10.7711
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1778,
+        "travelTimeMinutes": 6
+      },
+      "matchedItemsCount": 0,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 0,
+      "estimatedTotalSavingsNok": 0,
+      "matchedItems": [],
+      "rankScore": -7.8
     }
   ],
-  "bestComboRoute": {
-    "stops": [
-      {
-        "store": {
-          "placeId": "seed-extra-grunerlokka",
-          "name": "EXTRA Markveien",
-          "chain": "COOP_EXTRA",
-          "address": "Markveien 35, 0554 Oslo",
-          "location": {
-            "lat": 59.9215,
-            "lng": 10.7578
-          },
-          "isOpenNow": true,
-          "distanceMeters": 361,
-          "travelTimeMinutes": 3
-        },
-        "itemsToPick": [
-          {
-            "shoppingListItem": {
-              "id": "paprika-rod",
-              "ingredientName": "Paprika rød",
-              "totalAmountGrams": 150,
-              "displayAmount": "150g totalt (Dag 5)",
-              "category": "Frukt & Grønt",
-              "usedOnDays": [
-                5
-              ],
-              "matchedOffers": [
-                {
-                  "id": "coop_extra-extra-p7-coop-snackpaprika",
-                  "productName": "Coop snackpaprika",
-                  "normalizedTags": [
-                    "grønnsaker",
-                    "paprika",
-                    "spisspaprika",
-                    "snackpaprika"
-                  ],
-                  "chain": "COOP_EXTRA",
-                  "category": "Frukt & Grønt",
-                  "offerPrice": 24.9,
-                  "unitDescription": "300 g. Pr pk",
-                  "unitPrice": 83,
-                  "validFrom": "2026-11-22T23:00:00+0000",
-                  "validUntil": "2026-11-29T22:59:59+0000",
-                  "source": "MATTILBUD_SCRAPER",
-                  "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-                  "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-                  "pageNumber": 7,
-                  "isVeganSafe": true
-                }
-              ]
-            },
-            "offer": {
-              "id": "coop_extra-extra-p7-coop-snackpaprika",
-              "productName": "Coop snackpaprika",
-              "normalizedTags": [
-                "grønnsaker",
-                "paprika",
-                "spisspaprika",
-                "snackpaprika"
-              ],
-              "chain": "COOP_EXTRA",
-              "category": "Frukt & Grønt",
-              "offerPrice": 24.9,
-              "unitDescription": "300 g. Pr pk",
-              "unitPrice": 83,
-              "validFrom": "2026-11-22T23:00:00+0000",
-              "validUntil": "2026-11-29T22:59:59+0000",
-              "source": "MATTILBUD_SCRAPER",
-              "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-              "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-              "pageNumber": 7,
-              "isVeganSafe": true
-            },
-            "estimatedSavingsNok": 6.2
-          }
-        ],
-        "subtotalSavingsNok": 6.2
-      },
-      {
-        "store": {
-          "placeId": "seed-meny-ringnes-park",
-          "name": "MENY Ringnes Park",
-          "chain": "MENY",
-          "address": "Sannergata 6C, 0557 Oslo",
-          "location": {
-            "lat": 59.9295,
-            "lng": 10.7595
-          },
-          "isOpenNow": true,
-          "distanceMeters": 802,
-          "travelTimeMinutes": 4
-        },
-        "itemsToPick": [
-          {
-            "shoppingListItem": {
-              "id": "agurk",
-              "ingredientName": "Agurk",
-              "totalAmountGrams": 150,
-              "displayAmount": "150g totalt (Dag 5)",
-              "category": "Frukt & Grønt",
-              "usedOnDays": [
-                5
-              ],
-              "matchedOffers": [
-                {
-                  "id": "meny-meny-p8-nora-pariseragurker",
-                  "productName": "Nora Pariseragurker",
-                  "normalizedTags": [
-                    "agurk",
-                    "pariseragurker",
-                    "tilbehør",
-                    "nora"
-                  ],
-                  "chain": "MENY",
-                  "category": "Frukt & Grønt",
-                  "offerPrice": 19.9,
-                  "regularPrice": 39.9,
-                  "discountAmountNok": 20,
-                  "discountPercent": 50,
-                  "unitDescription": "580 g",
-                  "unitPrice": 71.07,
-                  "validFrom": "2026-11-29T23:00:00+0000",
-                  "validUntil": "2026-12-05T22:59:59+0000",
-                  "source": "MATTILBUD_SCRAPER",
-                  "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                  "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                  "pageNumber": 8,
-                  "isVeganSafe": true
-                },
-                {
-                  "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-                  "productName": "First Price Rødbeter / Agurk i skiver",
-                  "normalizedTags": [
-                    "rødbeter",
-                    "agurk",
-                    "sylteagurk",
-                    "tilbehør",
-                    "skiver"
-                  ],
-                  "chain": "KIWI",
-                  "category": "Frukt & Grønt",
-                  "offerPrice": 17.9,
-                  "unitDescription": "490 g",
-                  "validFrom": "2026-11-22T23:00:00+0000",
-                  "validUntil": "2026-11-29T22:59:59+0000",
-                  "source": "MATTILBUD_SCRAPER",
-                  "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                  "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-                  "pageNumber": 24,
-                  "isVeganSafe": true
-                },
-                {
-                  "id": "kiwi-kiwi-p5-nora-pariseragurker",
-                  "productName": "Nora Pariseragurker skivede",
-                  "normalizedTags": [
-                    "agurk",
-                    "pariseragurker",
-                    "sylteagurk",
-                    "tilbehør",
-                    "nora",
-                    "skivede"
-                  ],
-                  "chain": "KIWI",
-                  "category": "Frukt & Grønt",
-                  "offerPrice": 19.9,
-                  "unitDescription": "580 g",
-                  "unitPrice": 71.07,
-                  "validFrom": "2026-11-22T23:00:00+0000",
-                  "validUntil": "2026-11-29T22:59:59+0000",
-                  "source": "MATTILBUD_SCRAPER",
-                  "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                  "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-                  "pageNumber": 5,
-                  "isVeganSafe": true
-                },
-                {
-                  "id": "meny-meny-p8-nora-agurker-rodbeter",
-                  "productName": "Nora Skivede agurker / rødbeter",
-                  "normalizedTags": [
-                    "agurk",
-                    "rødbeter",
-                    "tilbehør",
-                    "nora",
-                    "skivede",
-                    "agurker"
-                  ],
-                  "chain": "MENY",
-                  "category": "Frukt & Grønt",
-                  "offerPrice": 24.9,
-                  "unitDescription": "580 g",
-                  "validFrom": "2026-11-29T23:00:00+0000",
-                  "validUntil": "2026-12-05T22:59:59+0000",
-                  "source": "MATTILBUD_SCRAPER",
-                  "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                  "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-                  "pageNumber": 8,
-                  "isVeganSafe": true
-                }
-              ]
-            },
-            "offer": {
-              "id": "meny-meny-p8-nora-pariseragurker",
-              "productName": "Nora Pariseragurker",
-              "normalizedTags": [
-                "agurk",
-                "pariseragurker",
-                "tilbehør",
-                "nora"
-              ],
-              "chain": "MENY",
-              "category": "Frukt & Grønt",
-              "offerPrice": 19.9,
-              "regularPrice": 39.9,
-              "discountAmountNok": 20,
-              "discountPercent": 50,
-              "unitDescription": "580 g",
-              "unitPrice": 71.07,
-              "validFrom": "2026-11-29T23:00:00+0000",
-              "validUntil": "2026-12-05T22:59:59+0000",
-              "source": "MATTILBUD_SCRAPER",
-              "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-              "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-              "pageNumber": 8,
-              "isVeganSafe": true
-            },
-            "estimatedSavingsNok": 20
-          }
-        ],
-        "subtotalSavingsNok": 20
-      }
-    ],
-    "totalTravelTimeMinutes": 8,
-    "totalDistanceMeters": 1525,
-    "extraTravelTimeMinutes": 4,
-    "combinedSavingsNok": 26.2,
-    "additionalSavingsVsSingleStoreNok": 6.2,
-    "isRecommended": false,
-    "recommendationReason": "Kombi-rute gir 6.2 kr ekstra besparelse, men krever 4 minutter ekstra reisetid. Enkeltbutikk hos MENY Ringnes Park er mer tidseffektiv.",
-    "routePolyline": [
-      {
-        "lat": 59.924,
-        "lng": 10.758
-      },
-      {
-        "lat": 59.923622,
-        "lng": 10.758074
-      },
-      {
-        "lat": 59.9231,
-        "lng": 10.758075
-      },
-      {
-        "lat": 59.922372,
-        "lng": 10.757974
-      },
-      {
-        "lat": 59.9215,
-        "lng": 10.7578
-      },
-      {
-        "lat": 59.923253,
-        "lng": 10.758101
-      },
-      {
-        "lat": 59.92515,
-        "lng": 10.758475
-      },
-      {
-        "lat": 59.927253,
-        "lng": 10.758951
-      },
-      {
-        "lat": 59.9295,
-        "lng": 10.7595
-      }
-    ]
-  }
+  "bestComboRoute": null
 }

@@ -1,0 +1,94 @@
+{
+  "chain": "JOKER",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "joker_2026-W49_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Jarlsberg",
+          "offerPrice": 49.9,
+          "regularPrice": 104.9,
+          "unitDescription": "450 g",
+          "unitPrice": 110.89,
+          "tags": [
+            "Ikke vegansk",
+            "Inneholder melk",
+            "Peanøttfritt"
+          ],
+          "allergens": [
+            "Melk",
+            "Ost"
+          ]
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Nystekte Rundstykker (Solstykker/Gullkornbriks/Valmue, Bakehuset)",
+          "offerPrice": 15,
+          "unitDescription": "75 g",
+          "unitPrice": 100,
+          "tags": [
+            "Ikke vegansk",
+            "Inneholder hvete",
+            "Inneholder gluten",
+            "Inneholder melk",
+            "Inneholder egg",
+            "Peanøttfritt"
+          ],
+          "allergens": [
+            "Hvete",
+            "Gluten",
+            "Melk",
+            "Egg"
+          ]
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Go' Morgen/Rislunsj",
+          "offerPrice": 25,
+          "unitDescription": "150-190 g",
+          "tags": [
+            "Ikke vegansk",
+            "Inneholder melk",
+            "Peanøttfritt"
+          ],
+          "allergens": [
+            "Melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Red Bull",
+          "offerPrice": 30,
+          "unitDescription": "250 ml",
+          "unitPrice": 60,
+          "tags": [
+            "Vegansk",
+            "Peanøttfritt"
+          ],
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p1-5",
+          "productName": "Kjøttdeig",
+          "offerPrice": 59.9,
+          "regularPrice": 87.9,
+          "unitDescription": "400 g",
+          "unitPrice": 149.75,
+          "tags": [
+            "Ikke vegansk",
+            "Inneholder kjøtt",
+            "Peanøttfritt"
+          ],
+          "allergens": [
+            "Storfekjøtt"
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-30T17:33:34.036Z"
+}

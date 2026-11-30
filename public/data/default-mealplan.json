@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T11:06:21.529Z",
+  "generatedAt": "2026-11-30T17:34:26.006Z",
   "servingsPerMeal": 2,
   "days": [
     {
@@ -689,32 +689,7 @@
         2,
         3
       ],
-      "matchedOffers": [
-        {
-          "id": "rema_1000-rema-p8-hakkede-tomater-hvitlok",
-          "productName": "Hakkede tomater med hvitløk (REMA 1000)",
-          "normalizedTags": [
-            "tomater",
-            "hermetikk",
-            "middag",
-            "hakkede tomater",
-            "hermetiske tomater",
-            "hakkede"
-          ],
-          "chain": "REMA_1000",
-          "category": "Tørrvarer/Belgvekster",
-          "offerPrice": 12.9,
-          "unitDescription": "390 g",
-          "unitPrice": 33.08,
-          "validFrom": "2026-11-29T23:00:00+0000",
-          "validUntil": "2026-12-05T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/rema-1000/rema-1000_2026-W48_page-8.webp",
-          "pageNumber": 8,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     },
     {
       "id": "kokosmelk",
@@ -725,29 +700,7 @@
       "usedOnDays": [
         2
       ],
-      "matchedOffers": [
-        {
-          "id": "kiwi-kiwi-p28-eldorado-kokosmasse",
-          "productName": "Eldorado Kokosmasse",
-          "normalizedTags": [
-            "kokosmasse",
-            "kokos",
-            "baking"
-          ],
-          "chain": "KIWI",
-          "category": "Annet",
-          "offerPrice": 19.9,
-          "unitDescription": "250 g",
-          "unitPrice": 79.6,
-          "validFrom": "2026-11-22T23:00:00+0000",
-          "validUntil": "2026-11-29T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-28.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-28.webp",
-          "pageNumber": 28,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     },
     {
       "id": "fersk-koriander",
@@ -860,30 +813,7 @@
       "usedOnDays": [
         5
       ],
-      "matchedOffers": [
-        {
-          "id": "coop_extra-extra-p7-coop-snackpaprika",
-          "productName": "Coop snackpaprika",
-          "normalizedTags": [
-            "grønnsaker",
-            "paprika",
-            "spisspaprika",
-            "snackpaprika"
-          ],
-          "chain": "COOP_EXTRA",
-          "category": "Frukt & Grønt",
-          "offerPrice": 24.9,
-          "unitDescription": "300 g. Pr pk",
-          "unitPrice": 83,
-          "validFrom": "2026-11-22T23:00:00+0000",
-          "validUntil": "2026-11-29T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/extra/extra_2026-W48_page-7.webp",
-          "pageNumber": 7,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     },
     {
       "id": "agurk",
@@ -894,102 +824,7 @@
       "usedOnDays": [
         5
       ],
-      "matchedOffers": [
-        {
-          "id": "meny-meny-p8-nora-pariseragurker",
-          "productName": "Nora Pariseragurker",
-          "normalizedTags": [
-            "agurk",
-            "pariseragurker",
-            "tilbehør",
-            "nora"
-          ],
-          "chain": "MENY",
-          "category": "Frukt & Grønt",
-          "offerPrice": 19.9,
-          "regularPrice": 39.9,
-          "discountAmountNok": 20,
-          "discountPercent": 50,
-          "unitDescription": "580 g",
-          "unitPrice": 71.07,
-          "validFrom": "2026-11-29T23:00:00+0000",
-          "validUntil": "2026-12-05T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-          "pageNumber": 8,
-          "isVeganSafe": true
-        },
-        {
-          "id": "kiwi-kiwi-p24-first-price-rodbeter-agurk",
-          "productName": "First Price Rødbeter / Agurk i skiver",
-          "normalizedTags": [
-            "rødbeter",
-            "agurk",
-            "sylteagurk",
-            "tilbehør",
-            "skiver"
-          ],
-          "chain": "KIWI",
-          "category": "Frukt & Grønt",
-          "offerPrice": 17.9,
-          "unitDescription": "490 g",
-          "validFrom": "2026-11-22T23:00:00+0000",
-          "validUntil": "2026-11-29T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-24.webp",
-          "pageNumber": 24,
-          "isVeganSafe": true
-        },
-        {
-          "id": "kiwi-kiwi-p5-nora-pariseragurker",
-          "productName": "Nora Pariseragurker skivede",
-          "normalizedTags": [
-            "agurk",
-            "pariseragurker",
-            "sylteagurk",
-            "tilbehør",
-            "nora",
-            "skivede"
-          ],
-          "chain": "KIWI",
-          "category": "Frukt & Grønt",
-          "offerPrice": 19.9,
-          "unitDescription": "580 g",
-          "unitPrice": 71.07,
-          "validFrom": "2026-11-22T23:00:00+0000",
-          "validUntil": "2026-11-29T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/kiwi/kiwi_2026-W48_page-5.webp",
-          "pageNumber": 5,
-          "isVeganSafe": true
-        },
-        {
-          "id": "meny-meny-p8-nora-agurker-rodbeter",
-          "productName": "Nora Skivede agurker / rødbeter",
-          "normalizedTags": [
-            "agurk",
-            "rødbeter",
-            "tilbehør",
-            "nora",
-            "skivede",
-            "agurker"
-          ],
-          "chain": "MENY",
-          "category": "Frukt & Grønt",
-          "offerPrice": 24.9,
-          "unitDescription": "580 g",
-          "validFrom": "2026-11-29T23:00:00+0000",
-          "validUntil": "2026-12-05T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-          "flyerImageUrl": "/data/flyers/2026-W48/meny/meny_2026-W48_page-8.webp",
-          "pageNumber": 8,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     }
   ],
   "pantryItemsUsed": [
