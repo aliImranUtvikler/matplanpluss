@@ -1,0 +1,26 @@
+{
+  "chain": "JOKER",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 4,
+      "imageFile": "joker_2026-W50_page-4.webp",
+      "items": [
+        {
+          "rawId": "gemini-p4-1",
+          "productName": "Utvalg brus, snacks og godteri (3 for 2)",
+          "offerPrice": 0,
+          "unitDescription": "3 for 2",
+          "tags": [
+            "vegan",
+            "peanøttfri",
+            "3 for 2"
+          ],
+          "allergens": []
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07T17:41:26.053Z"
+}

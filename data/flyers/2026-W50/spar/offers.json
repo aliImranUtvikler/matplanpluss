@@ -1,0 +1,46 @@
+{
+  "chain": "SPAR",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "spar_2026-W50_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Taco",
+          "offerPrice": 7.14,
+          "regularPrice": 11.9,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 7.14
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Hennig-Olsen dessertis",
+          "offerPrice": 41.94,
+          "regularPrice": 69.9,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 41.94
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Poteter",
+          "offerPrice": 13.93,
+          "regularPrice": 19.9,
+          "unitDescription": "Gartner, et utvalg, 2 kg",
+          "unitPrice": 6.96
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Brus",
+          "offerPrice": 79.9,
+          "regularPrice": 100,
+          "unitDescription": "hele utvalget, 1,5 l + pant, plukk & miks",
+          "unitPrice": 19.98
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07T17:42:20.027Z"
+}

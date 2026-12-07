@@ -1,0 +1,232 @@
+{
+  "chain": "KIWI",
+  "slug": "kiwi",
+  "weekKey": "2026-W50",
+  "chainId": "257bxm",
+  "publicationId": "2xKBw9lD",
+  "title": "Kundeavis",
+  "validFrom": "2026-12-06T23:00:00+0000",
+  "validUntil": "2026-12-13T22:59:59+0000",
+  "totalPagesInFlyer": 31,
+  "hotspotsCount": 139,
+  "downloadedAt": "2026-12-07T17:40:05.597Z",
+  "downloadedFiles": [
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 1,
+      "fileName": "kiwi_2026-W50_page-1.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-1.webp",
+      "sizeBytes": 111294
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 2,
+      "fileName": "kiwi_2026-W50_page-2.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-2.webp",
+      "sizeBytes": 97118
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 3,
+      "fileName": "kiwi_2026-W50_page-3.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-3.webp",
+      "sizeBytes": 117042
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 4,
+      "fileName": "kiwi_2026-W50_page-4.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-4.webp",
+      "sizeBytes": 93782
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 5,
+      "fileName": "kiwi_2026-W50_page-5.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-5.webp",
+      "sizeBytes": 103226
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 6,
+      "fileName": "kiwi_2026-W50_page-6.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-6.webp",
+      "sizeBytes": 96684
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 7,
+      "fileName": "kiwi_2026-W50_page-7.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-7.webp",
+      "sizeBytes": 94918
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 8,
+      "fileName": "kiwi_2026-W50_page-8.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-8.webp",
+      "sizeBytes": 82960
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 9,
+      "fileName": "kiwi_2026-W50_page-9.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-9.webp",
+      "sizeBytes": 89440
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 10,
+      "fileName": "kiwi_2026-W50_page-10.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-10.webp",
+      "sizeBytes": 102168
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 11,
+      "fileName": "kiwi_2026-W50_page-11.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-11.webp",
+      "sizeBytes": 89734
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 12,
+      "fileName": "kiwi_2026-W50_page-12.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-12.webp",
+      "sizeBytes": 105824
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 13,
+      "fileName": "kiwi_2026-W50_page-13.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-13.webp",
+      "sizeBytes": 110096
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 14,
+      "fileName": "kiwi_2026-W50_page-14.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-14.webp",
+      "sizeBytes": 96834
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 15,
+      "fileName": "kiwi_2026-W50_page-15.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-15.webp",
+      "sizeBytes": 92954
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 16,
+      "fileName": "kiwi_2026-W50_page-16.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-16.webp",
+      "sizeBytes": 77782
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 17,
+      "fileName": "kiwi_2026-W50_page-17.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-17.webp",
+      "sizeBytes": 95402
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 18,
+      "fileName": "kiwi_2026-W50_page-18.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-18.webp",
+      "sizeBytes": 107494
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 19,
+      "fileName": "kiwi_2026-W50_page-19.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-19.webp",
+      "sizeBytes": 112190
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 20,
+      "fileName": "kiwi_2026-W50_page-20.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-20.webp",
+      "sizeBytes": 76352
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 21,
+      "fileName": "kiwi_2026-W50_page-21.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-21.webp",
+      "sizeBytes": 108590
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 22,
+      "fileName": "kiwi_2026-W50_page-22.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-22.webp",
+      "sizeBytes": 90320
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 23,
+      "fileName": "kiwi_2026-W50_page-23.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-23.webp",
+      "sizeBytes": 75136
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 24,
+      "fileName": "kiwi_2026-W50_page-24.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+      "sizeBytes": 89340
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 25,
+      "fileName": "kiwi_2026-W50_page-25.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-25.webp",
+      "sizeBytes": 69836
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 26,
+      "fileName": "kiwi_2026-W50_page-26.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-26.webp",
+      "sizeBytes": 99734
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 27,
+      "fileName": "kiwi_2026-W50_page-27.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-27.webp",
+      "sizeBytes": 91114
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 28,
+      "fileName": "kiwi_2026-W50_page-28.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-28.webp",
+      "sizeBytes": 103620
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 29,
+      "fileName": "kiwi_2026-W50_page-29.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-29.webp",
+      "sizeBytes": 47840
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 30,
+      "fileName": "kiwi_2026-W50_page-30.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+      "sizeBytes": 115532
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 31,
+      "fileName": "kiwi_2026-W50_page-31.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-31.webp",
+      "sizeBytes": 84228
+    }
+  ]
+}

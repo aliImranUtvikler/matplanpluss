@@ -1,0 +1,43 @@
+{
+  "chain": "COOP_EXTRA",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "extra_2026-W50_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Freia/Nidar storplater",
+          "offerPrice": 29.9,
+          "regularPrice": 49.9,
+          "unitDescription": "150-200 g",
+          "unitPrice": 199.33
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Coop fryste grønnsaker og poteter",
+          "offerPrice": 0,
+          "unitDescription": "250-1800 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Coca-Cola Zero Sugar",
+          "offerPrice": 89,
+          "unitDescription": "6 x 1,5 l",
+          "unitPrice": 9.89
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Coca-Cola original",
+          "offerPrice": 99,
+          "unitDescription": "6 x 1,5 l",
+          "unitPrice": 11
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07T17:40:56.102Z"
+}

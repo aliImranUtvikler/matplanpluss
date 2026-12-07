@@ -1,0 +1,50 @@
+{
+  "chain": "KIWI",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "kiwi_2026-W50_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "TYNNRIBBE SVIN",
+          "offerPrice": 169,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 169
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "KLEMENTINER",
+          "offerPrice": 19.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 19.9
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "JULEBRUS",
+          "offerPrice": 8.9,
+          "unitDescription": "1,5 liter",
+          "unitPrice": 5.93
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "PINNEKJØTT",
+          "offerPrice": 279,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 279
+        },
+        {
+          "rawId": "gemini-p1-5",
+          "productName": "RØD-/HODEKÅL",
+          "offerPrice": 9.9,
+          "regularPrice": 24.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 9.9
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07T17:41:32.975Z"
+}

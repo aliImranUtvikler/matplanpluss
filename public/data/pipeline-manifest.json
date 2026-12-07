@@ -1,7 +1,7 @@
 {
-  "pipelineRunId": "run-1796059967438-0mearh",
-  "startedAt": "2026-11-30T17:32:47.438Z",
-  "completedAt": "2026-11-30T17:34:26.104Z",
+  "pipelineRunId": "run-1796665249079-8o2jkv",
+  "startedAt": "2026-12-07T17:40:49.079Z",
+  "completedAt": "2026-12-07T17:42:20.245Z",
   "trigger": "CRON_SCHEDULE",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
@@ -22,9 +22,9 @@
       "JOKER",
       "ODA"
     ],
-    "pagesScannedCount": 164,
-    "totalOffersExtracted": 13,
-    "rejectedUnsafeItems": 11,
+    "pagesScannedCount": 166,
+    "totalOffersExtracted": 30,
+    "rejectedUnsafeItems": 5,
     "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {

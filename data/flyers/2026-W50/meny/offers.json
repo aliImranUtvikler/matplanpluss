@@ -1,0 +1,51 @@
+{
+  "chain": "MENY",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "meny_2026-W50_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Nystekt ribbe",
+          "offerPrice": 29.9,
+          "regularPrice": 33.9,
+          "unitDescription": "pr hg",
+          "unitPrice": 299
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Evergood kaffe",
+          "offerPrice": 39.9,
+          "regularPrice": 49.9,
+          "unitDescription": "250g / pk",
+          "unitPrice": 159.6
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Fiskeloins (Salma, Frøya, Ocean)",
+          "offerPrice": 0,
+          "unitDescription": "180-650g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Cevita klementiner",
+          "offerPrice": 19.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 19.9
+        },
+        {
+          "rawId": "gemini-p1-5",
+          "productName": "Jacobs utvalgte plukk & miks",
+          "offerPrice": 0,
+          "unitDescription": "3 for 2",
+          "unitPrice": 0
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07T17:41:49.684Z"
+}

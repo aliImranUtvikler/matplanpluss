@@ -1,0 +1,44 @@
+{
+  "chain": "REMA_1000",
+  "weekKey": "current",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "rema-1000_2026-W50_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Klementiner",
+          "offerPrice": 19.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 19.9
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Grandiosa Original",
+          "offerPrice": 29.9,
+          "regularPrice": 39.9,
+          "unitDescription": "575 g",
+          "unitPrice": 52
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Frokostkaffe Friele",
+          "offerPrice": 39.9,
+          "unitDescription": "250 g",
+          "unitPrice": 159.6
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Håndverkbrød",
+          "offerPrice": 39.9,
+          "regularPrice": 42.9,
+          "unitDescription": "600-680 g",
+          "unitPrice": 58.68
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07T17:42:05.974Z"
+}

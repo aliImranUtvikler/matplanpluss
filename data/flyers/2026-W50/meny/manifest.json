@@ -1,0 +1,106 @@
+{
+  "chain": "MENY",
+  "slug": "meny",
+  "weekKey": "2026-W50",
+  "chainId": "4333pm",
+  "publicationId": "nEX1-V7l",
+  "title": "Kundeavis",
+  "validFrom": "2026-12-06T23:00:00+0000",
+  "validUntil": "2026-12-12T22:59:59+0000",
+  "totalPagesInFlyer": 13,
+  "hotspotsCount": 66,
+  "downloadedAt": "2026-12-07T17:40:29.320Z",
+  "downloadedFiles": [
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 1,
+      "fileName": "meny_2026-W50_page-1.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-1.webp",
+      "sizeBytes": 115526
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 2,
+      "fileName": "meny_2026-W50_page-2.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-2.webp",
+      "sizeBytes": 106962
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 3,
+      "fileName": "meny_2026-W50_page-3.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-3.webp",
+      "sizeBytes": 109340
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 4,
+      "fileName": "meny_2026-W50_page-4.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-4.webp",
+      "sizeBytes": 107582
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 5,
+      "fileName": "meny_2026-W50_page-5.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-5.webp",
+      "sizeBytes": 93982
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 6,
+      "fileName": "meny_2026-W50_page-6.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-6.webp",
+      "sizeBytes": 98700
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 7,
+      "fileName": "meny_2026-W50_page-7.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-7.webp",
+      "sizeBytes": 98118
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 8,
+      "fileName": "meny_2026-W50_page-8.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-8.webp",
+      "sizeBytes": 102874
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 9,
+      "fileName": "meny_2026-W50_page-9.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-9.webp",
+      "sizeBytes": 123800
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 10,
+      "fileName": "meny_2026-W50_page-10.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-10.webp",
+      "sizeBytes": 114250
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 11,
+      "fileName": "meny_2026-W50_page-11.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-11.webp",
+      "sizeBytes": 88290
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 12,
+      "fileName": "meny_2026-W50_page-12.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-12.webp",
+      "sizeBytes": 137574
+    },
+    {
+      "type": "PAGE_IMAGE",
+      "pageNumber": 13,
+      "fileName": "meny_2026-W50_page-13.webp",
+      "localPath": "/home/runner/work/matplanpluss/matplanpluss/data/flyers/2026-W50/meny/meny_2026-W50_page-13.webp",
+      "sizeBytes": 84432
+    }
+  ]
+}
