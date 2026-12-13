@@ -4,6 +4,8 @@
 
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://aliimranutvikler.github.io',
+  'https://aiali.no',
+  'https://vee.aiali.no',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
 ];

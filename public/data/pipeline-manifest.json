@@ -1,8 +1,8 @@
 {
-  "pipelineRunId": "run-1796665249079-8o2jkv",
-  "startedAt": "2026-12-07T17:40:49.079Z",
-  "completedAt": "2026-12-07T17:42:20.245Z",
-  "trigger": "CRON_SCHEDULE",
+  "pipelineRunId": "run-1797159315080-zazyjm",
+  "startedAt": "2026-12-13T10:55:15.079Z",
+  "completedAt": "2026-12-13T10:55:15.841Z",
+  "trigger": "MANUAL_DISPATCH",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
     "maxProteinGrams": 50,
@@ -23,9 +23,9 @@
       "ODA"
     ],
     "pagesScannedCount": 166,
-    "totalOffersExtracted": 30,
-    "rejectedUnsafeItems": 5,
-    "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/weekly-offers.json"
+    "totalOffersExtracted": 192,
+    "rejectedUnsafeItems": 249,
+    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {
     "daysGenerated": 5,
@@ -33,13 +33,18 @@
     "avgKcal": 754,
     "shoppingListCount": 19,
     "pantryItemsUsedCount": 15,
-    "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/default-mealplan.json"
+    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/default-mealplan.json"
   },
   "stage3_mapRouterTask": {
     "storesEvaluatedCount": 12,
     "bestSingleStoreName": "KIWI Grünerløkka",
     "bestSingleStoreAddress": "Thorvald Meyers gate 38, 0555 Oslo",
-    "bestSingleStoreSavingsNok": 0,
-    "outputPath": "/home/runner/work/matplanpluss/matplanpluss/public/data/routes-cache.json"
+    "bestSingleStoreSavingsNok": 13.5,
+    "bestComboStores": [
+      "KIWI Grünerløkka",
+      "EXTRA Markveien"
+    ],
+    "bestComboSavingsNok": 19.7,
+    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/routes-cache.json"
   }
 }

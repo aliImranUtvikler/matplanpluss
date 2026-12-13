@@ -4,15 +4,14 @@
   "weekNumber": 50,
   "validFrom": "2026-12-07",
   "validUntil": "2026-12-13",
-  "executedAt": "2026-12-07T17:40:48.784Z",
+  "executedAt": "2026-12-13T10:48:49.543Z",
   "chains": [
     {
       "chain": "KIWI",
       "slug": "kiwi",
-      "status": "OK",
+      "status": "CACHED",
       "publicationId": "2xKBw9lD",
       "totalPages": 31,
-      "hotspotsCount": 139,
       "filesCount": 31,
       "downloadedFiles": [
         {
@@ -237,10 +236,9 @@
     {
       "chain": "REMA 1000",
       "slug": "rema-1000",
-      "status": "OK",
+      "status": "CACHED",
       "publicationId": "-ISC4rOd",
       "totalPages": 27,
-      "hotspotsCount": 113,
       "filesCount": 27,
       "downloadedFiles": [
         {
@@ -437,10 +435,9 @@
     {
       "chain": "Extra",
       "slug": "extra",
-      "status": "OK",
+      "status": "CACHED",
       "publicationId": "KNhPJQp3",
       "totalPages": 32,
-      "hotspotsCount": 122,
       "filesCount": 32,
       "downloadedFiles": [
         {
@@ -672,10 +669,9 @@
     {
       "chain": "MENY",
       "slug": "meny",
-      "status": "OK",
+      "status": "CACHED",
       "publicationId": "nEX1-V7l",
       "totalPages": 13,
-      "hotspotsCount": 66,
       "filesCount": 13,
       "downloadedFiles": [
         {
@@ -774,10 +770,9 @@
     {
       "chain": "SPAR",
       "slug": "spar",
-      "status": "OK",
+      "status": "CACHED",
       "publicationId": "O34rWe2U",
       "totalPages": 31,
-      "hotspotsCount": 42,
       "filesCount": 31,
       "downloadedFiles": [
         {
@@ -1002,10 +997,9 @@
     {
       "chain": "Joker",
       "slug": "joker",
-      "status": "OK",
+      "status": "CACHED",
       "publicationId": "10O6Eq78",
       "totalPages": 32,
-      "hotspotsCount": 33,
       "filesCount": 32,
       "downloadedFiles": [
         {

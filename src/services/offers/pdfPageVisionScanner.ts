@@ -250,9 +250,9 @@ export function loadOffersFromStoreJson(page: FlyerPageAsset): RawPageItemCandid
       if (pageEntry && Array.isArray(pageEntry.items)) {
         return pageEntry.items;
       }
-      // Hvis offers.json finnes og inneholder sider, betyr det at denne butikken er skannet.
-      // Hvis denne spesifikke siden ikke har en egen entry, betyr det 0 veganske tilbud på denne siden (returner tom array istedenfor null).
-      return [];
+      // Siden er ikke registrert i offers.json ennå – returner null slik at Gemini Vision skanner denne siden
+      // (unngår at opprettelse av offers.json på side 1 stopper skanning av side 2..N).
+      return null;
     }
   } catch (err) {
     console.warn(`[FlyerScanner] Kunne ikke lese ${filePath}:`, err);
@@ -1713,7 +1713,7 @@ export async function scanSingleFlyerPageWithVision(
                 detectedIngredientsOrAllergens?: string[];
               }>;
             };
-            if (Array.isArray(parsed.offers) && parsed.offers.length > 0) {
+            if (Array.isArray(parsed.offers)) {
               rawCandidates = parsed.offers.map((item, idx) => ({
                 rawId: `gemini-p${page.pageNumber}-${idx + 1}`,
                 productName: item.productName,
@@ -1725,7 +1725,7 @@ export async function scanSingleFlyerPageWithVision(
                 allergens: item.detectedIngredientsOrAllergens
               }));
 
-              // Lagre automatisk de nyoppdagede Gemini Vision-funnene til butikkens offers.json
+              // Lagre automatisk de nyoppdagede Gemini Vision-funnene (inkl. tom liste for sider uten tilbud) til butikkens offers.json
               saveOffersToStoreJson(page.chain, page.pageNumber, rawCandidates, {
                 localFilePath: page.localFilePath
               });

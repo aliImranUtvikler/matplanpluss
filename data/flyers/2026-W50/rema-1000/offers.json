@@ -1,44 +1,982 @@
 {
   "chain": "REMA_1000",
-  "weekKey": "current",
+  "weekKey": "2026-W50",
   "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "updatedAt": "2026-12-13T10:52:00.000Z",
   "pages": [
     {
       "pageNumber": 1,
       "imageFile": "rema-1000_2026-W50_page-1.webp",
       "items": [
         {
-          "rawId": "gemini-p1-1",
-          "productName": "Klementiner",
+          "rawId": "vis-p1-1",
+          "productName": "Klementiner (BAMA)",
           "offerPrice": 19.9,
-          "unitDescription": "pr kg",
-          "unitPrice": 19.9
+          "unitDescription": "Pr. kg",
+          "unitPrice": 19.9,
+          "tags": ["klementiner", "frukt", "sitrus", "jul"],
+          "allergens": []
         },
         {
-          "rawId": "gemini-p1-2",
-          "productName": "Grandiosa Original",
+          "rawId": "vis-p1-2",
+          "productName": "Grandiosa Original (Orkla Foods Norge)",
           "offerPrice": 29.9,
           "regularPrice": 39.9,
           "unitDescription": "575 g",
-          "unitPrice": 52
+          "unitPrice": 52,
+          "tags": ["pizza", "grandiosa", "frysepizza", "middag"],
+          "allergens": ["kjøtt", "storfe", "melk", "ost"]
         },
         {
-          "rawId": "gemini-p1-3",
+          "rawId": "vis-p1-3",
           "productName": "Frokostkaffe Friele",
           "offerPrice": 39.9,
           "unitDescription": "250 g",
-          "unitPrice": 159.6
+          "unitPrice": 159.6,
+          "tags": ["kaffe", "friele", "frokostkaffe", "filterkaffe"],
+          "allergens": []
         },
         {
-          "rawId": "gemini-p1-4",
-          "productName": "Håndverkbrød",
+          "rawId": "vis-p1-4",
+          "productName": "Håndverkbrød (Mesterbakeren)",
           "offerPrice": 39.9,
           "regularPrice": 42.9,
           "unitDescription": "600-680 g",
-          "unitPrice": 58.68
+          "unitPrice": 58.68,
+          "tags": ["brød", "håndverkbrød", "mesterbakeren", "bakeri"],
+          "allergens": []
         }
       ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "rema-1000_2026-W50_page-2.webp",
+      "items": [
+        {
+          "rawId": "vis-p2-1",
+          "productName": "Potetgull (Maarud)",
+          "offerPrice": 24.9,
+          "regularPrice": 41.9,
+          "unitDescription": "240-250 g",
+          "unitPrice": 99.6,
+          "tags": ["potetgull", "maarud", "snacks", "chips"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p2-2",
+          "productName": "Julenisse Freia Melkesjokolade",
+          "offerPrice": 29.9,
+          "regularPrice": 59,
+          "unitDescription": "100 g",
+          "unitPrice": 299,
+          "tags": ["julenisse", "freia", "melkesjokolade", "sjokolade", "julegodt"],
+          "allergens": ["melk"]
+        },
+        {
+          "rawId": "vis-p2-3",
+          "productName": "Nidar Julemarsipan Marsipanpølser 5pk (Orkla Snacks)",
+          "offerPrice": 29.9,
+          "regularPrice": 44.9,
+          "unitDescription": "110 g",
+          "unitPrice": 271.82,
+          "tags": ["marsipan", "marsipanpølser", "nidar", "julemarsipan", "godteri"],
+          "allergens": ["melk"]
+        },
+        {
+          "rawId": "vis-p2-4",
+          "productName": "Julemiks Pose Melkesjokolade (Freia)",
+          "offerPrice": 39.9,
+          "regularPrice": 89,
+          "unitDescription": "152 g",
+          "unitPrice": 262.5,
+          "tags": ["julemiks", "freia", "melkesjokolade", "sjokolade", "julegodt"],
+          "allergens": ["melk"]
+        },
+        {
+          "rawId": "vis-p2-5",
+          "productName": "Nidar Julemarsipan (Orkla Snacks)",
+          "offerPrice": 39.9,
+          "regularPrice": 69.9,
+          "unitDescription": "193 g",
+          "unitPrice": 206.74,
+          "tags": ["julemarsipan", "marsipan", "nidar", "sjokolade", "godteri"],
+          "allergens": ["melk"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "rema-1000_2026-W50_page-3.webp",
+      "items": [
+        {
+          "rawId": "vis-p3-1",
+          "productName": "Tine Kremfløte 37%",
+          "offerPrice": 17.9,
+          "regularPrice": 27.9,
+          "unitDescription": "3 dl",
+          "unitPrice": 59.67,
+          "tags": ["kremfløte", "fløte", "tine", "meieri", "baking"],
+          "allergens": ["melk", "fløte"]
+        },
+        {
+          "rawId": "vis-p3-2",
+          "productName": "Tomtegløgg (Orkla Foods Norge)",
+          "offerPrice": 19.9,
+          "regularPrice": 39.9,
+          "unitDescription": "500 ml",
+          "unitPrice": 13.27,
+          "tags": ["tomtegløgg", "gløgg", "juledrikk", "drikke"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p3-3",
+          "productName": "Risgrøt (Fjordland)",
+          "offerPrice": 29.9,
+          "regularPrice": 54.9,
+          "unitDescription": "970 g",
+          "unitPrice": 30.82,
+          "tags": ["risgrøt", "grøt", "fjordland", "middag", "jul"],
+          "allergens": ["melk"]
+        },
+        {
+          "rawId": "vis-p3-4",
+          "productName": "Meierismør (Tine)",
+          "offerPrice": 44.9,
+          "regularPrice": 61.4,
+          "unitDescription": "500 g",
+          "unitPrice": 89.8,
+          "tags": ["meierismør", "smør", "tine", "baking", "meieri"],
+          "allergens": ["melk", "smør"]
+        },
+        {
+          "rawId": "vis-p3-5",
+          "productName": "Royal Iskrem (Diplom-is)",
+          "offerPrice": 69.9,
+          "regularPrice": 84.9,
+          "unitDescription": "900 ml",
+          "unitPrice": 77.67,
+          "tags": ["iskrem", "royal", "diplom-is", "dessert", "is"],
+          "allergens": ["melk", "fløte", "egg"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "rema-1000_2026-W50_page-4.webp",
+      "items": [
+        {
+          "rawId": "vis-p4-1",
+          "productName": "Urtemarinert ytrefilet av svin (REMA 1000)",
+          "offerPrice": 69.9,
+          "regularPrice": 79.9,
+          "unitDescription": "400 g",
+          "unitPrice": 174.75,
+          "tags": ["svinefilet", "ytrefilet", "svin", "kjøtt", "middag"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p4-2",
+          "productName": "Couscous (REMA 1000)",
+          "offerPrice": 23.9,
+          "unitDescription": "500 g",
+          "unitPrice": 47.8,
+          "tags": ["couscous", "tilbehør", "korn", "middag"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p4-3",
+          "productName": "Crispi Mix (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "175 g",
+          "unitPrice": 166.11,
+          "tags": ["salat", "crispi mix", "grønnsaker", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p4-4",
+          "productName": "Tzatziki (REMA 1000)",
+          "offerPrice": 34.9,
+          "unitDescription": "250 g",
+          "unitPrice": 139.6,
+          "tags": ["tzatziki", "dressing", "dip", "tilbehør"],
+          "allergens": ["melk"]
+        },
+        {
+          "rawId": "vis-p4-5",
+          "productName": "Klasetomat (BAMA)",
+          "offerPrice": 39.9,
+          "unitDescription": "500 g",
+          "unitPrice": 79.8,
+          "tags": ["tomat", "klasetomat", "grønnsaker", "bama"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "rema-1000_2026-W50_page-5.webp",
+      "items": [
+        {
+          "rawId": "vis-p5-1",
+          "productName": "Mandelpotet (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "1 kg",
+          "unitPrice": 29.9,
+          "tags": ["mandelpotet", "potet", "grønnsaker", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p5-2",
+          "productName": "Urtemarinert ytrefilet av svin (REMA 1000)",
+          "offerPrice": 69.9,
+          "regularPrice": 79.9,
+          "unitDescription": "400 g",
+          "unitPrice": 174.75,
+          "tags": ["svinefilet", "ytrefilet", "svin", "kjøtt", "middag"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p5-3",
+          "productName": "Bearnaisesaus (Toro)",
+          "offerPrice": 12.5,
+          "unitDescription": "28 g",
+          "unitPrice": 446.43,
+          "tags": ["bearnaise", "saus", "toro", "tilbehør"],
+          "allergens": ["melk", "egg"]
+        },
+        {
+          "rawId": "vis-p5-4",
+          "productName": "Brokkolini (BAMA)",
+          "offerPrice": 39.9,
+          "unitDescription": "200 g",
+          "unitPrice": 199.5,
+          "tags": ["brokkolini", "grønnsaker", "bama", "middag"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "rema-1000_2026-W50_page-6.webp",
+      "items": [
+        {
+          "rawId": "vis-p6-1",
+          "productName": "Klementiner (BAMA)",
+          "offerPrice": 19.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 19.9,
+          "tags": ["klementiner", "frukt", "sitrus", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p6-2",
+          "productName": "Bringebær (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "125 g",
+          "unitPrice": 239.2,
+          "tags": ["bringebær", "bær", "frukt", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p6-3",
+          "productName": "Avocado Moden 2pk (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "320 g",
+          "unitPrice": 93.44,
+          "tags": ["avokado", "avocado", "frukt", "grønt", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p6-4",
+          "productName": "Rosenkål (BAMA)",
+          "offerPrice": 19.9,
+          "unitDescription": "400 g",
+          "unitPrice": 49.75,
+          "tags": ["rosenkål", "grønnsaker", "kål", "bama", "jul"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "rema-1000_2026-W50_page-7.webp",
+      "items": [
+        {
+          "rawId": "vis-p7-1",
+          "productName": "Fersk Juice (REMA 1000 / BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "1 l",
+          "tags": ["juice", "fersk juice", "drikke", "frokost", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p7-2",
+          "productName": "Røde druer (BAMA)",
+          "offerPrice": 34.9,
+          "unitDescription": "Pr. stk",
+          "unitPrice": 69.8,
+          "tags": ["druer", "røde druer", "frukt", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p7-3",
+          "productName": "Potet Mandel Julemandel (BAMA)",
+          "offerPrice": 39.8,
+          "unitDescription": "4 kg",
+          "unitPrice": 9.95,
+          "tags": ["potet", "mandelpotet", "julemandel", "grønnsaker", "bama"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "rema-1000_2026-W50_page-8.webp",
+      "items": [
+        {
+          "rawId": "vis-p8-1",
+          "productName": "Kålrot (BAMA)",
+          "offerPrice": 8.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 8.9,
+          "tags": ["kålrot", "grønnsaker", "rotgrønnsaker", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p8-2",
+          "productName": "Hodekål (BAMA)",
+          "offerPrice": 9.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 9.9,
+          "tags": ["hodekål", "kål", "grønnsaker", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p8-3",
+          "productName": "Rødkål (BAMA)",
+          "offerPrice": 9.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 9.9,
+          "tags": ["rødkål", "kål", "grønnsaker", "bama", "jul"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "rema-1000_2026-W50_page-9.webp",
+      "items": [
+        {
+          "rawId": "vis-p9-1",
+          "productName": "Krydret Tynnribbe (REMA 1000)",
+          "offerPrice": 159,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 159,
+          "tags": ["ribbe", "tynnribbe", "svin", "julemat", "kjøtt"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p9-2",
+          "productName": "Tynnribbe (REMA 1000)",
+          "offerPrice": 169,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 169,
+          "tags": ["ribbe", "tynnribbe", "svin", "julemat", "kjøtt"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p9-3",
+          "productName": "Urøkt Pinnekjøtt (Nordfjord)",
+          "offerPrice": 279,
+          "regularPrice": 299,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 279,
+          "tags": ["pinnekjøtt", "lam", "julemat", "nordfjord", "kjøtt"],
+          "allergens": ["kjøtt", "lam"]
+        },
+        {
+          "rawId": "vis-p9-4",
+          "productName": "Urøkt Pinnekjøtt (Spekeloftet)",
+          "offerPrice": 299,
+          "regularPrice": 329,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 299,
+          "tags": ["pinnekjøtt", "lam", "julemat", "spekeloftet", "kjøtt"],
+          "allergens": ["kjøtt", "lam"]
+        },
+        {
+          "rawId": "vis-p9-5",
+          "productName": "Mandelpotet (BAMA)",
+          "offerPrice": 29.9,
+          "unitDescription": "1 kg",
+          "unitPrice": 29.9,
+          "tags": ["mandelpotet", "potet", "grønnsaker", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p9-6",
+          "productName": "Kålrotstappe 500 g (BAMA)",
+          "offerPrice": 27.9,
+          "unitDescription": "500 g",
+          "unitPrice": 55.8,
+          "tags": ["kålrotstappe", "tilbehør", "julemat", "bama"],
+          "allergens": ["melk", "fløte", "smør"]
+        },
+        {
+          "rawId": "vis-p9-7",
+          "productName": "Kålrotstappe 1 kg (BAMA)",
+          "offerPrice": 39.9,
+          "unitDescription": "1 kg",
+          "unitPrice": 39.9,
+          "tags": ["kålrotstappe", "tilbehør", "julemat", "bama"],
+          "allergens": ["melk", "fløte", "smør"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "rema-1000_2026-W50_page-10.webp",
+      "items": [
+        {
+          "rawId": "vis-p10-1",
+          "productName": "Kalkunfilet (Prior)",
+          "offerPrice": 199,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 199,
+          "tags": ["kalkun", "kalkunfilet", "prior", "fjærkre", "jul"],
+          "allergens": ["kjøtt"]
+        },
+        {
+          "rawId": "vis-p10-2",
+          "productName": "Hel Kalkun Fryst (Prior)",
+          "offerPrice": 79,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 79,
+          "tags": ["kalkun", "hel kalkun", "prior", "fjærkre", "jul"],
+          "allergens": ["kjøtt"]
+        },
+        {
+          "rawId": "vis-p10-3",
+          "productName": "Julepølse Grov (REMA 1000)",
+          "offerPrice": 52.9,
+          "unitDescription": "400 g",
+          "unitPrice": 132.25,
+          "tags": ["julepølse", "pølse", "svin", "julemat", "kjøtt"],
+          "allergens": ["kjøtt", "svin", "melk"]
+        },
+        {
+          "rawId": "vis-p10-4",
+          "productName": "Medisterkaker (REMA 1000)",
+          "offerPrice": 69.9,
+          "unitDescription": "800 g",
+          "unitPrice": 87.38,
+          "tags": ["medisterkaker", "svin", "julemat", "kjøtt", "middag"],
+          "allergens": ["kjøtt", "svin", "melk"]
+        },
+        {
+          "rawId": "vis-p10-5",
+          "productName": "Rødkål Nora",
+          "offerPrice": 14.9,
+          "regularPrice": 19.9,
+          "unitDescription": "450 g",
+          "unitPrice": 33.11,
+          "tags": ["rødkål", "nora", "tilbehør", "julemat"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p10-6",
+          "productName": "Surkål Nora",
+          "offerPrice": 7.9,
+          "regularPrice": 24.9,
+          "unitDescription": "450 g",
+          "unitPrice": 17.56,
+          "tags": ["surkål", "nora", "tilbehør", "julemat"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p10-7",
+          "productName": "Vossakorv (Nordfjord)",
+          "offerPrice": 19.8,
+          "regularPrice": 44.9,
+          "unitDescription": "350 g",
+          "unitPrice": 56.57,
+          "tags": ["vossakorv", "pølse", "nordfjord", "julemat", "kjøtt"],
+          "allergens": ["kjøtt", "svin", "lam"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "rema-1000_2026-W50_page-11.webp",
+      "items": [
+        {
+          "rawId": "vis-p11-1",
+          "productName": "Lutefisk Helside (REMA 1000)",
+          "offerPrice": 199,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 199,
+          "tags": ["lutefisk", "fisk", "julemat", "middag"],
+          "allergens": ["fisk"]
+        },
+        {
+          "rawId": "vis-p11-2",
+          "productName": "Ternet Bacon 2pk (Nordfjord)",
+          "offerPrice": 42.9,
+          "unitDescription": "250 g",
+          "unitPrice": 171.6,
+          "tags": ["bacon", "nordfjord", "svin", "kjøtt", "frokost"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p11-3",
+          "productName": "Ertestuing (BAMA)",
+          "offerPrice": 34.9,
+          "unitDescription": "600 g",
+          "unitPrice": 58.17,
+          "tags": ["ertestuing", "tilbehør", "julemat", "bama"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p11-4",
+          "productName": "Stange Sauser",
+          "offerPrice": 29.9,
+          "regularPrice": 35,
+          "unitDescription": "250 ml",
+          "unitPrice": 119.6,
+          "tags": ["saus", "stange", "peppersaus", "bearnaise", "julesaus"],
+          "allergens": ["melk", "fløte", "smør", "egg"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "rema-1000_2026-W50_page-12.webp",
+      "items": [
+        {
+          "rawId": "vis-p12-1",
+          "productName": "Spekepølser (Spekeloftet)",
+          "offerPrice": 49.9,
+          "regularPrice": 64.9,
+          "unitDescription": "220 g",
+          "unitPrice": 226.82,
+          "tags": ["spekepølse", "spekeloftet", "spekemat", "pålegg", "kjøtt"],
+          "allergens": ["kjøtt", "svin", "storfe"]
+        },
+        {
+          "rawId": "vis-p12-2",
+          "productName": "Serrano Gran Reserva (Lille skinkefabrikken)",
+          "offerPrice": 59.9,
+          "unitDescription": "80 g",
+          "unitPrice": 748.75,
+          "tags": ["serrano", "spekeskinke", "skinke", "spekemat", "kjøtt"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p12-3",
+          "productName": "Strynskinke 2 for (Nordfjord)",
+          "offerPrice": 99,
+          "unitDescription": "2x150 g",
+          "unitPrice": 330,
+          "tags": ["strynskinke", "spekeskinke", "nordfjord", "pålegg", "kjøtt"],
+          "allergens": ["kjøtt", "svin"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "rema-1000_2026-W50_page-13.webp",
+      "items": [
+        {
+          "rawId": "vis-p13-1",
+          "productName": "Håndverkbrød (Mesterbakeren)",
+          "offerPrice": 39.9,
+          "regularPrice": 42.9,
+          "unitDescription": "600-680 g",
+          "unitPrice": 58.68,
+          "tags": ["brød", "håndverkbrød", "mesterbakeren", "frokost"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p13-2",
+          "productName": "Rå Appelsinjuice (Synnøve)",
+          "offerPrice": 49.9,
+          "regularPrice": 65.3,
+          "unitDescription": "1 l",
+          "unitPrice": 49.9,
+          "tags": ["appelsinjuice", "juice", "synnøve", "frokost", "drikke"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p13-3",
+          "productName": "Rødbeter Skivede (Nora)",
+          "offerPrice": 19.9,
+          "regularPrice": 27.9,
+          "unitDescription": "580 g",
+          "unitPrice": 58.53,
+          "tags": ["rødbeter", "nora", "pålegg", "tilbehør"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p13-4",
+          "productName": "Pariseragurker (Nora)",
+          "offerPrice": 19.9,
+          "regularPrice": 29.9,
+          "unitDescription": "580 g",
+          "unitPrice": 73.7,
+          "tags": ["pariseragurker", "sylteagurk", "nora", "pålegg"],
+          "allergens": []
+        },
+        {
+          "rawId": "vis-p13-5",
+          "productName": "Røkt Laks Halvside (Gode hav)",
+          "offerPrice": 189.9,
+          "regularPrice": 229,
+          "unitDescription": "500 g",
+          "unitPrice": 379.8,
+          "tags": ["røkt laks", "laks", "fisk", "gode hav", "frokost"],
+          "allergens": ["fisk"]
+        },
+        {
+          "rawId": "vis-p13-6",
+          "productName": "Synnøve Lettost",
+          "offerPrice": 109.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 109.9,
+          "tags": ["gulost", "lettost", "ost", "synnøve", "pålegg"],
+          "allergens": ["melk", "ost"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "rema-1000_2026-W50_page-14.webp",
+      "items": [
+        {
+          "rawId": "vis-p14-1",
+          "productName": "Peppermakrell (Gode hav)",
+          "offerPrice": 29.9,
+          "regularPrice": 33.9,
+          "unitDescription": "100 g",
+          "unitPrice": 299,
+          "tags": ["peppermakrell", "makrell", "fisk", "gode hav", "pålegg"],
+          "allergens": ["fisk"]
+        },
+        {
+          "rawId": "vis-p14-2",
+          "productName": "Rødbetsalat (REMA 1000)",
+          "offerPrice": 32.9,
+          "unitDescription": "400 g",
+          "unitPrice": 82.25,
+          "tags": ["rødbetsalat", "salat", "pålegg", "jul"],
+          "allergens": ["egg", "melk"]
+        },
+        {
+          "rawId": "vis-p14-3",
+          "productName": "Waldorfsalat (REMA 1000)",
+          "offerPrice": 36.9,
+          "unitDescription": "400 g",
+          "unitPrice": 92.25,
+          "tags": ["waldorfsalat", "salat", "pålegg", "jul"],
+          "allergens": ["egg", "melk", "fløte"]
+        },
+        {
+          "rawId": "vis-p14-4",
+          "productName": "Julebrunost (Tine)",
+          "offerPrice": 49.9,
+          "regularPrice": 64.9,
+          "unitDescription": "500 g",
+          "unitPrice": 99.8,
+          "tags": ["julebrunost", "brunost", "ost", "tine", "pålegg"],
+          "allergens": ["melk", "fløte", "ost"]
+        },
+        {
+          "rawId": "vis-p14-5",
+          "productName": "Edamer (Tine)",
+          "offerPrice": 138,
+          "regularPrice": 179,
+          "unitDescription": "850 g",
+          "unitPrice": 162.35,
+          "tags": ["edamer", "ost", "tine", "pålegg", "jul"],
+          "allergens": ["melk", "ost"]
+        },
+        {
+          "rawId": "vis-p14-6",
+          "productName": "Edamer Vellagret (Tine)",
+          "offerPrice": 149,
+          "regularPrice": 199,
+          "unitDescription": "850 g",
+          "unitPrice": 175.29,
+          "tags": ["edamer", "vellagret", "ost", "tine", "jul"],
+          "allergens": ["melk", "ost"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "rema-1000_2026-W50_page-15.webp",
+      "items": [
+        {
+          "rawId": "vis-p15-1",
+          "productName": "Kyllingfilet (Solvinge)",
+          "offerPrice": 109.9,
+          "regularPrice": 138,
+          "unitDescription": "750 g",
+          "unitPrice": 146.53,
+          "tags": ["kyllingfilet", "kylling", "solvinge", "middag"],
+          "allergens": ["kjøtt", "kylling"]
+        },
+        {
+          "rawId": "vis-p15-2",
+          "productName": "Kylling Lårfilet (Solvinge)",
+          "offerPrice": 109.9,
+          "unitDescription": "600 g",
+          "unitPrice": 183.17,
+          "tags": ["kylling", "lårfilet", "solvinge", "middag"],
+          "allergens": ["kjøtt", "kylling"]
+        },
+        {
+          "rawId": "vis-p15-3",
+          "productName": "Utvalgte kjøttprodukter (Nordfjord / Solvinge)",
+          "offerPrice": 59.9,
+          "unitDescription": "550-600 g",
+          "unitPrice": 99.83,
+          "tags": ["kjøttkaker", "kjøttboller", "nordfjord", "solvinge", "middag"],
+          "allergens": ["kjøtt", "storfe", "svin", "kylling", "melk"]
+        },
+        {
+          "rawId": "vis-p15-4",
+          "productName": "Utvalgte kyllingprodukter (Solvinge)",
+          "offerPrice": 59.9,
+          "regularPrice": 69.9,
+          "unitDescription": "700-800 g",
+          "unitPrice": 74.88,
+          "tags": ["kyllingvinger", "hot wings", "kylling", "solvinge", "middag"],
+          "allergens": ["kjøtt", "kylling"]
+        },
+        {
+          "rawId": "vis-p15-5",
+          "productName": "Hjertefiskekaker (Gode hav)",
+          "offerPrice": 59.9,
+          "unitDescription": "700 g",
+          "unitPrice": 85.57,
+          "tags": ["fiskekaker", "hjertefiskekaker", "fisk", "gode hav", "middag"],
+          "allergens": ["fisk", "melk"]
+        },
+        {
+          "rawId": "vis-p15-6",
+          "productName": "Laksefilet Fersk (Gode hav)",
+          "offerPrice": 149.9,
+          "unitDescription": "650 g",
+          "unitPrice": 230.62,
+          "tags": ["laksefilet", "laks", "fisk", "gode hav", "middag"],
+          "allergens": ["fisk"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "rema-1000_2026-W50_page-16.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "rema-1000_2026-W50_page-17.webp",
+      "items": [
+        {
+          "rawId": "vis-p17-1",
+          "productName": "Sjokolade Storplater (Freia / Nidar)",
+          "offerPrice": 29.9,
+          "regularPrice": 46.9,
+          "unitDescription": "150-200 g",
+          "unitPrice": 149.5,
+          "tags": ["sjokolade", "melkesjokolade", "freia", "nidar", "stratos"],
+          "allergens": ["melk"]
+        },
+        {
+          "rawId": "vis-p17-2",
+          "productName": "Frokostkaffe Friele (Jacobs Douwe Egberts)",
+          "offerPrice": 77.9,
+          "unitDescription": "500 g",
+          "unitPrice": 155.8,
+          "tags": ["kaffe", "friele", "frokostkaffe", "bønner"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "rema-1000_2026-W50_page-18.webp",
+      "items": [
+        {
+          "rawId": "vis-p18-1",
+          "productName": "Coca-Cola Zero Sugar u/sukker 4pk",
+          "offerPrice": 68.72,
+          "regularPrice": 85.9,
+          "unitDescription": "4x1,5 l",
+          "unitPrice": 14.32,
+          "tags": ["coca-cola", "cola", "brus", "sukkerfri", "drikke"],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "rema-1000_2026-W50_page-19.webp",
+      "items": [
+        {
+          "rawId": "vis-p19-1",
+          "productName": "Royal Iskrem (Diplom-is)",
+          "offerPrice": 69.9,
+          "regularPrice": 84.9,
+          "unitDescription": "900 ml",
+          "unitPrice": 77.67,
+          "tags": ["iskrem", "royal", "diplom-is", "dessert", "is"],
+          "allergens": ["melk", "fløte", "egg"]
+        },
+        {
+          "rawId": "vis-p19-2",
+          "productName": "Candyking Smågodt",
+          "offerPrice": 59.9,
+          "unitDescription": "Pr. kopp",
+          "tags": ["smågodt", "candyking", "godteri", "løsvekt"],
+          "allergens": ["gelatin", "melk"]
+        },
+        {
+          "rawId": "vis-p19-3",
+          "productName": "Bondens Potetchips 2 for",
+          "offerPrice": 49,
+          "unitDescription": "2x180 g",
+          "unitPrice": 136.11,
+          "tags": ["potetchips", "bondens", "chips", "snacks", "potetgull"],
+          "allergens": ["melk", "ost"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "rema-1000_2026-W50_page-20.webp",
+      "items": [
+        {
+          "rawId": "vis-p20-1",
+          "productName": "Hel Kalkun Fryst (Prior)",
+          "offerPrice": 79,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 79,
+          "tags": ["kalkun", "hel kalkun", "prior", "fjærkre", "jul"],
+          "allergens": ["kjøtt"]
+        },
+        {
+          "rawId": "vis-p20-2",
+          "productName": "Kalkunbryst Fryst (Prior)",
+          "offerPrice": 219.9,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 219.9,
+          "tags": ["kalkunbryst", "kalkun", "prior", "fjærkre", "jul"],
+          "allergens": ["kjøtt"]
+        },
+        {
+          "rawId": "vis-p20-3",
+          "productName": "Kalkun Sousvide (Stange)",
+          "offerPrice": 349,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 349,
+          "tags": ["kalkun", "kalkunfilet", "sous vide", "stange", "jul"],
+          "allergens": ["kjøtt"]
+        },
+        {
+          "rawId": "vis-p20-4",
+          "productName": "Hel Kalkun Fryst (Stange)",
+          "offerPrice": 89,
+          "unitDescription": "Pr. kg",
+          "unitPrice": 89,
+          "tags": ["kalkun", "hel kalkun", "stange", "fjærkre", "jul"],
+          "allergens": ["kjøtt"]
+        },
+        {
+          "rawId": "vis-p20-5",
+          "productName": "Stange Sauser",
+          "offerPrice": 29.9,
+          "regularPrice": 35,
+          "unitDescription": "250 ml",
+          "unitPrice": 119.6,
+          "tags": ["saus", "stange", "soppsaus", "bearnaise", "julesaus"],
+          "allergens": ["melk", "fløte", "smør", "egg"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "rema-1000_2026-W50_page-21.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 22,
+      "imageFile": "rema-1000_2026-W50_page-22.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 23,
+      "imageFile": "rema-1000_2026-W50_page-23.webp",
+      "items": [
+        {
+          "rawId": "vis-p23-1",
+          "productName": "Spekepølser (Spekeloftet)",
+          "offerPrice": 49.9,
+          "regularPrice": 64.9,
+          "unitDescription": "220 g",
+          "unitPrice": 226.82,
+          "tags": ["spekepølse", "spekeloftet", "spekemat", "pålegg", "kjøtt"],
+          "allergens": ["kjøtt", "svin", "storfe"]
+        },
+        {
+          "rawId": "vis-p23-2",
+          "productName": "Serrano Gran Reserva (Lille skinkefabrikken)",
+          "offerPrice": 59.9,
+          "unitDescription": "80 g",
+          "unitPrice": 748.75,
+          "tags": ["serrano", "spekeskinke", "skinke", "spekemat", "kjøtt"],
+          "allergens": ["kjøtt", "svin"]
+        },
+        {
+          "rawId": "vis-p23-3",
+          "productName": "Strynskinke 2 for (Nordfjord)",
+          "offerPrice": 99,
+          "unitDescription": "2x150 g",
+          "unitPrice": 330,
+          "tags": ["strynskinke", "spekeskinke", "nordfjord", "pålegg", "kjøtt"],
+          "allergens": ["kjøtt", "svin"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 24,
+      "imageFile": "rema-1000_2026-W50_page-24.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 25,
+      "imageFile": "rema-1000_2026-W50_page-25.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 26,
+      "imageFile": "rema-1000_2026-W50_page-26.webp",
+      "items": [
+        {
+          "rawId": "vis-p26-1",
+          "productName": "Sjokolade Storplate (Freia / Nidar / Stratos)",
+          "offerPrice": 29.9,
+          "unitDescription": "150-200 g",
+          "unitPrice": 149.5,
+          "tags": ["sjokolade", "melkesjokolade", "freia", "nidar", "stratos"],
+          "allergens": ["melk"]
+        }
+      ]
+    },
+    {
+      "pageNumber": 27,
+      "imageFile": "rema-1000_2026-W50_page-27.webp",
+      "items": []
     }
-  ],
-  "updatedAt": "2026-12-07T17:42:05.974Z"
+  ]
 }

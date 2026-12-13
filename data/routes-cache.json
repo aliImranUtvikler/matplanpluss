@@ -19,12 +19,432 @@
         "distanceMeters": 118,
         "travelTimeMinutes": 2
       },
-      "matchedItemsCount": 0,
+      "matchedItemsCount": 2,
       "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 0,
-      "estimatedTotalSavingsNok": 0,
-      "matchedItems": [],
-      "rankScore": -2.6
+      "totalOfferPriceNok": 30.8,
+      "estimatedTotalSavingsNok": 13.5,
+      "matchedItems": [
+        {
+          "shoppingListItem": {
+            "id": "brokkoli",
+            "ingredientName": "Brokkoli",
+            "totalAmountGrams": 450,
+            "displayAmount": "450g totalt (Dag 1, Dag 4)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              1,
+              4
+            ],
+            "matchedOffers": [
+              {
+                "id": "kiwi-vis-p30-2",
+                "productName": "BROKKOLITOPPER fryst Eldorado",
+                "normalizedTags": [
+                  "brokkoli",
+                  "brokkolitopper",
+                  "grønnsaker",
+                  "fryst"
+                ],
+                "chain": "KIWI",
+                "category": "Frukt & Grønt",
+                "offerPrice": 12.9,
+                "regularPrice": 21.9,
+                "discountAmountNok": 9,
+                "discountPercent": 41,
+                "unitDescription": "450 g",
+                "unitPrice": 28.67,
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                "pageNumber": 30,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "kiwi-vis-p30-2",
+            "productName": "BROKKOLITOPPER fryst Eldorado",
+            "normalizedTags": [
+              "brokkoli",
+              "brokkolitopper",
+              "grønnsaker",
+              "fryst"
+            ],
+            "chain": "KIWI",
+            "category": "Frukt & Grønt",
+            "offerPrice": 12.9,
+            "regularPrice": 21.9,
+            "discountAmountNok": 9,
+            "discountPercent": 41,
+            "unitDescription": "450 g",
+            "unitPrice": 28.67,
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+            "pageNumber": 30,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 9
+        },
+        {
+          "shoppingListItem": {
+            "id": "agurk",
+            "ingredientName": "Agurk",
+            "totalAmountGrams": 150,
+            "displayAmount": "150g totalt (Dag 5)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              5
+            ],
+            "matchedOffers": [
+              {
+                "id": "kiwi-vis-p24-4",
+                "productName": "RØDBETER/AGURK i skiver First Price",
+                "normalizedTags": [
+                  "rødbeter",
+                  "sylteagurk",
+                  "agurk",
+                  "tilbehør",
+                  "skiver"
+                ],
+                "chain": "KIWI",
+                "category": "Frukt & Grønt",
+                "offerPrice": 17.9,
+                "unitDescription": "Pr. glass (490 g)",
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                "pageNumber": 24,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "kiwi-vis-p24-4",
+            "productName": "RØDBETER/AGURK i skiver First Price",
+            "normalizedTags": [
+              "rødbeter",
+              "sylteagurk",
+              "agurk",
+              "tilbehør",
+              "skiver"
+            ],
+            "chain": "KIWI",
+            "category": "Frukt & Grønt",
+            "offerPrice": 17.9,
+            "unitDescription": "Pr. glass (490 g)",
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+            "pageNumber": 24,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 4.5
+        }
+      ],
+      "rankScore": 43
+    },
+    {
+      "store": {
+        "placeId": "seed-kiwi-markveien",
+        "name": "KIWI Markveien",
+        "chain": "KIWI",
+        "address": "Markveien 25, 0554 Oslo",
+        "location": {
+          "lat": 59.9202,
+          "lng": 10.7582
+        },
+        "isOpenNow": true,
+        "distanceMeters": 550,
+        "travelTimeMinutes": 3
+      },
+      "matchedItemsCount": 2,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 30.8,
+      "estimatedTotalSavingsNok": 13.5,
+      "matchedItems": [
+        {
+          "shoppingListItem": {
+            "id": "brokkoli",
+            "ingredientName": "Brokkoli",
+            "totalAmountGrams": 450,
+            "displayAmount": "450g totalt (Dag 1, Dag 4)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              1,
+              4
+            ],
+            "matchedOffers": [
+              {
+                "id": "kiwi-vis-p30-2",
+                "productName": "BROKKOLITOPPER fryst Eldorado",
+                "normalizedTags": [
+                  "brokkoli",
+                  "brokkolitopper",
+                  "grønnsaker",
+                  "fryst"
+                ],
+                "chain": "KIWI",
+                "category": "Frukt & Grønt",
+                "offerPrice": 12.9,
+                "regularPrice": 21.9,
+                "discountAmountNok": 9,
+                "discountPercent": 41,
+                "unitDescription": "450 g",
+                "unitPrice": 28.67,
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                "pageNumber": 30,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "kiwi-vis-p30-2",
+            "productName": "BROKKOLITOPPER fryst Eldorado",
+            "normalizedTags": [
+              "brokkoli",
+              "brokkolitopper",
+              "grønnsaker",
+              "fryst"
+            ],
+            "chain": "KIWI",
+            "category": "Frukt & Grønt",
+            "offerPrice": 12.9,
+            "regularPrice": 21.9,
+            "discountAmountNok": 9,
+            "discountPercent": 41,
+            "unitDescription": "450 g",
+            "unitPrice": 28.67,
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+            "pageNumber": 30,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 9
+        },
+        {
+          "shoppingListItem": {
+            "id": "agurk",
+            "ingredientName": "Agurk",
+            "totalAmountGrams": 150,
+            "displayAmount": "150g totalt (Dag 5)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              5
+            ],
+            "matchedOffers": [
+              {
+                "id": "kiwi-vis-p24-4",
+                "productName": "RØDBETER/AGURK i skiver First Price",
+                "normalizedTags": [
+                  "rødbeter",
+                  "sylteagurk",
+                  "agurk",
+                  "tilbehør",
+                  "skiver"
+                ],
+                "chain": "KIWI",
+                "category": "Frukt & Grønt",
+                "offerPrice": 17.9,
+                "unitDescription": "Pr. glass (490 g)",
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                "pageNumber": 24,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "kiwi-vis-p24-4",
+            "productName": "RØDBETER/AGURK i skiver First Price",
+            "normalizedTags": [
+              "rødbeter",
+              "sylteagurk",
+              "agurk",
+              "tilbehør",
+              "skiver"
+            ],
+            "chain": "KIWI",
+            "category": "Frukt & Grønt",
+            "offerPrice": 17.9,
+            "unitDescription": "Pr. glass (490 g)",
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+            "pageNumber": 24,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 4.5
+        }
+      ],
+      "rankScore": 41.7
+    },
+    {
+      "store": {
+        "placeId": "seed-kiwi-st-hanshaugen",
+        "name": "KIWI Waldemar Thranes gate",
+        "chain": "KIWI",
+        "address": "Waldemar Thranes gate 45, 0173 Oslo",
+        "location": {
+          "lat": 59.9262,
+          "lng": 10.7428
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1147,
+        "travelTimeMinutes": 5
+      },
+      "matchedItemsCount": 2,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 30.8,
+      "estimatedTotalSavingsNok": 13.5,
+      "matchedItems": [
+        {
+          "shoppingListItem": {
+            "id": "brokkoli",
+            "ingredientName": "Brokkoli",
+            "totalAmountGrams": 450,
+            "displayAmount": "450g totalt (Dag 1, Dag 4)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              1,
+              4
+            ],
+            "matchedOffers": [
+              {
+                "id": "kiwi-vis-p30-2",
+                "productName": "BROKKOLITOPPER fryst Eldorado",
+                "normalizedTags": [
+                  "brokkoli",
+                  "brokkolitopper",
+                  "grønnsaker",
+                  "fryst"
+                ],
+                "chain": "KIWI",
+                "category": "Frukt & Grønt",
+                "offerPrice": 12.9,
+                "regularPrice": 21.9,
+                "discountAmountNok": 9,
+                "discountPercent": 41,
+                "unitDescription": "450 g",
+                "unitPrice": 28.67,
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                "pageNumber": 30,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "kiwi-vis-p30-2",
+            "productName": "BROKKOLITOPPER fryst Eldorado",
+            "normalizedTags": [
+              "brokkoli",
+              "brokkolitopper",
+              "grønnsaker",
+              "fryst"
+            ],
+            "chain": "KIWI",
+            "category": "Frukt & Grønt",
+            "offerPrice": 12.9,
+            "regularPrice": 21.9,
+            "discountAmountNok": 9,
+            "discountPercent": 41,
+            "unitDescription": "450 g",
+            "unitPrice": 28.67,
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+            "pageNumber": 30,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 9
+        },
+        {
+          "shoppingListItem": {
+            "id": "agurk",
+            "ingredientName": "Agurk",
+            "totalAmountGrams": 150,
+            "displayAmount": "150g totalt (Dag 5)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              5
+            ],
+            "matchedOffers": [
+              {
+                "id": "kiwi-vis-p24-4",
+                "productName": "RØDBETER/AGURK i skiver First Price",
+                "normalizedTags": [
+                  "rødbeter",
+                  "sylteagurk",
+                  "agurk",
+                  "tilbehør",
+                  "skiver"
+                ],
+                "chain": "KIWI",
+                "category": "Frukt & Grønt",
+                "offerPrice": 17.9,
+                "unitDescription": "Pr. glass (490 g)",
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                "pageNumber": 24,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "kiwi-vis-p24-4",
+            "productName": "RØDBETER/AGURK i skiver First Price",
+            "normalizedTags": [
+              "rødbeter",
+              "sylteagurk",
+              "agurk",
+              "tilbehør",
+              "skiver"
+            ],
+            "chain": "KIWI",
+            "category": "Frukt & Grønt",
+            "offerPrice": 17.9,
+            "unitDescription": "Pr. glass (490 g)",
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+            "pageNumber": 24,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 4.5
+        }
+      ],
+      "rankScore": 39.1
     },
     {
       "store": {
@@ -40,12 +460,157 @@
         "distanceMeters": 361,
         "travelTimeMinutes": 3
       },
-      "matchedItemsCount": 0,
+      "matchedItemsCount": 1,
       "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 0,
-      "estimatedTotalSavingsNok": 0,
-      "matchedItems": [],
-      "rankScore": -3.9
+      "totalOfferPriceNok": 24.9,
+      "estimatedTotalSavingsNok": 6.2,
+      "matchedItems": [
+        {
+          "shoppingListItem": {
+            "id": "paprika-rod",
+            "ingredientName": "Paprika rød",
+            "totalAmountGrams": 150,
+            "displayAmount": "150g totalt (Dag 5)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              5
+            ],
+            "matchedOffers": [
+              {
+                "id": "coop_extra-vis-p9-4",
+                "productName": "Coop snackpaprika",
+                "normalizedTags": [
+                  "snackpaprika",
+                  "paprika",
+                  "grønnsaker",
+                  "coop",
+                  "spisspaprika"
+                ],
+                "chain": "COOP_EXTRA",
+                "category": "Frukt & Grønt",
+                "offerPrice": 24.9,
+                "unitDescription": "300 g. Pr pk",
+                "unitPrice": 83,
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+                "pageNumber": 9,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "coop_extra-vis-p9-4",
+            "productName": "Coop snackpaprika",
+            "normalizedTags": [
+              "snackpaprika",
+              "paprika",
+              "grønnsaker",
+              "coop",
+              "spisspaprika"
+            ],
+            "chain": "COOP_EXTRA",
+            "category": "Frukt & Grønt",
+            "offerPrice": 24.9,
+            "unitDescription": "300 g. Pr pk",
+            "unitPrice": 83,
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+            "pageNumber": 9,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 6.2
+        }
+      ],
+      "rankScore": 18
+    },
+    {
+      "store": {
+        "placeId": "seed-extra-toyen",
+        "name": "EXTRA Tøyen Torg",
+        "chain": "COOP_EXTRA",
+        "address": "Hagegata 22, 0653 Oslo",
+        "location": {
+          "lat": 59.9136,
+          "lng": 10.7711
+        },
+        "isOpenNow": true,
+        "distanceMeters": 1778,
+        "travelTimeMinutes": 6
+      },
+      "matchedItemsCount": 1,
+      "totalShoppingListItems": 19,
+      "totalOfferPriceNok": 24.9,
+      "estimatedTotalSavingsNok": 6.2,
+      "matchedItems": [
+        {
+          "shoppingListItem": {
+            "id": "paprika-rod",
+            "ingredientName": "Paprika rød",
+            "totalAmountGrams": 150,
+            "displayAmount": "150g totalt (Dag 5)",
+            "category": "Frukt & Grønt",
+            "usedOnDays": [
+              5
+            ],
+            "matchedOffers": [
+              {
+                "id": "coop_extra-vis-p9-4",
+                "productName": "Coop snackpaprika",
+                "normalizedTags": [
+                  "snackpaprika",
+                  "paprika",
+                  "grønnsaker",
+                  "coop",
+                  "spisspaprika"
+                ],
+                "chain": "COOP_EXTRA",
+                "category": "Frukt & Grønt",
+                "offerPrice": 24.9,
+                "unitDescription": "300 g. Pr pk",
+                "unitPrice": 83,
+                "validFrom": "2026-12-06T23:00:00+0000",
+                "validUntil": "2026-12-13T22:59:59+0000",
+                "source": "MATTILBUD_SCRAPER",
+                "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+                "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+                "pageNumber": 9,
+                "isVeganSafe": true
+              }
+            ]
+          },
+          "offer": {
+            "id": "coop_extra-vis-p9-4",
+            "productName": "Coop snackpaprika",
+            "normalizedTags": [
+              "snackpaprika",
+              "paprika",
+              "grønnsaker",
+              "coop",
+              "spisspaprika"
+            ],
+            "chain": "COOP_EXTRA",
+            "category": "Frukt & Grønt",
+            "offerPrice": 24.9,
+            "unitDescription": "300 g. Pr pk",
+            "unitPrice": 83,
+            "validFrom": "2026-12-06T23:00:00+0000",
+            "validUntil": "2026-12-13T22:59:59+0000",
+            "source": "MATTILBUD_SCRAPER",
+            "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+            "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+            "pageNumber": 9,
+            "isVeganSafe": true
+          },
+          "estimatedSavingsNok": 6.2
+        }
+      ],
+      "rankScore": 14.1
     },
     {
       "store": {
@@ -91,27 +656,6 @@
     },
     {
       "store": {
-        "placeId": "seed-kiwi-markveien",
-        "name": "KIWI Markveien",
-        "chain": "KIWI",
-        "address": "Markveien 25, 0554 Oslo",
-        "location": {
-          "lat": 59.9202,
-          "lng": 10.7582
-        },
-        "isOpenNow": true,
-        "distanceMeters": 550,
-        "travelTimeMinutes": 3
-      },
-      "matchedItemsCount": 0,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 0,
-      "estimatedTotalSavingsNok": 0,
-      "matchedItems": [],
-      "rankScore": -3.9
-    },
-    {
-      "store": {
         "placeId": "seed-meny-ringnes-park",
         "name": "MENY Ringnes Park",
         "chain": "MENY",
@@ -130,27 +674,6 @@
       "estimatedTotalSavingsNok": 0,
       "matchedItems": [],
       "rankScore": -5.2
-    },
-    {
-      "store": {
-        "placeId": "seed-kiwi-st-hanshaugen",
-        "name": "KIWI Waldemar Thranes gate",
-        "chain": "KIWI",
-        "address": "Waldemar Thranes gate 45, 0173 Oslo",
-        "location": {
-          "lat": 59.9262,
-          "lng": 10.7428
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1147,
-        "travelTimeMinutes": 5
-      },
-      "matchedItemsCount": 0,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 0,
-      "estimatedTotalSavingsNok": 0,
-      "matchedItems": [],
-      "rankScore": -6.5
     },
     {
       "store": {
@@ -235,28 +758,277 @@
       "estimatedTotalSavingsNok": 0,
       "matchedItems": [],
       "rankScore": -7.8
-    },
-    {
-      "store": {
-        "placeId": "seed-extra-toyen",
-        "name": "EXTRA Tøyen Torg",
-        "chain": "COOP_EXTRA",
-        "address": "Hagegata 22, 0653 Oslo",
-        "location": {
-          "lat": 59.9136,
-          "lng": 10.7711
-        },
-        "isOpenNow": true,
-        "distanceMeters": 1778,
-        "travelTimeMinutes": 6
-      },
-      "matchedItemsCount": 0,
-      "totalShoppingListItems": 19,
-      "totalOfferPriceNok": 0,
-      "estimatedTotalSavingsNok": 0,
-      "matchedItems": [],
-      "rankScore": -7.8
     }
   ],
-  "bestComboRoute": null
+  "bestComboRoute": {
+    "stops": [
+      {
+        "store": {
+          "placeId": "seed-kiwi-grunerlokka",
+          "name": "KIWI Grünerløkka",
+          "chain": "KIWI",
+          "address": "Thorvald Meyers gate 38, 0555 Oslo",
+          "location": {
+            "lat": 59.9232,
+            "lng": 10.7583
+          },
+          "isOpenNow": true,
+          "distanceMeters": 118,
+          "travelTimeMinutes": 2
+        },
+        "itemsToPick": [
+          {
+            "shoppingListItem": {
+              "id": "brokkoli",
+              "ingredientName": "Brokkoli",
+              "totalAmountGrams": 450,
+              "displayAmount": "450g totalt (Dag 1, Dag 4)",
+              "category": "Frukt & Grønt",
+              "usedOnDays": [
+                1,
+                4
+              ],
+              "matchedOffers": [
+                {
+                  "id": "kiwi-vis-p30-2",
+                  "productName": "BROKKOLITOPPER fryst Eldorado",
+                  "normalizedTags": [
+                    "brokkoli",
+                    "brokkolitopper",
+                    "grønnsaker",
+                    "fryst"
+                  ],
+                  "chain": "KIWI",
+                  "category": "Frukt & Grønt",
+                  "offerPrice": 12.9,
+                  "regularPrice": 21.9,
+                  "discountAmountNok": 9,
+                  "discountPercent": 41,
+                  "unitDescription": "450 g",
+                  "unitPrice": 28.67,
+                  "validFrom": "2026-12-06T23:00:00+0000",
+                  "validUntil": "2026-12-13T22:59:59+0000",
+                  "source": "MATTILBUD_SCRAPER",
+                  "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                  "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+                  "pageNumber": 30,
+                  "isVeganSafe": true
+                }
+              ]
+            },
+            "offer": {
+              "id": "kiwi-vis-p30-2",
+              "productName": "BROKKOLITOPPER fryst Eldorado",
+              "normalizedTags": [
+                "brokkoli",
+                "brokkolitopper",
+                "grønnsaker",
+                "fryst"
+              ],
+              "chain": "KIWI",
+              "category": "Frukt & Grønt",
+              "offerPrice": 12.9,
+              "regularPrice": 21.9,
+              "discountAmountNok": 9,
+              "discountPercent": 41,
+              "unitDescription": "450 g",
+              "unitPrice": 28.67,
+              "validFrom": "2026-12-06T23:00:00+0000",
+              "validUntil": "2026-12-13T22:59:59+0000",
+              "source": "MATTILBUD_SCRAPER",
+              "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+              "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
+              "pageNumber": 30,
+              "isVeganSafe": true
+            },
+            "estimatedSavingsNok": 9
+          },
+          {
+            "shoppingListItem": {
+              "id": "agurk",
+              "ingredientName": "Agurk",
+              "totalAmountGrams": 150,
+              "displayAmount": "150g totalt (Dag 5)",
+              "category": "Frukt & Grønt",
+              "usedOnDays": [
+                5
+              ],
+              "matchedOffers": [
+                {
+                  "id": "kiwi-vis-p24-4",
+                  "productName": "RØDBETER/AGURK i skiver First Price",
+                  "normalizedTags": [
+                    "rødbeter",
+                    "sylteagurk",
+                    "agurk",
+                    "tilbehør",
+                    "skiver"
+                  ],
+                  "chain": "KIWI",
+                  "category": "Frukt & Grønt",
+                  "offerPrice": 17.9,
+                  "unitDescription": "Pr. glass (490 g)",
+                  "validFrom": "2026-12-06T23:00:00+0000",
+                  "validUntil": "2026-12-13T22:59:59+0000",
+                  "source": "MATTILBUD_SCRAPER",
+                  "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                  "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+                  "pageNumber": 24,
+                  "isVeganSafe": true
+                }
+              ]
+            },
+            "offer": {
+              "id": "kiwi-vis-p24-4",
+              "productName": "RØDBETER/AGURK i skiver First Price",
+              "normalizedTags": [
+                "rødbeter",
+                "sylteagurk",
+                "agurk",
+                "tilbehør",
+                "skiver"
+              ],
+              "chain": "KIWI",
+              "category": "Frukt & Grønt",
+              "offerPrice": 17.9,
+              "unitDescription": "Pr. glass (490 g)",
+              "validFrom": "2026-12-06T23:00:00+0000",
+              "validUntil": "2026-12-13T22:59:59+0000",
+              "source": "MATTILBUD_SCRAPER",
+              "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+              "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+              "pageNumber": 24,
+              "isVeganSafe": true
+            },
+            "estimatedSavingsNok": 4.5
+          }
+        ],
+        "subtotalSavingsNok": 13.5
+      },
+      {
+        "store": {
+          "placeId": "seed-extra-grunerlokka",
+          "name": "EXTRA Markveien",
+          "chain": "COOP_EXTRA",
+          "address": "Markveien 35, 0554 Oslo",
+          "location": {
+            "lat": 59.9215,
+            "lng": 10.7578
+          },
+          "isOpenNow": true,
+          "distanceMeters": 361,
+          "travelTimeMinutes": 3
+        },
+        "itemsToPick": [
+          {
+            "shoppingListItem": {
+              "id": "paprika-rod",
+              "ingredientName": "Paprika rød",
+              "totalAmountGrams": 150,
+              "displayAmount": "150g totalt (Dag 5)",
+              "category": "Frukt & Grønt",
+              "usedOnDays": [
+                5
+              ],
+              "matchedOffers": [
+                {
+                  "id": "coop_extra-vis-p9-4",
+                  "productName": "Coop snackpaprika",
+                  "normalizedTags": [
+                    "snackpaprika",
+                    "paprika",
+                    "grønnsaker",
+                    "coop",
+                    "spisspaprika"
+                  ],
+                  "chain": "COOP_EXTRA",
+                  "category": "Frukt & Grønt",
+                  "offerPrice": 24.9,
+                  "unitDescription": "300 g. Pr pk",
+                  "unitPrice": 83,
+                  "validFrom": "2026-12-06T23:00:00+0000",
+                  "validUntil": "2026-12-13T22:59:59+0000",
+                  "source": "MATTILBUD_SCRAPER",
+                  "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+                  "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+                  "pageNumber": 9,
+                  "isVeganSafe": true
+                }
+              ]
+            },
+            "offer": {
+              "id": "coop_extra-vis-p9-4",
+              "productName": "Coop snackpaprika",
+              "normalizedTags": [
+                "snackpaprika",
+                "paprika",
+                "grønnsaker",
+                "coop",
+                "spisspaprika"
+              ],
+              "chain": "COOP_EXTRA",
+              "category": "Frukt & Grønt",
+              "offerPrice": 24.9,
+              "unitDescription": "300 g. Pr pk",
+              "unitPrice": 83,
+              "validFrom": "2026-12-06T23:00:00+0000",
+              "validUntil": "2026-12-13T22:59:59+0000",
+              "source": "MATTILBUD_SCRAPER",
+              "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+              "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
+              "pageNumber": 9,
+              "isVeganSafe": true
+            },
+            "estimatedSavingsNok": 6.2
+          }
+        ],
+        "subtotalSavingsNok": 6.2
+      }
+    ],
+    "totalTravelTimeMinutes": 5,
+    "totalDistanceMeters": 366,
+    "extraTravelTimeMinutes": 3,
+    "combinedSavingsNok": 19.7,
+    "additionalSavingsVsSingleStoreNok": 6.2,
+    "isRecommended": false,
+    "recommendationReason": "Kombi-rute gir 6.2 kr ekstra besparelse, men krever 3 minutter ekstra reisetid. Enkeltbutikk hos KIWI Grünerløkka er mer tidseffektiv.",
+    "routePolyline": [
+      {
+        "lat": 59.924,
+        "lng": 10.758
+      },
+      {
+        "lat": 59.924047,
+        "lng": 10.758199
+      },
+      {
+        "lat": 59.92395,
+        "lng": 10.758325
+      },
+      {
+        "lat": 59.923647,
+        "lng": 10.758349
+      },
+      {
+        "lat": 59.9232,
+        "lng": 10.7583
+      },
+      {
+        "lat": 59.922528,
+        "lng": 10.758051
+      },
+      {
+        "lat": 59.922,
+        "lng": 10.757875
+      },
+      {
+        "lat": 59.921678,
+        "lng": 10.757801
+      },
+      {
+        "lat": 59.9215,
+        "lng": 10.7578
+      }
+    ]
+  }
 }
