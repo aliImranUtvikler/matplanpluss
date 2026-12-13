@@ -4,7 +4,7 @@ import type {
   FlyerPageAsset,
   FlyerPageScanResult,
   NormalizedOffer,
-  OfferCategory,
+  OfferScanStatusMeta,
   OfferSource,
   StoreChain,
   WeeklyOffersDataset
@@ -18,7 +18,33 @@ import {
 import { getCurrentWeekDateRange } from './mattilbudParser';
 
 /**
- * System-instruks for Gemini Vision Multimodal analyse av kundeavis-sider
+ * Standard antall kundeavis-sider som sendes samlet i hvert Gemini Vision-kall.
+ * Kan overstyres med miljøvariabelen GEMINI_SCAN_BATCH_SIZE (begrenset til 1..10).
+ */
+export const DEFAULT_GEMINI_BATCH_SIZE = 6;
+
+const GEMINI_OFFERS_OFFER_ITEM_SCHEMA = {
+  type: 'object',
+  properties: {
+    productName: { type: 'string' },
+    offerPrice: { type: 'number' },
+    regularPrice: { type: 'number' },
+    unitDescription: { type: 'string' },
+    unitPrice: { type: 'number' },
+    detectedTags: {
+      type: 'array',
+      items: { type: 'string' }
+    },
+    detectedIngredientsOrAllergens: {
+      type: 'array',
+      items: { type: 'string' }
+    }
+  },
+  required: ['productName', 'offerPrice']
+};
+
+/**
+ * System-instruks for Gemini Vision Multimodal analyse av én kundeavis-side
  */
 export const GEMINI_FLYER_PAGE_SYSTEM_PROMPT = `
 Du er en spesialisert norsk dagligvare-OCR og Vision-assistent for vegansk og peanøttfritt kosthold.
@@ -34,6 +60,24 @@ Oppgave:
 `.trim();
 
 /**
+ * System-instruks for Gemini Vision Multimodal batch-analyse av flere kundeavis-sider samtidig
+ */
+export const GEMINI_FLYER_BATCH_SYSTEM_PROMPT = `
+Du er en spesialisert norsk dagligvare-OCR og Vision-assistent for vegansk og peanøttfritt kosthold.
+Du får servert flere sider fra én norsk kundeavis i samme forespørsel, hver tydelig merket med sidetall ("=== SIDE X av Y ===").
+
+Oppgave:
+1. Analyser ALLE vedlagte sider nøye, side for side, uten å hoppe over noen side eller blande varer mellom sidene.
+2. Returner ett objekt i "pages"-listen for HVER vedlagte side med nøyaktig riktig "pageNumber".
+3. Hvis en side ikke har mattilbud (f.eks. forside uten pris eller ren non-food/tekst), returner den med "offers": [].
+4. For hvert tilbud: les nøyaktig produktnavn, tilbudspris i NOK (tall), ordinær førpris (hvis oppgitt), enhetsbeskrivelse (f.eks. "400g", "1 stk", "pr kg"), og oppgitte ingredienser/allergener.
+5. Vær EKSTREMT oppmerksom på allergener og animalske ingredienser i "detectedIngredientsOrAllergens":
+   - Noter eksplisitt hvis varen inneholder peanøtt (peanøtt, peanut, satay, arachis).
+   - Noter eksplisitt hvis varen inneholder animalske ingredienser (kjøtt, kylling, svin, storfe, lam, fisk, skalldyr, gelatin, melk, egg, ost, smør, fløte, rømme, yoghurt, honning).
+6. Finn aldri opp varer som ikke står trykket i bildene. Returner kun gyldig JSON etter skjemaet.
+`.trim();
+
+/**
  * JSON Schema for strukturert Gemini Vision uttrekk per kundeavis-side
  */
 export const GEMINI_PAGE_RESPONSE_SCHEMA = {
@@ -43,28 +87,34 @@ export const GEMINI_PAGE_RESPONSE_SCHEMA = {
     flyerId: { type: 'string' },
     offers: {
       type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          productName: { type: 'string' },
-          offerPrice: { type: 'number' },
-          regularPrice: { type: 'number' },
-          unitDescription: { type: 'string' },
-          unitPrice: { type: 'number' },
-          detectedTags: {
-            type: 'array',
-            items: { type: 'string' }
-          },
-          detectedIngredientsOrAllergens: {
-            type: 'array',
-            items: { type: 'string' }
-          }
-        },
-        required: ['productName', 'offerPrice']
-      }
+      items: GEMINI_OFFERS_OFFER_ITEM_SCHEMA
     }
   },
   required: ['offers']
+};
+
+/**
+ * JSON Schema for strukturert Gemini Vision batch-uttrekk over flere kundeavis-sider
+ */
+export const GEMINI_BATCH_RESPONSE_SCHEMA = {
+  type: 'object',
+  properties: {
+    pages: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          pageNumber: { type: 'integer' },
+          offers: {
+            type: 'array',
+            items: GEMINI_OFFERS_OFFER_ITEM_SCHEMA
+          }
+        },
+        required: ['pageNumber', 'offers']
+      }
+    }
+  },
+  required: ['pages']
 };
 
 /**
@@ -80,18 +130,6 @@ export interface RawPageItemCandidate {
   tags?: string[];
   allergens?: string[];
   imageUrl?: string;
-}
-
-/**
- * Simulerings-data og forhåndsanalyse for kundeavis-sider
- */
-export interface FlyerPageSimTemplate {
-  chain: StoreChain;
-  flyerId: string;
-  pageNumber: number;
-  totalPages: number;
-  imageFileName: string;
-  itemsOnPage: RawPageItemCandidate[];
 }
 
 /**
@@ -171,7 +209,49 @@ export function clearStoreOffersCache(): void {
 }
 
 /**
- * Utleder aktiv uke-nøkkel (f.eks. 2026-W48) dynamisk fra lokal filsti eller latest-week.json.
+ * Leser metadata om aktiv uke fra data/flyers/latest-week.json hvis den finnes,
+ * med fall-back til inneværende ISO-uke fra kalenderen.
+ */
+export function resolveActiveWeekMetadata(referenceDate: Date = new Date()): {
+  weekKey: string;
+  year: number;
+  weekNumber: number;
+  validFrom: string;
+  validUntil: string;
+} {
+  const fallback = getCurrentWeekDateRange(referenceDate);
+  const fallbackWeekKey = `${fallback.year}-W${String(fallback.weekNumber).padStart(2, '0')}`;
+  const pointerPath = path.resolve(process.cwd(), 'data/flyers/latest-week.json');
+
+  if (fs.existsSync(pointerPath)) {
+    try {
+      const pointer = JSON.parse(fs.readFileSync(pointerPath, 'utf-8'));
+      const weekKey =
+        typeof pointer?.weekKey === 'string' && /^\d{4}-W\d{2}$/.test(pointer.weekKey)
+          ? pointer.weekKey
+          : fallbackWeekKey;
+      const year = typeof pointer?.year === 'number' ? pointer.year : fallback.year;
+      const weekNumber = typeof pointer?.weekNumber === 'number' ? pointer.weekNumber : fallback.weekNumber;
+      const validFrom = typeof pointer?.validFrom === 'string' ? pointer.validFrom : fallback.validFrom;
+      const validUntil = typeof pointer?.validUntil === 'string' ? pointer.validUntil : fallback.validUntil;
+
+      return { weekKey, year, weekNumber, validFrom, validUntil };
+    } catch {
+      // ignore
+    }
+  }
+
+  return {
+    weekKey: fallbackWeekKey,
+    year: fallback.year,
+    weekNumber: fallback.weekNumber,
+    validFrom: fallback.validFrom,
+    validUntil: fallback.validUntil
+  };
+}
+
+/**
+ * Utleder aktiv uke-nøkkel (f.eks. 2026-W50) dynamisk fra lokal filsti eller latest-week.json.
  */
 export function resolveActiveWeekKey(localFilePath?: string): string {
   if (localFilePath) {
@@ -181,20 +261,7 @@ export function resolveActiveWeekKey(localFilePath?: string): string {
     }
   }
 
-  const pointerPath = path.resolve(process.cwd(), 'data/flyers/latest-week.json');
-  if (fs.existsSync(pointerPath)) {
-    try {
-      const pointer = JSON.parse(fs.readFileSync(pointerPath, 'utf-8'));
-      if (typeof pointer?.weekKey === 'string' && /^\d{4}-W\d{2}$/.test(pointer.weekKey)) {
-        return pointer.weekKey;
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  const weekRange = getCurrentWeekDateRange();
-  return `${weekRange.year}-W${String(weekRange.weekNumber).padStart(2, '0')}`;
+  return resolveActiveWeekMetadata().weekKey;
 }
 
 /**
@@ -231,7 +298,7 @@ export function resolveStoreOffersJsonPath(chain: StoreChain, localFilePath?: st
 
 /**
  * Leser tilbudskandidater direkte fra butikkens egne offers.json hvis den eksisterer.
- * Dette er den primære kilden som gjør det enkelt for brukeren å korrigere funn direkte i JSON!
+ * Returnerer null hvis siden ikke er skannet ennå.
  */
 export function loadOffersFromStoreJson(page: FlyerPageAsset): RawPageItemCandidate[] | null {
   const filePath = resolveStoreOffersJsonPath(page.chain, page.localFilePath);
@@ -250,8 +317,7 @@ export function loadOffersFromStoreJson(page: FlyerPageAsset): RawPageItemCandid
       if (pageEntry && Array.isArray(pageEntry.items)) {
         return pageEntry.items;
       }
-      // Siden er ikke registrert i offers.json ennå – returner null slik at Gemini Vision skanner denne siden
-      // (unngår at opprettelse av offers.json på side 1 stopper skanning av side 2..N).
+      // Siden er ikke registrert i offers.json ennå – returner null slik at Gemini Vision skanner denne siden.
       return null;
     }
   } catch (err) {
@@ -277,9 +343,9 @@ export function saveOffersToStoreJson(
 
     if (!filePath) {
       const pointerPath = path.resolve(process.cwd(), 'data/flyers/latest-week.json');
-      const weekRange = getCurrentWeekDateRange();
-      let weekDir = 'data/flyers';
-      let weekKey = options?.weekKey || `${weekRange.year}-W${String(weekRange.weekNumber).padStart(2, '0')}`;
+      const activeMeta = resolveActiveWeekMetadata();
+      let weekDir = path.join('data/flyers', activeMeta.weekKey);
+      let weekKey = options?.weekKey || activeMeta.weekKey;
 
       if (fs.existsSync(pointerPath)) {
         try {
@@ -296,6 +362,7 @@ export function saveOffersToStoreJson(
         fs.mkdirSync(targetDir, { recursive: true });
       }
       filePath = path.join(targetDir, 'offers.json');
+      options = { ...options, weekKey };
     }
 
     let fileData: EditableStoreOffersFile;
@@ -305,7 +372,7 @@ export function saveOffersToStoreJson(
       } catch {
         fileData = {
           chain,
-          weekKey: options?.weekKey || 'current',
+          weekKey: options?.weekKey || resolveActiveWeekKey(options?.localFilePath),
           description: 'Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.',
           pages: []
         };
@@ -313,7 +380,7 @@ export function saveOffersToStoreJson(
     } else {
       fileData = {
         chain,
-        weekKey: options?.weekKey || 'current',
+        weekKey: options?.weekKey || resolveActiveWeekKey(options?.localFilePath),
         description: 'Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.',
         pages: []
       };
@@ -407,8 +474,9 @@ export function loadDownloadedFlyerPages(baseDir = path.resolve(process.cwd(), '
     }
 
     const chainEnum = mapSlugToStoreChain(manifest.slug || folder);
-    const validFrom = manifest.validFrom || getCurrentWeekDateRange().validFrom;
-    const validUntil = manifest.validUntil || getCurrentWeekDateRange().validUntil;
+    const fallbackRange = resolveActiveWeekMetadata();
+    const validFrom = manifest.validFrom || fallbackRange.validFrom;
+    const validUntil = manifest.validUntil || fallbackRange.validUntil;
     const totalPages = manifest.totalPagesInFlyer || manifest.downloadedFiles?.length || 4;
 
     for (const file of manifest.downloadedFiles || []) {
@@ -445,1111 +513,37 @@ export function loadDownloadedFlyerPages(baseDir = path.resolve(process.cwd(), '
 }
 
 /**
- * Ekte tilbudsdata registrert direkte fra de faktiske nedlastede kundeavis-sidene (Uke 47 / 2026-W47)
- * for KIWI, EXTRA, MENY, SPAR, JOKER og REMA 1000.
- * Inneholder KUN varer som faktisk er avbildet og prissatt i ukens kundeaviser.
- */
-export const FLYER_PAGES_SIM_TEMPLATES: FlyerPageSimTemplate[] = [
-  // ======================== KIWI (Ekte Uke 47 sider) ========================
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 1,
-    totalPages: 32,
-    imageFileName: 'page-1.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p1-poteter',
-        productName: 'Små Gule Poteter kokefaste 900g Gartner',
-        offerPrice: 19.9,
-        regularPrice: 29.9,
-        unitDescription: '900g',
-        unitPrice: 22.11,
-        tags: ['potet', 'poteter', 'gartner', 'karbohydrat']
-      },
-      {
-        rawId: 'kiwi-p1-kalrot',
-        productName: 'Norsk Kålrot Gartner',
-        offerPrice: 8.9,
-        regularPrice: 19.9,
-        unitDescription: 'pr kg',
-        unitPrice: 8.9,
-        tags: ['kålrot', 'gartner', 'norsk kålrot', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p1-lutefisk-ctrl',
-        productName: 'Lutefisk Helside Ca. 1,2kg Fiskemannen',
-        offerPrice: 179.0,
-        regularPrice: 219.0,
-        unitDescription: 'pr kg',
-        allergens: ['fisk', 'lutefisk'],
-        tags: ['lutefisk', 'fisk']
-      },
-      {
-        rawId: 'kiwi-p1-pinnekjott-ctrl',
-        productName: 'Pinnekjøtt Røkt/Urøkt kappet Gilde',
-        offerPrice: 359.0,
-        regularPrice: 419.0,
-        unitDescription: 'pr kg',
-        allergens: ['lam', 'kjøtt'],
-        tags: ['pinnekjøtt', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 2,
-    totalPages: 32,
-    imageFileName: 'page-2.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p2-pinner',
-        productName: 'Pinnekjøttpinner 20 stk Unik',
-        offerPrice: 19.9,
-        unitDescription: '20 stk',
-        unitPrice: 0.99,
-        tags: ['pinnekjøttpinner', 'kjøkken']
-      },
-      {
-        rawId: 'kiwi-p2-pinnekjott-folkets-ctrl',
-        productName: 'Pinnekjøtt fra Oppdal urøkt Folkets',
-        offerPrice: 299.0,
-        regularPrice: 359.0,
-        unitDescription: 'pr kg',
-        allergens: ['lam', 'kjøtt'],
-        tags: ['pinnekjøtt', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 5,
-    totalPages: 32,
-    imageFileName: 'page-5.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p5-grot-snarkokt',
-        productName: 'Risgrøt Snarkokt 148g Toro',
-        offerPrice: 24.9,
-        regularPrice: 31.5,
-        unitDescription: '148g',
-        unitPrice: 168.24,
-        tags: ['risgrøt', 'grøt', 'karbohydrat', 'toro']
-      },
-      {
-        rawId: 'kiwi-p5-grot-original',
-        productName: 'Risgrøt Original 258g Toro',
-        offerPrice: 27.9,
-        regularPrice: 32.9,
-        unitDescription: '258g',
-        unitPrice: 108.14,
-        tags: ['risgrøt', 'grøt', 'karbohydrat', 'toro']
-      },
-      {
-        rawId: 'kiwi-p5-kalkun-ctrl',
-        productName: 'Kalkunfilet Salt og Pepper 1kg Prior',
-        offerPrice: 259.0,
-        regularPrice: 299.0,
-        unitDescription: '1 kg',
-        allergens: ['kalkun', 'kjøtt'],
-        tags: ['kalkun', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 6,
-    totalPages: 32,
-    imageFileName: 'page-6.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p6-surkal',
-        productName: 'Hjemmelaget Surkål 450g Nora',
-        offerPrice: 17.9,
-        regularPrice: 22.9,
-        unitDescription: '450g',
-        unitPrice: 39.78,
-        tags: ['surkål', 'kål', 'grønnsaker', 'nora']
-      },
-      {
-        rawId: 'kiwi-p6-rodkal',
-        productName: 'Hjemmelaget Rødkål 450g Nora',
-        offerPrice: 17.9,
-        regularPrice: 23.4,
-        unitDescription: '450g',
-        unitPrice: 39.78,
-        tags: ['rødkål', 'kål', 'grønnsaker', 'nora']
-      },
-      {
-        rawId: 'kiwi-p6-pariseragurker',
-        productName: 'Pariseragurker Skivede 580g Nora',
-        offerPrice: 29.9,
-        regularPrice: 36.6,
-        unitDescription: '580g',
-        unitPrice: 51.55,
-        tags: ['pariseragurk', 'agurk', 'sylteagurk', 'grønnsaker', 'nora']
-      },
-      {
-        rawId: 'kiwi-p6-grovsennep',
-        productName: 'Grov Sennep 275g Idun',
-        offerPrice: 19.9,
-        regularPrice: 27.5,
-        unitDescription: '275g',
-        unitPrice: 72.36,
-        tags: ['sennep', 'grov sennep', 'krydder', 'idun']
-      },
-      {
-        rawId: 'kiwi-p6-julepolse-ctrl',
-        productName: 'Julepølse kokt 400g Gilde',
-        offerPrice: 47.9,
-        regularPrice: 54.9,
-        unitDescription: '400g',
-        allergens: ['svinekjøtt', 'kjøtt'],
-        tags: ['julepølse', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 8,
-    totalPages: 32,
-    imageFileName: 'page-8.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p8-julebrus-unil',
-        productName: 'Julebrus Uten Sukker 1,5L Unil',
-        offerPrice: 17.9,
-        regularPrice: 24.9,
-        unitDescription: '1,5L',
-        unitPrice: 11.93,
-        tags: ['julebrus', 'brus', 'drikke', 'sukkerfri']
-      },
-      {
-        rawId: 'kiwi-p8-julebrus-sylte',
-        productName: 'Rudolf & Nissens Julebrus Uten Sukker 1,5L Oskar Sylte',
-        offerPrice: 21.9,
-        regularPrice: 28.9,
-        unitDescription: '1,5L',
-        unitPrice: 14.6,
-        tags: ['julebrus', 'oskar sylte', 'brus', 'drikke']
-      },
-      {
-        rawId: 'kiwi-p8-julebrus-hamar',
-        productName: 'Hamar Julebrus Uten Sukker 1,5L',
-        offerPrice: 38.9,
-        regularPrice: 44.9,
-        unitDescription: '1,5L',
-        unitPrice: 25.93,
-        tags: ['julebrus', 'hamar julebrus', 'brus', 'drikke']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 10,
-    totalPages: 32,
-    imageFileName: 'page-10.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p10-spisskal',
-        productName: 'Rød og Grønn Spisskål Gartner',
-        offerPrice: 16.9,
-        regularPrice: 19.9,
-        unitDescription: 'pr stk',
-        tags: ['spisskål', 'kål', 'gartner', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p10-kalrot',
-        productName: 'Norsk Kålrot Gartner',
-        offerPrice: 8.9,
-        regularPrice: 19.9,
-        unitDescription: 'pr kg',
-        unitPrice: 8.9,
-        tags: ['kålrot', 'gartner', 'norsk kålrot', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p10-kinakal',
-        productName: 'Norsk Kinakål Gartner',
-        offerPrice: 19.9,
-        regularPrice: 34.9,
-        unitDescription: 'pr stk',
-        tags: ['kinakål', 'kål', 'gartner', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p10-purre',
-        productName: 'Fersk Purre Gartner',
-        offerPrice: 27.9,
-        regularPrice: 29.9,
-        unitDescription: 'pr kg',
-        unitPrice: 27.9,
-        tags: ['purre', 'løk', 'gartner', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p10-gulrot',
-        productName: 'Norske Gulrøtter 750g Gartner',
-        offerPrice: 19.9,
-        regularPrice: 34.9,
-        unitDescription: '750g',
-        unitPrice: 26.53,
-        tags: ['gulrot', 'norske gulrøtter', 'gartner', 'grønnsaker']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 11,
-    totalPages: 32,
-    imageFileName: 'page-11.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p11-mandelpoteter',
-        productName: 'Mandelpoteter 2kg Gartner',
-        offerPrice: 39.9,
-        regularPrice: 59.9,
-        unitDescription: '2 kg',
-        unitPrice: 19.95,
-        tags: ['mandelpotet', 'potet', 'gartner', 'karbohydrat']
-      },
-      {
-        rawId: 'kiwi-p11-poteter',
-        productName: 'Små Gule Poteter 900g Gartner',
-        offerPrice: 19.9,
-        regularPrice: 29.9,
-        unitDescription: '900g',
-        unitPrice: 22.11,
-        tags: ['potet', 'poteter', 'gartner', 'karbohydrat']
-      },
-      {
-        rawId: 'kiwi-p11-rodbeter',
-        productName: 'Norske Rødbeter 500g Gartner',
-        offerPrice: 27.9,
-        regularPrice: 29.9,
-        unitDescription: '500g',
-        unitPrice: 55.8,
-        tags: ['rødbeter', 'gartner', 'rotgrønnsaker']
-      },
-      {
-        rawId: 'kiwi-p11-betemiks',
-        productName: 'Betemiks pose 550g Gartner',
-        offerPrice: 27.9,
-        regularPrice: 39.9,
-        unitDescription: '550g',
-        unitPrice: 50.73,
-        tags: ['betemiks', 'beter', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p11-rotmiks',
-        productName: 'Rotmiks 1kg Gartner (Beter, sellerirot, pastinakk)',
-        offerPrice: 27.9,
-        regularPrice: 29.9,
-        unitDescription: '1 kg',
-        unitPrice: 27.9,
-        tags: ['rotmiks', 'rotgrønnsaker', 'beter', 'sellerirot']
-      }
-    ]
-  },
-  {
-    chain: 'KIWI',
-    flyerId: 'kiwi-kundeavis-2026',
-    pageNumber: 12,
-    totalPages: 32,
-    imageFileName: 'page-12.webp',
-    itemsOnPage: [
-      {
-        rawId: 'kiwi-p12-salatmix',
-        productName: 'Ruccula, Babyleaf, Feldsalat & Baby Spinat 65g Grønn & Frisk',
-        offerPrice: 16.9,
-        regularPrice: 24.9,
-        unitDescription: '65g',
-        unitPrice: 260.0,
-        tags: ['babyspinat', 'spinat', 'ruccula', 'feldsalat', 'salat']
-      },
-      {
-        rawId: 'kiwi-p12-sprosalat',
-        productName: 'Sprø Salat og Blanding 80g Bjærtnes & Hoel',
-        offerPrice: 29.9,
-        regularPrice: 39.9,
-        unitDescription: '80g',
-        unitPrice: 373.75,
-        tags: ['salat', 'sprø salat', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p12-ruccola',
-        productName: 'Ruccola Salat 30g Bjærtnes & Hoel',
-        offerPrice: 19.9,
-        regularPrice: 26.9,
-        unitDescription: '30g',
-        tags: ['ruccula', 'salat', 'grønnsaker']
-      },
-      {
-        rawId: 'kiwi-p12-urter',
-        productName: 'Ferske Urter i minipotte Gartner (Persille, dill, gressløk)',
-        offerPrice: 19.9,
-        regularPrice: 26.9,
-        unitDescription: 'pr stk',
-        tags: ['urter', 'persille', 'dill', 'gressløk', 'krydder']
-      }
-    ]
-  },
-
-  // ======================== REMA 1000 (Ekte Uke 47 sider) ========================
-  {
-    chain: 'REMA_1000',
-    flyerId: 'rema-kundeavis-2026',
-    pageNumber: 2,
-    totalPages: 4,
-    imageFileName: 'page-2.webp',
-    itemsOnPage: [
-      {
-        rawId: 'rema-p2-pepsi',
-        productName: 'Pepsi Max 10pk bokser 10x330ml med Æ (-50%)',
-        offerPrice: 51.5,
-        regularPrice: 103.0,
-        unitDescription: '10 pk',
-        unitPrice: 15.6,
-        tags: ['pepsi max', 'brus', 'drikke', 'sukkerfri']
-      },
-      {
-        rawId: 'rema-p2-solo',
-        productName: 'Solo Super 10pk bokser 10x330ml med Æ (-50%)',
-        offerPrice: 44.95,
-        regularPrice: 89.9,
-        unitDescription: '10 pk',
-        unitPrice: 13.62,
-        tags: ['solo super', 'brus', 'drikke', 'sukkerfri']
-      }
-    ]
-  },
-  {
-    chain: 'REMA_1000',
-    flyerId: 'rema-kundeavis-2026',
-    pageNumber: 3,
-    totalPages: 4,
-    imageFileName: 'page-3.webp',
-    itemsOnPage: [
-      {
-        rawId: 'rema-p3-solorod',
-        productName: 'Solo Super Rød Appelsin 10pk bokser med Æ (-50%)',
-        offerPrice: 44.95,
-        regularPrice: 89.9,
-        unitDescription: '10 pk',
-        unitPrice: 13.62,
-        tags: ['solo super', 'brus', 'drikke', 'sukkerfri']
-      },
-      {
-        rawId: 'rema-p3-pepsilime',
-        productName: 'Pepsi Max Lime BX 10pk bokser med Æ (-50%)',
-        offerPrice: 44.95,
-        regularPrice: 89.9,
-        unitDescription: '10 pk',
-        unitPrice: 13.62,
-        tags: ['pepsi max lime', 'brus', 'drikke', 'sukkerfri']
-      }
-    ]
-  },
-
-  // ======================== COOP EXTRA (Ekte Uke 47 sider) ========================
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 1,
-    totalPages: 30,
-    imageFileName: 'page-1.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p1-klementiner',
-        productName: 'Klementiner løsvekt',
-        offerPrice: 19.9,
-        regularPrice: 39.9,
-        unitDescription: 'pr kg',
-        unitPrice: 19.9,
-        tags: ['klementiner', 'sitrus', 'frukt']
-      },
-      {
-        rawId: 'extra-p1-cocacola',
-        productName: 'Coca-Cola Zero Sugar / Fanta / Sprite 15x0,33L bokser Coop Medlemskupp',
-        offerPrice: 79.0,
-        regularPrice: 119.0,
-        unitDescription: '15 pk',
-        unitPrice: 15.96,
-        tags: ['coca-cola zero', 'fanta', 'sprite', 'brus', 'drikke']
-      },
-      {
-        rawId: 'extra-p1-sjokolade-ctrl',
-        productName: 'Sjokoladeplater Freia og Nidar 150-200g',
-        offerPrice: 29.9,
-        regularPrice: 49.9,
-        unitDescription: 'pr stk',
-        allergens: ['melk'],
-        tags: ['sjokolade', 'godteri']
-      }
-    ]
-  },
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 2,
-    totalPages: 30,
-    imageFileName: 'page-2.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p2-alkoholfritt',
-        productName: 'Munkholm og Clausthaler Radler Lemon Alkoholfritt Øl 4/6x0,33L (-20%)',
-        offerPrice: 44.9,
-        regularPrice: 56.0,
-        unitDescription: 'pk',
-        tags: ['munkholm', 'clausthaler', 'alkoholfritt øl', 'drikke']
-      }
-    ]
-  },
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 3,
-    totalPages: 30,
-    imageFileName: 'page-3.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p3-oliven',
-        productName: 'Gaea Olive Snack og Ybarra Oliven (-30% Tapas)',
-        offerPrice: 24.9,
-        regularPrice: 35.9,
-        unitDescription: 'pose/glass',
-        tags: ['oliven', 'gaea', 'tapas', 'snacks']
-      },
-      {
-        rawId: 'extra-p3-serrano-ctrl',
-        productName: 'Serranoskinke Coop 100g (-30%)',
-        offerPrice: 39.9,
-        regularPrice: 57.0,
-        unitDescription: '100g',
-        allergens: ['svinekjøtt', 'kjøtt'],
-        tags: ['serranoskinke', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 4,
-    totalPages: 30,
-    imageFileName: 'page-4.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p4-blabaer',
-        productName: 'Coop Blåbær 400g Stor Pakke Medlemskupp',
-        offerPrice: 59.9,
-        regularPrice: 79.9,
-        unitDescription: '400g',
-        unitPrice: 149.75,
-        tags: ['blåbær', 'bær', 'frukt']
-      },
-      {
-        rawId: 'extra-p4-hvetemel',
-        productName: 'Regal Siktet Hvetemel 2kg',
-        offerPrice: 19.9,
-        regularPrice: 29.9,
-        unitDescription: '2 kg',
-        unitPrice: 9.95,
-        tags: ['hvetemel', 'mel', 'baking', 'korn', 'tørrvarer']
-      },
-      {
-        rawId: 'extra-p4-palegg-ctrl',
-        productName: 'Coop Julesylte og Ribberull 100g 3 for 2',
-        offerPrice: 39.9,
-        regularPrice: 59.9,
-        unitDescription: '3 pk',
-        allergens: ['svinekjøtt', 'kjøtt'],
-        tags: ['kjøttpålegg', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 5,
-    totalPages: 30,
-    imageFileName: 'page-5.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p5-druer',
-        productName: 'Coop Autumn Crisp Druer Stenfrie 500g',
-        offerPrice: 34.9,
-        regularPrice: 49.9,
-        unitDescription: '500g',
-        unitPrice: 69.8,
-        tags: ['druer', 'autumn crisp', 'frukt']
-      },
-      {
-        rawId: 'extra-p5-tomater',
-        productName: 'Coop Hverdagstomater 400g',
-        offerPrice: 39.9,
-        regularPrice: 49.9,
-        unitDescription: '400g',
-        unitPrice: 99.75,
-        tags: ['tomater', 'hverdagstomater', 'grønnsaker']
-      },
-      {
-        rawId: 'extra-p5-kaki',
-        productName: 'Kaki / Persimon import',
-        offerPrice: 34.9,
-        regularPrice: 49.9,
-        unitDescription: 'pr kg',
-        unitPrice: 34.9,
-        tags: ['kaki', 'persimon', 'frukt']
-      },
-      {
-        rawId: 'extra-p5-kiwi',
-        productName: 'Spisemoden Kiwi 3-pk',
-        offerPrice: 29.9,
-        regularPrice: 39.9,
-        unitDescription: '3 pk',
-        tags: ['kiwi frukt', 'frukt']
-      }
-    ]
-  },
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 6,
-    totalPages: 30,
-    imageFileName: 'page-6.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p6-mango',
-        productName: 'Coop Spisemoden Mango',
-        offerPrice: 24.9,
-        regularPrice: 34.9,
-        unitDescription: 'pr stk',
-        tags: ['mango', 'frukt']
-      },
-      {
-        rawId: 'extra-p6-lok',
-        productName: 'Coop Løk Rød og Gul strømpe 600-700g',
-        offerPrice: 19.9,
-        regularPrice: 28.9,
-        unitDescription: '700g',
-        unitPrice: 28.43,
-        tags: ['løk', 'rødløk', 'gul løk', 'grønnsaker']
-      },
-      {
-        rawId: 'extra-p6-wokmiks',
-        productName: 'Coop Salat Wokmiks Red Curry 300-350g',
-        offerPrice: 29.9,
-        regularPrice: 39.9,
-        unitDescription: '350g',
-        unitPrice: 85.43,
-        tags: ['wokmiks', 'salat', 'grønnsaker']
-      },
-      {
-        rawId: 'extra-p6-gulrot',
-        productName: 'Coop Norske Gulrøtter 400g',
-        offerPrice: 12.9,
-        regularPrice: 19.9,
-        unitDescription: '400g',
-        unitPrice: 32.25,
-        tags: ['gulrot', 'norske gulrøtter', 'grønnsaker']
-      }
-    ]
-  },
-  {
-    chain: 'COOP_EXTRA',
-    flyerId: 'extra-kundeavis-2026',
-    pageNumber: 15,
-    totalPages: 30,
-    imageFileName: 'page-15.webp',
-    itemsOnPage: [
-      {
-        rawId: 'extra-p15-surkal',
-        productName: 'Xtra Surkål og Rødkål 450g',
-        offerPrice: 13.9,
-        regularPrice: 18.9,
-        unitDescription: '450g',
-        unitPrice: 30.89,
-        tags: ['surkål', 'rødkål', 'kål', 'grønnsaker']
-      },
-      {
-        rawId: 'extra-p15-syltetoy',
-        productName: 'Xtra Tyttebærsyltetøy 940g',
-        offerPrice: 39.1,
-        regularPrice: 49.9,
-        unitDescription: '940g',
-        unitPrice: 41.6,
-        tags: ['tyttebærsyltetøy', 'syltetøy', 'bær']
-      },
-      {
-        rawId: 'extra-p15-rodbeter',
-        productName: 'Xtra Rødbeter i skiver 490g',
-        offerPrice: 17.9,
-        regularPrice: 24.9,
-        unitDescription: '490g',
-        unitPrice: 36.53,
-        tags: ['rødbeter', 'syltede rødbeter', 'grønnsaker']
-      },
-      {
-        rawId: 'extra-p15-agurker',
-        productName: 'Xtra Agurker i skiver 490g',
-        offerPrice: 17.9,
-        regularPrice: 24.9,
-        unitDescription: '490g',
-        unitPrice: 36.53,
-        tags: ['agurk', 'sylteagurk', 'grønnsaker']
-      },
-      {
-        rawId: 'extra-p15-laks-ctrl',
-        productName: 'Xtra Røkt Laks Helside',
-        offerPrice: 229.0,
-        regularPrice: 269.0,
-        unitDescription: 'pr kg',
-        allergens: ['fisk', 'laks'],
-        tags: ['laks', 'fisk']
-      }
-    ]
-  },
-
-  // ======================== MENY (Ekte Uke 47 sider) ========================
-  {
-    chain: 'MENY',
-    flyerId: 'meny-kundeavis-2026',
-    pageNumber: 1,
-    totalPages: 13,
-    imageFileName: 'page-1.webp',
-    itemsOnPage: [
-      {
-        rawId: 'meny-p1-klementiner',
-        productName: 'Klementiner import løsvekt',
-        offerPrice: 19.9,
-        regularPrice: 34.9,
-        unitDescription: 'pr kg',
-        unitPrice: 19.9,
-        tags: ['klementiner', 'sitrus', 'frukt']
-      },
-      {
-        rawId: 'meny-p1-cocacola',
-        productName: 'Coca-Cola Zero Sugar 8x1,5L',
-        offerPrice: 119.0,
-        regularPrice: 155.0,
-        unitDescription: '8 pk',
-        unitPrice: 9.92,
-        tags: ['coca-cola zero', 'brus', 'drikke']
-      },
-      {
-        rawId: 'meny-p1-kylling-ctrl',
-        productName: 'Fersk Kyllingfilet 700g Prior',
-        offerPrice: 109.0,
-        regularPrice: 139.0,
-        unitDescription: '700g',
-        allergens: ['kylling', 'kjøtt'],
-        tags: ['kylling', 'kjøtt']
-      },
-      {
-        rawId: 'meny-p1-julepolse-ctrl',
-        productName: 'Gilde Julepølse 400g',
-        offerPrice: 34.9,
-        regularPrice: 54.9,
-        unitDescription: '400g',
-        allergens: ['svinekjøtt', 'kjøtt'],
-        tags: ['julepølse', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'MENY',
-    flyerId: 'meny-kundeavis-2026',
-    pageNumber: 3,
-    totalPages: 13,
-    imageFileName: 'page-3.webp',
-    itemsOnPage: [
-      {
-        rawId: 'meny-p3-ribbe-ctrl',
-        productName: 'Nystekt Ribbe fra Menys Kjøkken',
-        offerPrice: 29.9,
-        regularPrice: 33.9,
-        unitDescription: 'pr hg',
-        allergens: ['svinekjøtt', 'kjøtt'],
-        tags: ['ribbe', 'kjøtt']
-      },
-      {
-        rawId: 'meny-p3-flotepoteter-ctrl',
-        productName: 'Fløtepoteter Meny',
-        offerPrice: 14.9,
-        regularPrice: 20.9,
-        unitDescription: 'pr hg',
-        allergens: ['fløte', 'melk'],
-        tags: ['fløtepoteter', 'meieri']
-      }
-    ]
-  },
-  {
-    chain: 'MENY',
-    flyerId: 'meny-kundeavis-2026',
-    pageNumber: 4,
-    totalPages: 13,
-    imageFileName: 'page-4.webp',
-    itemsOnPage: [
-      {
-        rawId: 'meny-p4-olivenolje',
-        productName: 'Jacobs Kalamata PDO Extra Virgin Olivenolje 500ml 3 for 2',
-        offerPrice: 99.83,
-        regularPrice: 149.0,
-        unitDescription: '500ml',
-        unitPrice: 199.66,
-        tags: ['olivenolje', 'extra virgin', 'jacobs utvalgte', 'olje']
-      },
-      {
-        rawId: 'meny-p4-antipasti',
-        productName: 'Jacobs Utvalgte Antipasti Grillede Artisjokker 3 for 2',
-        offerPrice: 39.46,
-        regularPrice: 58.9,
-        unitDescription: '280g',
-        tags: ['antipasti', 'artisjokk', 'jacobs utvalgte', 'grønnsaker']
-      },
-      {
-        rawId: 'meny-p4-varruller',
-        productName: 'Jacobs Utvalgte Vårruller med steinsopp og shiitake 3 for 2',
-        offerPrice: 34.9,
-        regularPrice: 52.9,
-        unitDescription: '200g',
-        unitPrice: 174.5,
-        tags: ['vårruller', 'sopp', 'shiitake', 'jacobs utvalgte']
-      },
-      {
-        rawId: 'meny-p4-limonade',
-        productName: 'Jacobs Utvalgte Eple- og Bringebærlimonade 0,75L 3 for 2',
-        offerPrice: 34.9,
-        regularPrice: 52.9,
-        unitDescription: '0,75L',
-        tags: ['limonade', 'drikke', 'jacobs utvalgte']
-      },
-      {
-        rawId: 'meny-p4-gyoza-ctrl',
-        productName: 'Jacobs Utvalgte Gyoza Kylling 250g',
-        offerPrice: 49.9,
-        regularPrice: 69.9,
-        unitDescription: '250g',
-        allergens: ['kylling', 'kjøtt'],
-        tags: ['gyoza', 'kjøtt']
-      }
-    ]
-  },
-
-  // ======================== SPAR (Ekte Uke 47 sider) ========================
-  {
-    chain: 'SPAR',
-    flyerId: 'spar-kundeavis-2026',
-    pageNumber: 1,
-    totalPages: 21,
-    imageFileName: 'page-1.webp',
-    itemsOnPage: [
-      {
-        rawId: 'spar-p1-druer',
-        productName: 'Cevita Druer stenfrie røde og Autumn Crisp 500g 2 FOR 50,-',
-        offerPrice: 25.0,
-        regularPrice: 39.9,
-        unitDescription: '500g',
-        unitPrice: 50.0,
-        tags: ['druer', 'autumn crisp', 'cevita', 'frukt']
-      },
-      {
-        rawId: 'spar-p1-brus',
-        productName: 'Coca-Cola / Fanta / Sprite 20-pk (20x0,33L)',
-        offerPrice: 119.0,
-        regularPrice: 198.0,
-        unitDescription: '20 pk',
-        unitPrice: 18.03,
-        tags: ['coca-cola', 'fanta', 'sprite', 'brus', 'drikke']
-      },
-      {
-        rawId: 'spar-p1-norvegia-ctrl',
-        productName: 'Norvegia 2-pk TINE ca 1kg',
-        offerPrice: 109.0,
-        regularPrice: 159.0,
-        unitDescription: 'pr kg',
-        allergens: ['melk'],
-        tags: ['ost', 'norvegia']
-      }
-    ]
-  },
-  {
-    chain: 'SPAR',
-    flyerId: 'spar-kundeavis-2026',
-    pageNumber: 2,
-    totalPages: 21,
-    imageFileName: 'page-2.webp',
-    itemsOnPage: [
-      {
-        rawId: 'spar-p2-brokkoli',
-        productName: 'Norsk Fersk Brokkoli Gartner / Blomkål / Pak Choy 2 FOR 30,-',
-        offerPrice: 15.0,
-        regularPrice: 24.9,
-        unitDescription: '1 stk',
-        unitPrice: 30.0,
-        tags: ['brokkoli', 'norsk brokkoli', 'blomkål', 'pak choy', 'gartner', 'grønnsaker']
-      },
-      {
-        rawId: 'spar-p2-delikat-gulrot',
-        productName: 'Delikat Gulrot i pose Gartner 2 FOR 30,-',
-        offerPrice: 15.0,
-        regularPrice: 24.9,
-        unitDescription: '1 pose',
-        tags: ['gulrot', 'gartner', 'grønnsaker']
-      },
-      {
-        rawId: 'spar-p2-avokado-mango',
-        productName: 'Mango / Modnet Avokado / Tomatmiks 250g 2 FOR 50,-',
-        offerPrice: 25.0,
-        regularPrice: 34.9,
-        unitDescription: '2 pk/stk',
-        tags: ['avokado', 'mango', 'tomater', 'tomatmiks', 'grønnsaker', 'frukt']
-      },
-      {
-        rawId: 'spar-p2-persimon-kiwi',
-        productName: 'Persimon / Zespri Kiwi grønn og gul 3 FOR 30,-',
-        offerPrice: 10.0,
-        regularPrice: 18.9,
-        unitDescription: '1 stk',
-        tags: ['persimon', 'kiwi frukt', 'zespri', 'frukt']
-      },
-      {
-        rawId: 'spar-p2-lok',
-        productName: 'Norsk Løk 2-pk Gartner (rød/gul) 2 FOR 30,-',
-        offerPrice: 15.0,
-        regularPrice: 24.9,
-        unitDescription: '2 pk',
-        tags: ['løk', 'rødløk', 'gul løk', 'gartner', 'grønnsaker']
-      },
-      {
-        rawId: 'spar-p2-salater',
-        productName: 'Grønn & Frisk Salater 65g (Babyspinat, Ruccula, Feldsalat) 2 FOR 30,-',
-        offerPrice: 15.0,
-        regularPrice: 24.9,
-        unitDescription: '65g',
-        unitPrice: 230.77,
-        tags: ['babyspinat', 'spinat', 'ruccula', 'feldsalat', 'salat']
-      }
-    ]
-  },
-  {
-    chain: 'SPAR',
-    flyerId: 'spar-kundeavis-2026',
-    pageNumber: 3,
-    totalPages: 21,
-    imageFileName: 'page-3.webp',
-    itemsOnPage: [
-      {
-        rawId: 'spar-p3-surkal',
-        productName: 'Nora Surkål 450g 2 FOR 30,-',
-        offerPrice: 15.0,
-        regularPrice: 22.9,
-        unitDescription: '450g',
-        unitPrice: 33.33,
-        tags: ['surkål', 'kål', 'nora', 'grønnsaker']
-      },
-      {
-        rawId: 'spar-p3-lovbiff-ctrl',
-        productName: 'Grilstad Løvbiff 6-pk 600g',
-        offerPrice: 119.0,
-        regularPrice: 149.0,
-        unitDescription: '600g',
-        allergens: ['storfekjøtt', 'kjøtt'],
-        tags: ['løvbiff', 'kjøtt']
-      }
-    ]
-  },
-
-  // ======================== JOKER (Ekte Uke 47 sider) ========================
-  {
-    chain: 'JOKER',
-    flyerId: 'joker-kundeavis-2026',
-    pageNumber: 1,
-    totalPages: 27,
-    imageFileName: 'page-1.webp',
-    itemsOnPage: [
-      {
-        rawId: 'joker-p1-jasminris',
-        productName: 'Toro Jasminris Boil-in-bag / Hurtigris (-50%)',
-        offerPrice: 19.95,
-        regularPrice: 39.9,
-        unitDescription: 'pk',
-        tags: ['jasminris', 'ris', 'toro', 'karbohydrat', 'tørrvarer']
-      },
-      {
-        rawId: 'joker-p1-supper',
-        productName: 'Toro Tomatsuppe / Blomkålsuppe / Ertesuppe (-50%)',
-        offerPrice: 12.45,
-        regularPrice: 24.9,
-        unitDescription: 'pose',
-        tags: ['tomatsuppe', 'ertesuppe', 'toro', 'suppe', 'tørrvarer']
-      },
-      {
-        rawId: 'joker-p1-ost-ctrl',
-        productName: 'Fløtemysost / Gudbrandsdalsost TINE 1kg',
-        offerPrice: 79.9,
-        regularPrice: 129.9,
-        unitDescription: '1 kg',
-        allergens: ['melk'],
-        tags: ['brunost', 'meieri']
-      },
-      {
-        rawId: 'joker-p1-polser-ctrl',
-        productName: 'Grillpølser / Ostegrill Gilde 600g',
-        offerPrice: 49.9,
-        regularPrice: 74.9,
-        unitDescription: '600g',
-        allergens: ['svinekjøtt', 'kjøtt'],
-        tags: ['grillpølser', 'kjøtt']
-      }
-    ]
-  },
-  {
-    chain: 'JOKER',
-    flyerId: 'joker-kundeavis-2026',
-    pageNumber: 2,
-    totalPages: 27,
-    imageFileName: 'page-2.webp',
-    itemsOnPage: [
-      {
-        rawId: 'joker-p2-battery-gatorade',
-        productName: 'Battery / Gatorade 0,5L 2 FOR 30,- + pant',
-        offerPrice: 15.0,
-        regularPrice: 24.9,
-        unitDescription: '0,5L',
-        unitPrice: 30.0,
-        tags: ['battery', 'gatorade', 'energidrikk', 'drikke']
-      },
-      {
-        rawId: 'joker-p2-smash-ctrl',
-        productName: 'Smash! Nidar 200g',
-        offerPrice: 39.9,
-        regularPrice: 59.9,
-        unitDescription: '200g',
-        allergens: ['melk'],
-        tags: ['smash', 'sjokolade']
-      },
-      {
-        rawId: 'joker-p2-japp-peanut-ctrl',
-        productName: 'Japp Peanøtt Freia 60g',
-        offerPrice: 10.0,
-        regularPrice: 22.9,
-        unitDescription: '60g',
-        allergens: ['peanøtt', 'peanut', 'melk'],
-        tags: ['japp', 'sjokolade']
-      }
-    ]
-  },
-  {
-    chain: 'JOKER',
-    flyerId: 'joker-kundeavis-2026',
-    pageNumber: 3,
-    totalPages: 27,
-    imageFileName: 'page-3.webp',
-    itemsOnPage: [
-      {
-        rawId: 'joker-p3-poteter',
-        productName: 'Norske Poteter løsvekt Ukens Beste',
-        offerPrice: 14.9,
-        regularPrice: 24.9,
-        unitDescription: 'pr kg',
-        unitPrice: 14.9,
-        tags: ['potet', 'poteter', 'norske poteter', 'karbohydrat', 'tørrvarer']
-      },
-      {
-        rawId: 'joker-p3-tomater',
-        productName: 'Små Tomater Season 500g',
-        offerPrice: 39.9,
-        regularPrice: 49.9,
-        unitDescription: '500g',
-        unitPrice: 79.8,
-        tags: ['tomater', 'små tomater', 'grønnsaker']
-      },
-      {
-        rawId: 'joker-p3-isbergsalat',
-        productName: 'Isbergsalat Season',
-        offerPrice: 19.9,
-        regularPrice: 29.9,
-        unitDescription: 'pr stk',
-        tags: ['isbergsalat', 'salat', 'grønnsaker']
-      },
-      {
-        rawId: 'joker-p3-mango-avokado',
-        productName: 'Moden Mango og Avokado 2-pk',
-        offerPrice: 29.9,
-        regularPrice: 42.9,
-        unitDescription: '2 pk',
-        tags: ['mango', 'avokado', 'frukt']
-      },
-      {
-        rawId: 'joker-p3-ambrosia',
-        productName: 'Ambrosia Friske & Søte Epler Cevita 6-pk',
-        offerPrice: 39.9,
-        regularPrice: 54.9,
-        unitDescription: '6 pk',
-        tags: ['ambrosia epler', 'epler', 'frukt']
-      }
-    ]
-  }
-];
-
-/**
- * Genererer fallback `FlyerPageAsset[]` for angitte kjeder.
- */
-export function buildFlyerPageAssets(
-  chains: StoreChain[] = ['KIWI', 'REMA_1000', 'MENY', 'COOP_EXTRA', 'SPAR', 'JOKER'],
-  referenceDate: Date = new Date()
-): FlyerPageAsset[] {
-  const { validFrom, validUntil } = getCurrentWeekDateRange(referenceDate);
-
-  const selectedTemplates = FLYER_PAGES_SIM_TEMPLATES.filter((tpl) => chains.includes(tpl.chain));
-
-  return selectedTemplates.map((tpl) => ({
-    chain: tpl.chain,
-    flyerId: tpl.flyerId,
-    pageNumber: tpl.pageNumber,
-    totalPages: tpl.totalPages,
-    imageUrlOrBase64: `https://static.mattilbud.no/flyers/${tpl.chain.toLowerCase()}/${validFrom}/${tpl.imageFileName}`,
-    mimeType: 'image/webp',
-    validFrom,
-    validUntil
-  }));
-}
-
-/**
- * Laster ned eller forbereder kundeavis-sider fra mattilbud.no for de gitte kjedene.
- * Sjekker først om det finnes fysisk nedlastede sider i `data/flyers/<kjede>/`.
- * Hvis filene finnes, returneres disse som fullverdige FlyerPageAsset med Base64 WebP!
+ * Henter fysisk nedlastede kundeavis-sider for gitte kjeder.
+ * Returnerer KUN faktiske nedlastede sider fra disk — aldri gamle eller syntetiske maler.
  */
 export async function downloadMattilbudFlyerPages(
   chains: StoreChain[] = ['KIWI', 'REMA_1000', 'MENY', 'COOP_EXTRA', 'SPAR', 'JOKER'],
-  referenceDate: Date = new Date()
+  _referenceDate: Date = new Date()
 ): Promise<FlyerPageAsset[]> {
-  // 1. Sjekk om det finnes fysisk nedlastede WebP-sider i data/flyers
   const downloadedAssets = loadDownloadedFlyerPages();
   const matchedAssets = downloadedAssets.filter((a) => chains.includes(a.chain));
 
-  if (matchedAssets.length > 0) {
-    const foundChains = new Set(matchedAssets.map((a) => a.chain));
-    const missingChains = chains.filter((c) => !foundChains.has(c) && c !== 'ODA');
+  const foundChains = new Set(matchedAssets.map((a) => a.chain));
+  const missingChains = chains.filter((c) => !foundChains.has(c) && c !== 'ODA');
 
-    if (missingChains.length > 0) {
-      const fallbackAssets = buildFlyerPageAssets(missingChains, referenceDate);
-      return [...matchedAssets, ...fallbackAssets];
-    }
-
-    return matchedAssets;
+  if (matchedAssets.length === 0) {
+    console.warn(
+      '[FlyerScanner] ⚠️ Fant ingen nedlastede kundeavis-sider på disk. Kjør `node scripts/download-flyers.mjs` først.'
+    );
+    return [];
   }
 
-  // Fallback til virtuelle templates hvis ingen filer er lastet ned ennå
-  return buildFlyerPageAssets(chains, referenceDate);
+  if (missingChains.length > 0) {
+    console.warn(
+      `[FlyerScanner] ⚠️ Mangler nedlastede kundeavis-sider for: ${missingChains.join(', ')}. Hopper over uten fallback.`
+    );
+  }
+
+  return matchedAssets;
 }
 
 /**
- * Hjelper for å rense og normalisere en rå vare kandidat til `NormalizedOffer`
+ * Hjelper for å rense og normalisere en rå vare-kandidat til `NormalizedOffer`
  */
 function normalizeCandidate(
   cand: RawPageItemCandidate,
@@ -1595,10 +589,250 @@ function normalizeCandidate(
   return { isSafe: true, offer };
 }
 
+export type GeminiBatchStatus = 'OK' | 'RATE_LIMITED' | 'QUOTA_EXHAUSTED' | 'ERROR';
+
+export interface GeminiBatchScanOutcome {
+  status: GeminiBatchStatus;
+  pages: Map<number, RawPageItemCandidate[]>;
+}
+
+function getEffectiveBatchSize(override?: number): number {
+  const envRaw = process.env.GEMINI_SCAN_BATCH_SIZE ? parseInt(process.env.GEMINI_SCAN_BATCH_SIZE, 10) : NaN;
+  const raw = typeof override === 'number' && !Number.isNaN(override)
+    ? override
+    : !Number.isNaN(envRaw)
+    ? envRaw
+    : DEFAULT_GEMINI_BATCH_SIZE;
+  return Math.max(1, Math.min(10, raw));
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isDailyQuotaExhaustedText(errorText: string): boolean {
+  if (/PerDay|GenerateRequestsPerDay|limit:\s*0/i.test(errorText)) {
+    return true;
+  }
+  return /RESOURCE_EXHAUSTED/i.test(errorText) && /day/i.test(errorText);
+}
+
 /**
- * Skanner én enkelt kundeavis-side med Gemini Vision (eller deterministisk simulator hvis GEMINI_API_KEY mangler).
- * Sjekker alltid <kjede>/offers.json først slik at manuelle brukerendringer umiddelbart overstyrer/brukes!
- * Ved ny Gemini Vision-skanning: 1 side av gangen med 4,5s pause og 22s auto-retry ved 429.
+ * Sender en hel batch av kundeavis-sider (standard 6 sider fra samme kjede) i ett enkelt
+ * Gemini Vision-kall, lagrer hver skannede side til offers.json, og håndterer 429/kvoter ryddig.
+ */
+export async function scanFlyerBatchWithGemini(
+  batchPages: FlyerPageAsset[],
+  apiKey: string,
+  options?: {
+    weekKey?: string;
+    skipInitialDelay?: boolean;
+  }
+): Promise<GeminiBatchScanOutcome> {
+  if (batchPages.length === 0) {
+    return { status: 'OK', pages: new Map() };
+  }
+
+  const chain = batchPages[0].chain;
+  const pageListLabel = batchPages.map((p) => p.pageNumber).join(', ');
+  const weekKey = options?.weekKey || resolveActiveWeekKey(batchPages[0].localFilePath);
+
+  const parts: Array<{ text?: string; inline_data?: { mime_type: string; data: string } }> = [];
+  for (const page of batchPages) {
+    parts.push({
+      text: `=== SIDE ${page.pageNumber} av ${page.totalPages} (${page.chain}) ===`
+    });
+    const isBase64 = page.imageUrlOrBase64.startsWith('data:') || !page.imageUrlOrBase64.startsWith('http');
+    if (isBase64) {
+      parts.push({
+        inline_data: {
+          mime_type: page.mimeType,
+          data: page.imageUrlOrBase64.replace(/^data:image\/\w+;base64,/, '')
+        }
+      });
+    } else {
+      parts.push({
+        text: `Kundeavis-bilde URL: ${page.imageUrlOrBase64}`
+      });
+    }
+  }
+
+  parts.push({
+    text: `Ekstraher alle tilbud fra ${chain} for følgende eksakte sidetall: [${pageListLabel}]. Returner ett objekt i "pages" per sidetall (med tom offers-liste hvis en side ikke har mattilbud).`
+  });
+
+  const requestBody = {
+    contents: [
+      {
+        role: 'user',
+        parts
+      }
+    ],
+    systemInstruction: {
+      parts: [{ text: GEMINI_FLYER_BATCH_SYSTEM_PROMPT }]
+    },
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: GEMINI_BATCH_RESPONSE_SCHEMA,
+      temperature: 0.1,
+      maxOutputTokens: 16384
+    }
+  };
+
+  const maxRateRetries = 2;
+  let rateAttempt = 0;
+  let errorAttempt = 0;
+
+  while (true) {
+    if (rateAttempt === 0 && errorAttempt === 0) {
+      if (!options?.skipInitialDelay) {
+        await sleep(5000);
+      }
+    }
+
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody)
+        }
+      );
+
+      if (res.status === 429) {
+        const errorText = await res.text().catch(() => '');
+        if (isDailyQuotaExhaustedText(errorText)) {
+          console.warn(
+            `[Gemini Vision] ⛔ Dagskvote oppbrukt (429 RESOURCE_EXHAUSTED) ved batch ${chain} side [${pageListLabel}]. Stopper umiddelbart uten nye retries.`
+          );
+          return { status: 'QUOTA_EXHAUSTED', pages: new Map() };
+        }
+
+        rateAttempt++;
+        if (rateAttempt <= maxRateRetries) {
+          const retryAfterHeader = res.headers.get('retry-after');
+          const parsedRetrySec = retryAfterHeader ? parseInt(retryAfterHeader, 10) : NaN;
+          const waitMs = !Number.isNaN(parsedRetrySec)
+            ? Math.max(15000, Math.min(60000, parsedRetrySec * 1000))
+            : rateAttempt === 1
+            ? 25000
+            : 45000;
+          console.warn(
+            `[Gemini Vision] ⚠️ 429 Rate limit for ${chain} side [${pageListLabel}]. Venter ${Math.round(waitMs / 1000)}s før forsøk ${rateAttempt + 1}/${maxRateRetries + 1}...`
+          );
+          await sleep(waitMs);
+          continue;
+        }
+
+        console.warn(
+          `[Gemini Vision] ⚠️ 429 Rate limit vedvarer for ${chain} side [${pageListLabel}] etter ${maxRateRetries} retries.`
+        );
+        return { status: 'RATE_LIMITED', pages: new Map() };
+      }
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        if (res.status >= 500 && errorAttempt < 1) {
+          errorAttempt++;
+          console.warn(
+            `[Gemini Vision] Midlertidig serverfeil ${res.status} for ${chain} side [${pageListLabel}], prøver igjen om 5s...`
+          );
+          await sleep(5000);
+          continue;
+        }
+        console.warn(
+          `[Gemini Vision] HTTP ${res.status} for ${chain} side [${pageListLabel}]: ${errBody.slice(0, 200)}`
+        );
+        return { status: 'ERROR', pages: new Map() };
+      }
+
+      const json = await res.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        if (errorAttempt < 1) {
+          errorAttempt++;
+          await sleep(5000);
+          continue;
+        }
+        console.warn(`[Gemini Vision] Tomt JSON-svar for ${chain} side [${pageListLabel}].`);
+        return { status: 'ERROR', pages: new Map() };
+      }
+
+      const parsed = JSON.parse(rawText) as {
+        pages?: Array<{
+          pageNumber: number;
+          offers: Array<{
+            productName: string;
+            offerPrice: number;
+            regularPrice?: number;
+            unitDescription?: string;
+            unitPrice?: number;
+            detectedTags?: string[];
+            detectedIngredientsOrAllergens?: string[];
+          }>;
+        }>;
+      };
+
+      if (!Array.isArray(parsed?.pages)) {
+        if (errorAttempt < 1) {
+          errorAttempt++;
+          await sleep(5000);
+          continue;
+        }
+        console.warn(`[Gemini Vision] Ugyldig batch-format for ${chain} side [${pageListLabel}].`);
+        return { status: 'ERROR', pages: new Map() };
+      }
+
+      const rawMap = new Map<number, RawPageItemCandidate[]>();
+      for (const p of parsed.pages) {
+        if (typeof p?.pageNumber === 'number' && Array.isArray(p.offers)) {
+          rawMap.set(
+            p.pageNumber,
+            p.offers.map((item, idx) => ({
+              rawId: `gemini-p${p.pageNumber}-${idx + 1}`,
+              productName: item.productName,
+              offerPrice: item.offerPrice,
+              regularPrice: item.regularPrice,
+              unitDescription: item.unitDescription,
+              unitPrice: item.unitPrice,
+              tags: item.detectedTags,
+              allergens: item.detectedIngredientsOrAllergens
+            }))
+          );
+        }
+      }
+
+      const savedPages = new Map<number, RawPageItemCandidate[]>();
+      for (const page of batchPages) {
+        const candidates = rawMap.get(page.pageNumber) ?? [];
+        saveOffersToStoreJson(page.chain, page.pageNumber, candidates, {
+          localFilePath: page.localFilePath,
+          weekKey
+        });
+        savedPages.set(page.pageNumber, candidates);
+      }
+
+      return { status: 'OK', pages: savedPages };
+    } catch (err) {
+      if (errorAttempt < 1) {
+        errorAttempt++;
+        console.warn(
+          `[Gemini Vision] Nettverk/parse-feil for ${chain} side [${pageListLabel}], prøver igjen om 5s:`,
+          err
+        );
+        await sleep(5000);
+        continue;
+      }
+      console.warn(`[Gemini Vision] Feil ved batch ${chain} side [${pageListLabel}]:`, err);
+      return { status: 'ERROR', pages: new Map() };
+    }
+  }
+}
+
+/**
+ * Skanner én enkelt kundeavis-side (leser fra offers.json først, og bruker Gemini batch-kall ved behov).
+ * Bruker aldri gamle maler hvis siden ikke er skannet.
  */
 export async function scanSingleFlyerPageWithVision(
   page: FlyerPageAsset,
@@ -1613,148 +847,37 @@ export async function scanSingleFlyerPageWithVision(
   const isDeterministic = options?.forceDeterministic || !apiKey;
   const shouldForceRescan = !!(options?.forceRescan || options?.forceGeminiScan);
 
-  // 1. Sjekk ALLTID om det finnes ferdig analyserte/redigerte tilbud i offers.json for denne butikken
   const diskCandidates = loadOffersFromStoreJson(page);
   const alreadyInOffersJson = diskCandidates !== null;
 
-  const template = FLYER_PAGES_SIM_TEMPLATES.find(
-    (tpl) => tpl.chain === page.chain && tpl.pageNumber === page.pageNumber
-  );
+  let rawCandidates: RawPageItemCandidate[] = diskCandidates ?? [];
+  let wasScanned = alreadyInOffersJson;
 
-  let rawCandidates: RawPageItemCandidate[] = diskCandidates ?? template?.itemsOnPage ?? [];
-
-  // Hvis siden IKKE finnes i offers.json fra før (eller forceRescan er satt), og vi har API-nøkkel + bilde:
-  // Skann 1 side av gangen med tålmodig pacing (4,5 sek pause) og auto-retry (22 sek) ved 429.
   if (!isDeterministic && apiKey && page.imageUrlOrBase64 && (!alreadyInOffersJson || shouldForceRescan)) {
-    const maxRetries = 2;
-    let attempt = 0;
-    let geminiSuccess = false;
-
-    while (attempt <= maxRetries && !geminiSuccess) {
-      if (attempt > 0) {
-        console.warn(
-          `[Gemini Vision] ⚠️ 429 Too Many Requests for ${page.chain} side ${page.pageNumber}. Venter 22 sekunder før forsøk ${attempt + 1}/${maxRetries + 1}...`
-        );
-        await new Promise((r) => setTimeout(r, 22000));
-      } else {
-        // Tålmodig pacing: 4,5 sekunder pause mellom hvert kall for å holde oss trygt under 15 RPM
-        await new Promise((r) => setTimeout(r, 4500));
-      }
-
-      attempt++;
-
-      try {
-        const isBase64 = page.imageUrlOrBase64.startsWith('data:') || !page.imageUrlOrBase64.startsWith('http');
-        const imagePart = isBase64
-          ? {
-              inline_data: {
-                mime_type: page.mimeType,
-                data: page.imageUrlOrBase64.replace(/^data:image\/\w+;base64,/, '')
-              }
-            }
-          : {
-              text: `Kundeavis-bilde URL: ${page.imageUrlOrBase64}`
-            };
-
-        const requestBody = {
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                imagePart,
-                {
-                  text: `Analyser denne kundeavis-siden for ${page.chain} (Side ${page.pageNumber} av ${page.totalPages}). Ekstraher alle tilbud.`
-                }
-              ]
-            }
-          ],
-          systemInstruction: {
-            parts: [{ text: GEMINI_FLYER_PAGE_SYSTEM_PROMPT }]
-          },
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: GEMINI_PAGE_RESPONSE_SCHEMA,
-            temperature: 0.1
-          }
-        };
-
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(requestBody)
-          }
-        );
-
-        if (res.status === 429) {
-          if (attempt <= maxRetries) {
-            continue; // Prøv på nytt etter 22 sek pause
-          } else {
-            console.warn(
-              `[Gemini Vision] 429 Too Many Requests vedvarer for ${page.chain} side ${page.pageNumber} etter ${maxRetries} gjentakelser. Bruker verifisert mal.`
-            );
-            break;
-          }
-        }
-
-        if (res.ok) {
-          const json = await res.json();
-          const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawText) {
-            const parsed = JSON.parse(rawText) as {
-              offers: Array<{
-                productName: string;
-                offerPrice: number;
-                regularPrice?: number;
-                unitDescription?: string;
-                unitPrice?: number;
-                detectedTags?: string[];
-                detectedIngredientsOrAllergens?: string[];
-              }>;
-            };
-            if (Array.isArray(parsed.offers)) {
-              rawCandidates = parsed.offers.map((item, idx) => ({
-                rawId: `gemini-p${page.pageNumber}-${idx + 1}`,
-                productName: item.productName,
-                offerPrice: item.offerPrice,
-                regularPrice: item.regularPrice,
-                unitDescription: item.unitDescription,
-                unitPrice: item.unitPrice,
-                tags: item.detectedTags,
-                allergens: item.detectedIngredientsOrAllergens
-              }));
-
-              // Lagre automatisk de nyoppdagede Gemini Vision-funnene (inkl. tom liste for sider uten tilbud) til butikkens offers.json
-              saveOffersToStoreJson(page.chain, page.pageNumber, rawCandidates, {
-                localFilePath: page.localFilePath
-              });
-
-              geminiSuccess = true;
-              break;
-            }
-          }
-        } else {
-          console.warn(
-            `[Gemini Vision] Returnerte status ${res.status} for ${page.chain} side ${page.pageNumber}, faller tilbake.`
-          );
-          break;
-        }
-      } catch (err) {
-        console.warn(
-          `[Gemini Vision] Nettverkskall feilet for ${page.chain} side ${page.pageNumber}:`,
-          err
-        );
-        break;
-      }
+    const batchOutcome = await scanFlyerBatchWithGemini([page], apiKey, {
+      skipInitialDelay: true
+    });
+    if (batchOutcome.status === 'OK') {
+      rawCandidates = batchOutcome.pages.get(page.pageNumber) ?? [];
+      wasScanned = true;
+    } else if (!alreadyInOffersJson) {
+      rawCandidates = [];
+      wasScanned = false;
     }
   }
 
-  // Filtrer og normaliser kandidatene for denne siden
+  return buildPageScanResult(page, rawCandidates, wasScanned, Boolean(apiKey));
+}
+
+function buildPageScanResult(
+  page: FlyerPageAsset,
+  rawCandidates: RawPageItemCandidate[],
+  wasScanned: boolean,
+  hasApiKey: boolean
+): FlyerPageScanResult {
   const acceptedOffers: NormalizedOffer[] = [];
   let rejectedCount = 0;
 
-  // Beregn public nettleser-URL til den faktiske nedlastede kundeavis-siden
   const folder = mapStoreChainToFolder(page.chain);
   const weekKey = resolveActiveWeekKey(page.localFilePath);
   const imageFileName = page.localFilePath
@@ -1766,7 +889,7 @@ export async function scanSingleFlyerPageWithVision(
     const result = normalizeCandidate(
       cand,
       page.chain,
-      apiKey ? 'MATTILBUD_OCR' : 'MATTILBUD_SCRAPER',
+      hasApiKey ? 'MATTILBUD_OCR' : 'MATTILBUD_SCRAPER',
       page.validFrom,
       page.validUntil,
       {
@@ -1789,14 +912,17 @@ export async function scanSingleFlyerPageWithVision(
     rawDetectedCount: rawCandidates.length,
     rejectedAllergenOrNonVeganCount: rejectedCount,
     acceptedOffers,
-    scannedAt: new Date().toISOString()
+    scannedAt: new Date().toISOString(),
+    wasScanned
   };
 }
 
 /**
- * Går gjennom hver eneste kundeavis-side sekvensielt eller i batcher,
- * viser hver side til AI Vision (eller simuleringen), og returnerer detaljerte `FlyerPageScanResult[]`
- * samt et samlet, verifisert `WeeklyOffersDataset`.
+ * Går gjennom kundeavis-sidene:
+ * 1. Bruker ferdig skannede/kuraterte sider i `offers.json` (0 Gemini-kall).
+ * 2. Sender uskannede sider i multi-side batcher (standard 6 sider per Gemini-kall) per kjede.
+ * 3. Stopper ryddig ved utløpt dagskvote eller gjentatt 429-kvotefeil uten å henge, og returnerer
+ *    nøyaktige dekningstall i `scanMeta`.
  */
 export async function scanFlyerPagesWithAiVision(
   pages: FlyerPageAsset[],
@@ -1806,6 +932,7 @@ export async function scanFlyerPagesWithAiVision(
     forceGeminiScan?: boolean;
     forceRescan?: boolean;
     bypassCache?: boolean;
+    batchSize?: number;
     onPageProgress?: (result: FlyerPageScanResult, index: number, total: number) => void;
   }
 ): Promise<{
@@ -1813,26 +940,128 @@ export async function scanFlyerPagesWithAiVision(
   dataset: WeeklyOffersDataset;
   totalRawDetected: number;
   totalRejected: number;
+  scannedPagesCount: number;
+  unscannedPagesCount: number;
+  geminiBatchCallsMade: number;
+  stoppedDueToQuota: boolean;
 }> {
   if (options?.bypassCache) {
     clearStoreOffersCache();
+  }
+
+  const apiKey = options?.apiKey || process.env.GEMINI_API_KEY;
+  const isDeterministic = options?.forceDeterministic || !apiKey;
+  const shouldForceRescan = !!(options?.forceRescan || options?.forceGeminiScan);
+  const batchSize = getEffectiveBatchSize(options?.batchSize);
+  const activeWeekMeta = resolveActiveWeekMetadata();
+
+  // Hold styr på rå funn og skannestatus per side-nøkkel (chain:pageNumber)
+  const resolvedPageData = new Map<
+    string,
+    { rawCandidates: RawPageItemCandidate[]; wasScanned: boolean }
+  >();
+  const unscannedByChain = new Map<StoreChain, FlyerPageAsset[]>();
+
+  for (const page of pages) {
+    const key = `${page.chain}:${page.pageNumber}`;
+    const diskCandidates = loadOffersFromStoreJson(page);
+    if (diskCandidates !== null && !shouldForceRescan) {
+      resolvedPageData.set(key, { rawCandidates: diskCandidates, wasScanned: true });
+    } else {
+      resolvedPageData.set(key, { rawCandidates: [], wasScanned: false });
+      const list = unscannedByChain.get(page.chain) ?? [];
+      list.push(page);
+      unscannedByChain.set(page.chain, list);
+    }
+  }
+
+  let geminiBatchCallsMade = 0;
+  let consecutiveQuotaErrors = 0;
+  let stoppedDueToQuota = false;
+
+  if (!isDeterministic && apiKey && unscannedByChain.size > 0) {
+    const batches: FlyerPageAsset[][] = [];
+    for (const chainPages of unscannedByChain.values()) {
+      const sorted = [...chainPages].sort((a, b) => a.pageNumber - b.pageNumber);
+      for (let i = 0; i < sorted.length; i += batchSize) {
+        batches.push(sorted.slice(i, i + batchSize));
+      }
+    }
+
+    console.log(
+      `[Gemini Vision] Skanner ${batches.reduce((acc, b) => acc + b.length, 0)} uskannede sider i ${batches.length} batch-kall (inntil ${batchSize} sider per kall)...`
+    );
+
+    for (let bIdx = 0; bIdx < batches.length; bIdx++) {
+      const batch = batches[bIdx];
+      geminiBatchCallsMade++;
+
+      const outcome = await scanFlyerBatchWithGemini(batch, apiKey, {
+        weekKey: activeWeekMeta.weekKey,
+        skipInitialDelay: geminiBatchCallsMade === 1
+      });
+
+      if (outcome.status === 'OK') {
+        consecutiveQuotaErrors = 0;
+        for (const page of batch) {
+          const key = `${page.chain}:${page.pageNumber}`;
+          resolvedPageData.set(key, {
+            rawCandidates: outcome.pages.get(page.pageNumber) ?? [],
+            wasScanned: true
+          });
+        }
+      } else if (outcome.status === 'QUOTA_EXHAUSTED') {
+        stoppedDueToQuota = true;
+        console.warn(
+          `[Gemini Vision] ⛔ Dagskvote oppbrukt etter ${geminiBatchCallsMade} batch-kall. Stopper ryddig og beholder ferdigskannede sider.`
+        );
+        break;
+      } else if (outcome.status === 'RATE_LIMITED') {
+        consecutiveQuotaErrors++;
+        if (consecutiveQuotaErrors >= 2) {
+          stoppedDueToQuota = true;
+          console.warn(
+            `[Gemini Vision] ⛔ Gjentatt 429-kvotefeil (${consecutiveQuotaErrors} på rad etter ${geminiBatchCallsMade} batch-kall) — stopper ryddig.`
+          );
+          break;
+        }
+      } else {
+        // Enkeltstående nettverks-/parse-feil på én batch nullstiller 429-teller og lar neste batch kjøre
+        consecutiveQuotaErrors = 0;
+      }
+    }
+  } else if (unscannedByChain.size > 0 && isDeterministic) {
+    const missingTotal = Array.from(unscannedByChain.values()).reduce((sum, arr) => sum + arr.length, 0);
+    console.warn(
+      `[FlyerScanner] ⚠️ ${missingTotal} sider mangler i offers.json og GEMINI_API_KEY er ikke aktiv — markeres som uskannet.`
+    );
   }
 
   const pageResults: FlyerPageScanResult[] = [];
   const mergedOffersMap = new Map<string, NormalizedOffer>();
   let totalRawDetected = 0;
   let totalRejected = 0;
+  let scannedPagesCount = 0;
 
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
-    const scanResult = await scanSingleFlyerPageWithVision(page, options);
-    pageResults.push(scanResult);
+    const key = `${page.chain}:${page.pageNumber}`;
+    const resolved = resolvedPageData.get(key) ?? { rawCandidates: [], wasScanned: false };
+    const scanResult = buildPageScanResult(
+      page,
+      resolved.rawCandidates,
+      resolved.wasScanned,
+      Boolean(apiKey)
+    );
 
+    pageResults.push(scanResult);
     totalRawDetected += scanResult.rawDetectedCount;
     totalRejected += scanResult.rejectedAllergenOrNonVeganCount;
+    if (scanResult.wasScanned) {
+      scannedPagesCount++;
+    }
 
     for (const offer of scanResult.acceptedOffers) {
-      // Dedupliser per kjede og produktnavn
       const dedupeKey = `${offer.chain}:${offer.productName.toLowerCase().trim()}`;
       if (!mergedOffersMap.has(dedupeKey)) {
         mergedOffersMap.set(dedupeKey, offer);
@@ -1844,14 +1073,34 @@ export async function scanFlyerPagesWithAiVision(
     }
   }
 
-  const { weekNumber, year } = getCurrentWeekDateRange();
+  const totalFlyerPages = pages.length;
+  const unscannedPagesCount = totalFlyerPages - scannedPagesCount;
   const allOffers = Array.from(mergedOffersMap.values());
+  const nowIso = new Date().toISOString();
+
+  const scanMeta: OfferScanStatusMeta = {
+    weekKey: activeWeekMeta.weekKey,
+    validFrom: activeWeekMeta.validFrom,
+    validUntil: activeWeekMeta.validUntil,
+    lastScannedAt: nowIso,
+    totalFlyerPages,
+    scannedPagesCount,
+    unscannedPagesCount,
+    geminiBatchCallsMade,
+    stoppedDueToQuota,
+    isComplete: totalFlyerPages > 0 && unscannedPagesCount === 0 && !stoppedDueToQuota,
+    rejectedUnsafeItems: totalRejected
+  };
 
   const dataset: WeeklyOffersDataset = {
-    fetchedAt: new Date().toISOString(),
-    weekNumber,
-    year,
+    fetchedAt: nowIso,
+    weekNumber: activeWeekMeta.weekNumber,
+    year: activeWeekMeta.year,
+    weekKey: activeWeekMeta.weekKey,
+    validFrom: activeWeekMeta.validFrom,
+    validUntil: activeWeekMeta.validUntil,
     totalOffers: allOffers.length,
+    scanMeta,
     offers: allOffers
   };
 
@@ -1859,6 +1108,10 @@ export async function scanFlyerPagesWithAiVision(
     pageResults,
     dataset,
     totalRawDetected,
-    totalRejected
+    totalRejected,
+    scannedPagesCount,
+    unscannedPagesCount,
+    geminiBatchCallsMade,
+    stoppedDueToQuota
   };
 }

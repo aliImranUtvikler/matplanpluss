@@ -69,11 +69,29 @@ export interface NormalizedOffer {
   isVeganSafe: boolean;
 }
 
+export interface OfferScanStatusMeta {
+  weekKey: string;
+  validFrom: string;
+  validUntil: string;
+  lastScannedAt: string;
+  totalFlyerPages: number;
+  scannedPagesCount: number;
+  unscannedPagesCount: number;
+  geminiBatchCallsMade?: number;
+  stoppedDueToQuota?: boolean;
+  isComplete: boolean;
+  rejectedUnsafeItems?: number;
+}
+
 export interface WeeklyOffersDataset {
   fetchedAt: string;
   weekNumber: number;
   year: number;
+  weekKey?: string;
+  validFrom?: string;
+  validUntil?: string;
   totalOffers: number;
+  scanMeta?: OfferScanStatusMeta;
   offers: NormalizedOffer[];
 }
 
@@ -340,6 +358,7 @@ export interface FlyerPageScanResult {
   rejectedAllergenOrNonVeganCount: number;
   acceptedOffers: NormalizedOffer[];
   scannedAt: string;
+  wasScanned?: boolean;
 }
 
 /**
@@ -355,6 +374,10 @@ export interface PipelineExecutionManifest {
   stage1_flyerScanner: {
     chainsScanned: StoreChain[];
     pagesScannedCount: number;
+    totalFlyerPages?: number;
+    unscannedPagesCount?: number;
+    stoppedDueToQuota?: boolean;
+    geminiBatchCallsMade?: number;
     totalOffersExtracted: number;
     rejectedUnsafeItems: number;
     outputPath: string;

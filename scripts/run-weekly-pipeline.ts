@@ -92,10 +92,20 @@ async function main() {
   const { manifest, offersDataset, mealPlanResponse, routeResponse } = result;
 
   console.log('------------------------------------------------------------------------');
-  console.log('📄 STEG 1 RESULTAT: Side-for-Side AI Vision-skanner');
+  console.log('📄 STEG 1 RESULTAT: Multi-Side Batch AI Vision-skanner');
   console.log('------------------------------------------------------------------------');
   console.log(`   - Kjede-dekning: ${manifest.stage1_flyerScanner.chainsScanned.join(', ')}`);
-  console.log(`   - Sider analysert: ${manifest.stage1_flyerScanner.pagesScannedCount} kundeavis-sider`);
+  console.log(
+    `   - Sider lest av KI: ${manifest.stage1_flyerScanner.pagesScannedCount} av ${manifest.stage1_flyerScanner.totalFlyerPages ?? manifest.stage1_flyerScanner.pagesScannedCount} kundeavis-sider`
+  );
+  console.log(`   - Gemini batch-kall brukt: ${manifest.stage1_flyerScanner.geminiBatchCallsMade ?? 0}`);
+  if (manifest.stage1_flyerScanner.stoppedDueToQuota) {
+    console.warn(
+      `   - ⚠️ Stoppet ryddig pga. KI-kvotefeil (${manifest.stage1_flyerScanner.unscannedPagesCount ?? 0} gjenstående sider)`
+    );
+  } else if ((manifest.stage1_flyerScanner.unscannedPagesCount ?? 0) > 0) {
+    console.warn(`   - ⚠️ Uskannede sider: ${manifest.stage1_flyerScanner.unscannedPagesCount}`);
+  }
   console.log(`   - Totalt godkjente tilbud: ${manifest.stage1_flyerScanner.totalOffersExtracted} (100% veganske & peanøttfrie)`);
   console.log(`   - Avviste usikre/ikke-veganske varer: ${manifest.stage1_flyerScanner.rejectedUnsafeItems}`);
 

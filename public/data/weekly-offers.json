@@ -1,8 +1,24 @@
 {
-  "fetchedAt": "2026-12-13T10:55:15.109Z",
+  "fetchedAt": "2026-12-13T11:05:33.444Z",
   "weekNumber": 50,
   "year": 2026,
+  "weekKey": "2026-W50",
+  "validFrom": "2026-12-07",
+  "validUntil": "2026-12-13",
   "totalOffers": 192,
+  "scanMeta": {
+    "weekKey": "2026-W50",
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-13",
+    "lastScannedAt": "2026-12-13T11:05:33.444Z",
+    "totalFlyerPages": 166,
+    "scannedPagesCount": 166,
+    "unscannedPagesCount": 0,
+    "geminiBatchCallsMade": 0,
+    "stoppedDueToQuota": false,
+    "isComplete": true,
+    "rejectedUnsafeItems": 249
+  },
   "offers": [
     {
       "id": "coop_extra-vis-p1-2",

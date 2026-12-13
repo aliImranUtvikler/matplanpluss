@@ -31,33 +31,39 @@ import {
   scoreOfferMatchForIngredient
 } from './offerMatcher';
 import {
-  buildFlyerPageAssets,
   clearStoreOffersCache,
+  DEFAULT_GEMINI_BATCH_SIZE,
   downloadMattilbudFlyerPages,
   type EditableStoreOffersFile,
+  GEMINI_BATCH_RESPONSE_SCHEMA,
+  GEMINI_FLYER_BATCH_SYSTEM_PROMPT,
   GEMINI_FLYER_PAGE_SYSTEM_PROMPT,
   GEMINI_PAGE_RESPONSE_SCHEMA,
   loadDownloadedFlyerPages,
   loadOffersFromStoreJson,
   mapSlugToStoreChain,
   mapStoreChainToFolder,
+  resolveActiveWeekMetadata,
   resolveStoreOffersJsonPath,
   saveOffersToStoreJson,
+  scanFlyerBatchWithGemini,
   scanFlyerPagesWithAiVision,
   scanSingleFlyerPageWithVision
 } from './pdfPageVisionScanner';
 
 export {
-  buildFlyerPageAssets,
   categorizeOffer,
   checkVeganAndPeanutSafety,
   clearStoreOffersCache,
   computeDiscountMetrics,
+  DEFAULT_GEMINI_BATCH_SIZE,
   downloadMattilbudFlyerPages,
   type EditableStoreOffersFile,
   extractNormalizedTags,
   fetchOffersFromKassalapp,
   findMatchingOffersForIngredientName,
+  GEMINI_BATCH_RESPONSE_SCHEMA,
+  GEMINI_FLYER_BATCH_SYSTEM_PROMPT,
   GEMINI_FLYER_PAGE_SYSTEM_PROMPT,
   GEMINI_PAGE_RESPONSE_SCHEMA,
   GEMINI_VISION_FLYER_EXTRACTION_PROMPT,
@@ -72,8 +78,10 @@ export {
   matchOffersToShoppingList,
   parseAndFilterFlyerOffers,
   RAW_WEEKLY_FLYER_CANDIDATES,
+  resolveActiveWeekMetadata,
   resolveStoreOffersJsonPath,
   saveOffersToStoreJson,
+  scanFlyerBatchWithGemini,
   scanFlyerPagesWithAiVision,
   scanSingleFlyerPageWithVision,
   scoreOfferMatchForIngredient
@@ -133,9 +141,7 @@ export async function buildWeeklyOffersDataset(options?: {
   const offers = Array.from(mergedMap.values());
 
   const dataset: WeeklyOffersDataset = {
-    fetchedAt: new Date().toISOString(),
-    weekNumber,
-    year,
+    ...scanResult.dataset,
     totalOffers: offers.length,
     offers
   };

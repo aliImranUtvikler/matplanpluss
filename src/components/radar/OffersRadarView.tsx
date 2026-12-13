@@ -40,7 +40,8 @@ import type {
   RouteOptimizationResponse,
   ShoppingListItem,
   StoreChain,
-  WeeklyMealPlanResponse
+  WeeklyMealPlanResponse,
+  WeeklyOffersDataset
 } from '../../types/contracts';
 import type { GoogleUserProfile } from '../../services/auth/googleSsoService';
 import type { UserDashboardData } from '../../services/db/userDatabaseService';
@@ -53,6 +54,7 @@ interface OffersRadarViewProps {
   dashboard?: UserDashboardData;
   onDashboardUpdated?: (updated: UserDashboardData) => void;
   initialShoppingList?: ShoppingListItem[];
+  initialOffersDataset?: WeeklyOffersDataset | null;
   mealPlan?: WeeklyMealPlanResponse;
   initialScope?: ShoppingScope;
   onOpenMapModal?: () => void;
@@ -87,6 +89,7 @@ export default function OffersRadarView({
   dashboard,
   onDashboardUpdated,
   initialShoppingList,
+  initialOffersDataset,
   mealPlan,
   initialScope = 'ALL',
   onOpenMapModal,
@@ -207,8 +210,13 @@ export default function OffersRadarView({
       .catch(() => {});
   }, [initialShoppingList, mealPlan, dashboard?.customMealPlan]);
 
-  // 2. Last alle ukens tilbud fra kundeavisene
+  // 2. Last alle ukens tilbud fra kundeavisene (gjenbruk initialOffersDataset hvis tilgjengelig)
   useEffect(() => {
+    if (initialOffersDataset?.offers && Array.isArray(initialOffersDataset.offers)) {
+      setAllOffers(initialOffersDataset.offers);
+      return;
+    }
+
     fetch('./data/weekly-offers.json')
       .catch(() => fetch('/matplanpluss/data/weekly-offers.json'))
       .catch(() => fetch('/data/weekly-offers.json'))
@@ -219,7 +227,7 @@ export default function OffersRadarView({
         }
       })
       .catch(() => {});
-  }, []);
+  }, [initialOffersDataset]);
 
   // Berik full ukesliste med live tilbudsmatching når allOffers er lastet
   const fullWeekShoppingList = useMemo(() => {

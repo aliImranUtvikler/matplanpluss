@@ -77,6 +77,11 @@ export interface Stage1Result {
   dataset: WeeklyOffersDataset;
   pageResults: FlyerPageScanResult[];
   chainsScanned: StoreChain[];
+  scannedPagesCount: number;
+  totalFlyerPages: number;
+  unscannedPagesCount: number;
+  stoppedDueToQuota: boolean;
+  geminiBatchCallsMade: number;
   totalOffersExtracted: number;
   rejectedUnsafeItems: number;
   outputPath: string;
@@ -84,10 +89,10 @@ export interface Stage1Result {
 
 /**
  * Kjører Steg 1:
- * - Henter kundeavis-manifest / PDF-sider for kjedene fra mattilbud.no
- * - Viser hver side sekvensielt til Gemini Vision (eller deterministisk simulator)
+ * - Henter fysisk nedlastede kundeavis-sider for kjedene fra disk
+ * - Skanner uskannede sider i multi-side batcher mot Gemini Vision med kvotesikring
  * - Renser, validerer allergensikkerhet (100% vegansk & 100% peanøttfritt)
- * - Skriver `weekly-offers.json` til `data/` og `public/data/`
+ * - Skriver `weekly-offers.json` (og speiler `latest-week.json`) til `data/` og `public/data/`
  */
 export async function runStage1_FlyerPdfVisionScanner(options?: Stage1Options): Promise<Stage1Result> {
   const chains: StoreChain[] = options?.chains ?? [
@@ -102,10 +107,21 @@ export async function runStage1_FlyerPdfVisionScanner(options?: Stage1Options): 
 
   const refDate = options?.referenceDate ?? new Date();
 
-  // 1. Last ned eller generer side-manifest fra mattilbud.no
+  // Speil data/flyers/latest-week.json til public/data/flyers/latest-week.json hvis den finnes
+  try {
+    const latestWeekRoot = path.join(process.cwd(), 'data', 'flyers', 'latest-week.json');
+    const rawLatest = await fs.readFile(latestWeekRoot, 'utf-8');
+    const latestWeekPublic = path.join(process.cwd(), 'public', 'data', 'flyers', 'latest-week.json');
+    await fs.mkdir(path.dirname(latestWeekPublic), { recursive: true });
+    await fs.writeFile(latestWeekPublic, rawLatest, 'utf-8');
+  } catch {
+    // Ignorer hvis latest-week.json ikke finnes ennå
+  }
+
+  // 1. Last inn fysisk nedlastede kundeavis-sider
   const flyerPages: FlyerPageAsset[] = await downloadMattilbudFlyerPages(chains, refDate);
 
-  // 2. Skann hver enkelt side med AI Vision
+  // 2. Skann med AI Vision batch-skanner
   const scanOutput = await scanFlyerPagesWithAiVision(flyerPages, {
     forceDeterministic: options?.forceDeterministic
   });
@@ -117,9 +133,14 @@ export async function runStage1_FlyerPdfVisionScanner(options?: Stage1Options): 
     dataset: scanOutput.dataset,
     pageResults: scanOutput.pageResults,
     chainsScanned: chains,
+    scannedPagesCount: scanOutput.scannedPagesCount,
+    totalFlyerPages: flyerPages.length,
+    unscannedPagesCount: scanOutput.unscannedPagesCount,
+    stoppedDueToQuota: scanOutput.stoppedDueToQuota,
+    geminiBatchCallsMade: scanOutput.geminiBatchCallsMade,
     totalOffersExtracted: scanOutput.dataset.totalOffers,
     rejectedUnsafeItems: scanOutput.totalRejected,
-    outputPath: publicPath
+    outputPath: path.relative(process.cwd(), publicPath)
   };
 }
 
@@ -288,7 +309,7 @@ export async function runStage2_DynamicMealPlanTask(options: Stage2Options): Pro
     avgKcal,
     shoppingListCount: mealPlanResponse.shoppingList.length,
     pantryItemsUsedCount: mealPlanResponse.pantryItemsUsed.length,
-    outputPath: publicPath
+    outputPath: path.relative(process.cwd(), publicPath)
   };
 }
 
@@ -348,7 +369,7 @@ export async function runStage3_MapAddressRouterTask(options: Stage3Options): Pr
       ? [bestCombo.stops[0].store.name, bestCombo.stops[1].store.name]
       : undefined,
     bestComboSavingsNok: bestCombo?.combinedSavingsNok,
-    outputPath: publicPath
+    outputPath: path.relative(process.cwd(), publicPath)
   };
 }
 
@@ -425,7 +446,11 @@ export async function executeFullWeeklyPipeline(
     macroTargetsUsed: stage2.effectiveMacroTargets,
     stage1_flyerScanner: {
       chainsScanned: stage1.chainsScanned,
-      pagesScannedCount: stage1.pageResults.length,
+      pagesScannedCount: stage1.scannedPagesCount,
+      totalFlyerPages: stage1.totalFlyerPages,
+      unscannedPagesCount: stage1.unscannedPagesCount,
+      stoppedDueToQuota: stage1.stoppedDueToQuota,
+      geminiBatchCallsMade: stage1.geminiBatchCallsMade,
       totalOffersExtracted: stage1.totalOffersExtracted,
       rejectedUnsafeItems: stage1.rejectedUnsafeItems,
       outputPath: stage1.outputPath

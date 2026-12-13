@@ -1,7 +1,7 @@
 {
-  "pipelineRunId": "run-1797159315080-zazyjm",
-  "startedAt": "2026-12-13T10:55:15.079Z",
-  "completedAt": "2026-12-13T10:55:15.841Z",
+  "pipelineRunId": "run-1797159932095-ptsh3w",
+  "startedAt": "2026-12-13T11:05:32.095Z",
+  "completedAt": "2026-12-13T11:05:34.144Z",
   "trigger": "MANUAL_DISPATCH",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
@@ -23,9 +23,13 @@
       "ODA"
     ],
     "pagesScannedCount": 166,
+    "totalFlyerPages": 166,
+    "unscannedPagesCount": 0,
+    "stoppedDueToQuota": false,
+    "geminiBatchCallsMade": 0,
     "totalOffersExtracted": 192,
     "rejectedUnsafeItems": 249,
-    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/weekly-offers.json"
+    "outputPath": "public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {
     "daysGenerated": 5,
@@ -33,7 +37,7 @@
     "avgKcal": 754,
     "shoppingListCount": 19,
     "pantryItemsUsedCount": 15,
-    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/default-mealplan.json"
+    "outputPath": "public/data/default-mealplan.json"
   },
   "stage3_mapRouterTask": {
     "storesEvaluatedCount": 12,
@@ -45,6 +49,6 @@
       "EXTRA Markveien"
     ],
     "bestComboSavingsNok": 19.7,
-    "outputPath": "/Users/alianjum/dev/Antigravity/matplan/public/data/routes-cache.json"
+    "outputPath": "public/data/routes-cache.json"
   }
 }

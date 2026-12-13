@@ -19,10 +19,12 @@ import MealPlanView from '../components/mealplan/MealPlanView';
 import OffersRadarView from '../components/radar/OffersRadarView';
 import FloatingRouteMapButton from '../components/radar/FloatingRouteMapButton';
 import PreferencesAdminView from '../components/admin/PreferencesAdminView';
+import OfferStatusBanner from '../components/common/OfferStatusBanner';
 import type {
   RouteOptimizationResponse,
   ShoppingListItem,
-  WeeklyMealPlanResponse
+  WeeklyMealPlanResponse,
+  WeeklyOffersDataset
 } from '../types/contracts';
 import type {
   GoogleUserProfile
@@ -74,6 +76,9 @@ export default function HomePage() {
   const [globalRouteData, setGlobalRouteData] = useState<RouteOptimizationResponse | null>(null);
   const [isGlobalMapModalOpen, setIsGlobalMapModalOpen] = useState<boolean>(false);
 
+  // Samlet datasett og skannestatus for ukens tilbud
+  const [offersDataset, setOffersDataset] = useState<WeeklyOffersDataset | null>(null);
+
   // Global flytende status-boble som følger brukeren på tvers av alle faner
   const [planStatus, setPlanStatus] = useState<{
     state: 'idle' | 'working' | 'done';
@@ -109,6 +114,31 @@ export default function HomePage() {
         window.removeEventListener('matplan-sync-status', handleSyncStatusEvent);
       }
     };
+  }, []);
+
+  // Henter ukens tilbudsdatasett (inkl. skannestatus for Tilbudsstatus-stripen)
+  useEffect(() => {
+    const urls = [
+      './data/weekly-offers.json',
+      '/matplanpluss/data/weekly-offers.json',
+      '/data/weekly-offers.json'
+    ];
+    (async () => {
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = (await res.json()) as WeeklyOffersDataset;
+            if (data && Array.isArray(data.offers)) {
+              setOffersDataset(data);
+              return;
+            }
+          }
+        } catch {
+          // Prøv neste URL
+        }
+      }
+    })();
   }, []);
 
   // Tving øyeblikkelig synk mot Supabase sky ved klikk (viser diagnostikk hvis feil)
@@ -702,6 +732,10 @@ export default function HomePage() {
 
       {/* 2. HOVEDINNHOLD */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-8">
+        {(activeTab === 'MEALPLAN' || activeTab === 'RADAR') && (
+          <OfferStatusBanner dataset={offersDataset} />
+        )}
+
         {activeTab === 'MEALPLAN' && (
           <MealPlanView
             currentUser={currentUser}
@@ -725,6 +759,7 @@ export default function HomePage() {
             dashboard={userDashboard || undefined}
             onDashboardUpdated={handleDashboardUpdated}
             initialShoppingList={activeShoppingList}
+            initialOffersDataset={offersDataset}
             mealPlan={activeMealPlan || userDashboard?.customMealPlan}
             initialScope={initialShoppingScope}
             onRouteCalculated={(route) => {
