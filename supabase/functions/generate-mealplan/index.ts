@@ -129,6 +129,161 @@ const SAFE_COMPOUND_REPLACEMENTS = [
 
 const SAFE_TEXT_SCRUB_WORDS = SAFE_COMPOUND_REPLACEMENTS.filter((w) => w !== 'ostekake');
 
+const NON_DINNER_OFFER_TERMS = [
+  'melis',
+  'sukker',
+  'vaniljesukker',
+  'bakepulver',
+  'kokesjokolade',
+  'sjokolade',
+  'marsipan',
+  'kake',
+  'kjeks',
+  'pepperkake',
+  'dessert',
+  'iskrem',
+  'godteri',
+  'chips',
+  'potetgull',
+  'snacks',
+  'julebrus',
+  'brus',
+  'cola',
+  'pepsi',
+  'fanta',
+  'energidrikk',
+  'battery',
+  'gatorade',
+  'saft',
+  'juice',
+  'gløgg',
+  'kaffe',
+  'kakao',
+  'grøtris',
+  'risgrøt',
+  'syltetøy',
+  'såpe',
+  'toalettpapir',
+  'vaskemiddel',
+  'tannkrem',
+  'pinnekjøttpinner',
+] as const;
+
+function isDinnerSuitableOffer(productName: string): boolean {
+  if (!productName) return false;
+  const lower = productName.toLowerCase();
+  return !NON_DINNER_OFFER_TERMS.some((term) => lower.includes(term));
+}
+
+const SERVER_INGREDIENT_MACROS: Array<{
+  keys: string[];
+  protein: number;
+  kcal: number;
+  carbs: number;
+  fat: number;
+  isProteinCore?: boolean;
+}> = [
+  { keys: ['soya chunks', 'soya mince', 'soyabiter', 'næringsgjær'], protein: 50, kcal: 360, carbs: 30, fat: 3, isProteinCore: true },
+  { keys: ['seitan'], protein: 25, kcal: 140, carbs: 5, fat: 1.5, isProteinCore: true },
+  { keys: ['røde linser', 'grønne linser', 'belugalinser', 'brune linser'], protein: 24, kcal: 335, carbs: 51, fat: 1.5, isProteinCore: true },
+  { keys: ['bønnepasta', 'linsepasta', 'kikertfusilli', 'kikertpasta'], protein: 21, kcal: 345, carbs: 50, fat: 5, isProteinCore: true },
+  { keys: ['tempeh'], protein: 19, kcal: 195, carbs: 8, fat: 11, isProteinCore: true },
+  { keys: ['vegansk kjøttdeig', 'vegansk farse', 'soyafarse'], protein: 18, kcal: 170, carbs: 6, fat: 7, isProteinCore: true },
+  { keys: ['fast tofu', 'tofu'], protein: 15, kcal: 135, carbs: 2, fat: 8, isProteinCore: true },
+  { keys: ['quinoa'], protein: 14, kcal: 370, carbs: 64, fat: 6, isProteinCore: true },
+  { keys: ['edamame'], protein: 12, kcal: 130, carbs: 8, fat: 5, isProteinCore: true },
+  { keys: ['kikerter', 'svarte bønner', 'hvite bønner', 'kidneybønner', 'linser', 'bønner'], protein: 9, kcal: 130, carbs: 19, fat: 2, isProteinCore: true },
+  { keys: ['grønne erter', 'erter'], protein: 5.4, kcal: 81, carbs: 14, fat: 0.4, isProteinCore: true },
+  { keys: ['solsikkekjerner', 'tahini', 'cashew', 'sesamfrø'], protein: 19, kcal: 580, carbs: 16, fat: 50 },
+  { keys: ['miso'], protein: 12, kcal: 190, carbs: 24, fat: 6 },
+  { keys: ['soyasaus', 'tamari'], protein: 8, kcal: 60, carbs: 5, fat: 0 },
+  { keys: ['soyadrikk', 'soyamelk'], protein: 3.3, kcal: 40, carbs: 2.5, fat: 1.8 },
+  { keys: ['havredrikk', 'havremelk', 'mandeldrikk', 'mandelmelk', 'plantedrikk'], protein: 1, kcal: 42, carbs: 6.5, fat: 1.5 },
+  { keys: ['pasta', 'spaghetti', 'nudler', 'couscous', 'bulgur', 'havregryn'], protein: 12, kcal: 350, carbs: 70, fat: 1.5 },
+  { keys: ['basmatiris', 'jasminris', 'glutenrik ris', 'grøtris', 'risgrøt', 'ris'], protein: 7, kcal: 350, carbs: 78, fat: 0.6 },
+  { keys: ['potet', 'søtpotet'], protein: 2, kcal: 82, carbs: 18, fat: 0.1 },
+  { keys: ['kokosmelk'], protein: 2, kcal: 190, carbs: 3, fat: 19 },
+  { keys: ['melis', 'vaniljesukker', 'sukker'], protein: 0, kcal: 400, carbs: 99, fat: 0 },
+  { keys: ['olivenolje', 'rapsolje', 'solsikkeolje', 'sesamolje'], protein: 0, kcal: 884, carbs: 0, fat: 100 },
+  { keys: ['klementin', 'appelsin', 'eple', 'banan'], protein: 0.9, kcal: 48, carbs: 11, fat: 0.2 },
+];
+
+function lookupServerIngredientMacros(name: string): {
+  protein: number;
+  kcal: number;
+  carbs: number;
+  fat: number;
+  isProteinCore: boolean;
+} {
+  const lower = (name || '').toLowerCase();
+  for (const row of SERVER_INGREDIENT_MACROS) {
+    if (row.keys.some((k) => lower.includes(k))) {
+      return {
+        protein: row.protein,
+        kcal: row.kcal,
+        carbs: row.carbs,
+        fat: row.fat,
+        isProteinCore: Boolean(row.isProteinCore),
+      };
+    }
+  }
+  const isLiquidOrSweet = /drikk|melk|saus|olje|eddik|sukker|melis|vann/i.test(lower);
+  const isFallbackProtein =
+    !isLiquidOrSweet && /tofu|tempeh|soya|linser|bønner|kikerter|seitan|farse/i.test(lower);
+  return {
+    protein: isFallbackProtein ? 18 : 2,
+    kcal: isFallbackProtein ? 170 : 35,
+    carbs: 7,
+    fat: 0.5,
+    isProteinCore: isFallbackProtein,
+  };
+}
+
+function computeRealMacrosServer(ingredients: IngredientPayload[], servings: number): {
+  proteinGramsPerPerson: number;
+  kcalPerPerson: number;
+  carbsGramsPerPerson: number;
+  fatGramsPerPerson: number;
+  plantCount: number;
+  hasProteinCore: boolean;
+} {
+  const effectiveServings = Math.max(1, servings || 2);
+  let totalP = 0;
+  let totalK = 0;
+  let totalC = 0;
+  let totalF = 0;
+  let hasProteinCore = false;
+  const plantNames = new Set<string>();
+
+  for (const ing of ingredients) {
+    const grams = Math.max(0, Number(ing.amountGrams) || 0);
+    const ratio = grams / 100;
+    const nut = lookupServerIngredientMacros(ing.name || '');
+    if (nut.isProteinCore) hasProteinCore = true;
+    totalP += nut.protein * ratio;
+    totalK += nut.kcal * ratio;
+    totalC += nut.carbs * ratio;
+    totalF += nut.fat * ratio;
+
+    const lowerName = (ing.name || '').toLowerCase();
+    if (!/sukker|melis|olje|salt|vann/.test(lowerName)) {
+      const cleanName = lowerName.split('(')[0].trim();
+      if (cleanName) plantNames.add(cleanName);
+    }
+  }
+
+  return {
+    proteinGramsPerPerson: Math.round(totalP / effectiveServings),
+    kcalPerPerson: Math.round(totalK / effectiveServings),
+    carbsGramsPerPerson: Math.round(totalC / effectiveServings),
+    fatGramsPerPerson: Math.round(totalF / effectiveServings),
+    plantCount: plantNames.size,
+    hasProteinCore,
+  };
+}
+
+const SWEET_DISH_WORDS = ['risgrøt', 'grøtris', 'melis', 'vaniljesukker', 'kake', 'dessert', 'smoothie', 'vafler', 'pannekake'];
+
 interface IngredientPayload {
   name?: string;
   amountGrams?: number;
@@ -372,7 +527,13 @@ function findForbiddenTerms(rawText: string): string[] {
   return Array.from(new Set(found));
 }
 
-function validateAndSanitizeDay(day: MealDayPayload, fallbackDayNumber: number, fallbackDayName: string): {
+function validateAndSanitizeDay(
+  day: MealDayPayload,
+  fallbackDayNumber: number,
+  fallbackDayName: string,
+  servings: number,
+  minProtein: number
+): {
   valid: boolean;
   violations: string[];
   sanitized?: MealDayPayload;
@@ -418,6 +579,22 @@ function validateAndSanitizeDay(day: MealDayPayload, fallbackDayNumber: number, 
     violations.push(`${label}: Inneholder ikke-veganske eller peanøtt-relaterte ord (${badInText.join(', ')})`);
   }
 
+  const dishLower = `${day.title || ''} ${sanitizedIngredients.map((i) => i.name).join(' ')}`.toLowerCase();
+  const sweetWord = SWEET_DISH_WORDS.find((w) => dishLower.includes(w));
+  if (sweetWord) {
+    violations.push(`${label}: Grøt/dessert-rett ("${sweetWord}") er ikke en gyldig salt middag.`);
+  }
+
+  const realMacros = computeRealMacrosServer(sanitizedIngredients, servings);
+  const minAllowedProtein = Math.max(28, minProtein - 10);
+  if (!realMacros.hasProteinCore) {
+    violations.push(`${label}: Mangler ekte vegansk hovedproteinkilde (tofu, tempeh, linser, bønner, kikerter, soya).`);
+  } else if (realMacros.proteinGramsPerPerson < minAllowedProtein) {
+    violations.push(
+      `${label}: Reelt utregnet protein er bare ${realMacros.proteinGramsPerPerson}g/pers (krever minst ${minAllowedProtein}g/pers ut fra faktiske gram).`
+    );
+  }
+
   if (violations.length > 0 || sanitizedIngredients.length === 0) {
     return { valid: false, violations };
   }
@@ -442,11 +619,14 @@ function validateAndSanitizeDay(day: MealDayPayload, fallbackDayNumber: number, 
       nutFreeAlternativeUsed: day.allergenSafety?.nutFreeAlternativeUsed || 'Tahini og solsikkekjerner',
     },
     macros: {
-      proteinGramsPerPerson: Math.round(Number(day.macros?.proteinGramsPerPerson) || 45),
-      kcalPerPerson: Math.round(Number(day.macros?.kcalPerPerson) || 740),
-      carbsGramsPerPerson: Math.round(Number(day.macros?.carbsGramsPerPerson) || 82),
-      fatGramsPerPerson: Math.round(Number(day.macros?.fatGramsPerPerson) || 19),
-      plantCount: Math.max(6, Math.round(Number(day.macros?.plantCount) || 6)),
+      proteinGramsPerPerson: realMacros.proteinGramsPerPerson,
+      kcalPerPerson: realMacros.kcalPerPerson,
+      carbsGramsPerPerson: realMacros.carbsGramsPerPerson,
+      fatGramsPerPerson: realMacros.fatGramsPerPerson,
+      plantCount: Math.max(
+        realMacros.plantCount,
+        Math.min(sanitizedIngredients.length, Math.round(Number(day.macros?.plantCount) || Math.max(6, realMacros.plantCount)))
+      ),
     },
     ingredients: sanitizedIngredients,
     steps: day.steps.map(String),
@@ -686,7 +866,7 @@ Deno.serve(async (req: Request) => {
       .map((item) => item.name);
 
     const safeOffers = offers
-      .filter((o) => o.isVeganSafe && o.productName)
+      .filter((o) => o.isVeganSafe && o.productName && isDinnerSuitableOffer(o.productName))
       .slice(0, 60)
       .map(
         (o) =>
@@ -738,8 +918,10 @@ Deno.serve(async (req: Request) => {
 UFRAVIKELIGE SIKKERHETS- OG ERNÆRINGSKRAV:
 1. 100 % VEGANSK: Aldri bruk kjøtt, kylling, svin, storfe, fisk, laks, torsk, reker, fiskesaus, melk, fløte, rømme, ost, smør, egg, honning, gelatin eller bacon. (Plantebasert kokosmelk/havremelk er tillatt og må skrives tydelig slik, f.eks. "Kokosmelk").
 2. 100 % PEANØTTFRITT: Streng peanøttallergi! Aldri peanøtter, peanut, satay, arachis, peanøttsmør eller jordnøtter. Bruk tahini, solsikkekjerner, sesamfrø eller cashewnøtter som trygge alternativer.
-3. MAKROMÅL PER PERSON:
-   - Protein: mellom ${minProtein}g og ${maxProtein}g protein per person (uten proteinpulver! Bruk f.eks. fast tofu, tempeh, soya chunks, TRS soya mince, edamamebønner, røde/grønne linser, kikerter, svarte/hvite bønner, quinoa, næringsgjær).
+3. MAKROMÅL PER PERSON (ETTERREGNES AV SERVEREN):
+   - KUN SALTE, NÆRINGSRIKE MIDDAGER: Lag aldri grøt (risgrøt/havregrøt), dessert, bakst, kake, melis, sukker eller vaniljesukker.
+   - Ekte proteinkjerne PÅKREVD: Hver middag MÅ ha minst 1–2 kraftige veganske hovedproteinkilder i rause mengder for totalt ${servings} porsjoner (f.eks. 350–450g fast tofu, 220–300g tempeh, 120–160g tørre soya chunks/mince, 160–220g tørre linser, eller tofu + edamamebønner/kikerter + næringsgjær).
+   - Protein: mellom ${minProtein}g og ${maxProtein}g protein per person (uten proteinpulver!). Serveren regner ut protein direkte fra "amountGrams" i ingredienslisten og AVVISER retter der matematikken ikke går opp.
    - Kalorier: MAKS ${maxKcal} kcal per person.
    - Karbohydratbase: rundt ${targetCarbDry}g tørrvekt per person (eller ca 250g fersk potet/søtpotet per person).
    - Porsjoner: Total "amountGrams" for hver ingrediens i "ingredients" skal være beregnet for totalt ${servings} porsjoner.
@@ -755,49 +937,64 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
 
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
 
-    const geminiRes = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: systemPrompt }],
+    async function callGeminiOnce(promptText: string) {
+      const geminiRes = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: promptText }],
+            },
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: buildGeminiResponseSchema(mode),
+            temperature: 0.35,
           },
-        ],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: buildGeminiResponseSchema(mode),
-          temperature: 0.35,
-        },
-      }),
-    });
+        }),
+      });
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      console.error(`[generate-mealplan] Gemini API-feil (${geminiRes.status}):`, errText.slice(0, 500));
-      return jsonResponse(
-        { error: 'KI-kokken kunne ikke svare akkurat nå. Prøv igjen om litt.' },
-        502,
-        corsHeaders
-      );
+      if (!geminiRes.ok) {
+        const errText = await geminiRes.text();
+        console.error(`[generate-mealplan] Gemini API-feil (${geminiRes.status}):`, errText.slice(0, 500));
+        return { errorResponse: jsonResponse({ error: 'KI-kokken kunne ikke svare akkurat nå. Prøv igjen om litt.' }, 502, corsHeaders) };
+      }
+
+      const geminiJson = await geminiRes.json();
+      const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        return { errorResponse: jsonResponse({ error: 'Tomt svar fra Gemini 2.5 Flash' }, 502, corsHeaders) };
+      }
+
+      return { parsed: JSON.parse(rawText) };
     }
 
-    const geminiJson = await geminiRes.json();
-    const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) {
-      return jsonResponse({ error: 'Tomt svar fra Gemini 2.5 Flash' }, 502, corsHeaders);
-    }
-
-    const parsed = JSON.parse(rawText);
+    const firstAttempt = await callGeminiOnce(systemPrompt);
+    if (firstAttempt.errorResponse) return firstAttempt.errorResponse;
+    let parsed = firstAttempt.parsed;
 
     if (mode === 'SINGLE_DAY') {
-      const rawDay: MealDayPayload = parsed?.day || parsed;
-      const check = validateAndSanitizeDay(rawDay, dayNumber, dayName);
+      const validateSingle = (p: any) => {
+        const rawDay: MealDayPayload = p?.day || p;
+        return validateAndSanitizeDay(rawDay, dayNumber, dayName, servings, minProtein);
+      };
+
+      let check = validateSingle(parsed);
+      if ((!check.valid || !check.sanitized) && check.violations.length > 0) {
+        console.warn('[generate-mealplan] Første SINGLE_DAY-forsøk avvist, prøver 1 gang til:', check.violations);
+        const retryPrompt = `${systemPrompt}\n\nVIKTIG KORREKSJON — FORRIGE FORSLAG BLE AVVIST FORDI:\n- ${check.violations.join('\n- ')}\nLag en ny salt vegansk middag med ekte proteinkilde og rikelig med gram slik at protein per person faktisk overstiger ${minProtein}g.`;
+        const secondAttempt = await callGeminiOnce(retryPrompt);
+        if (!secondAttempt.errorResponse) {
+          check = validateSingle(secondAttempt.parsed);
+        }
+      }
+
       if (!check.valid || !check.sanitized) {
         return jsonResponse(
           {
-            error: 'Sikkerhetsfilter avviste ikke-vegansk eller peanøttholdig rett',
+            error: 'Oppskriften oppfylte ikke allergi- eller proteinkravet',
             violations: check.violations,
           },
           422,
@@ -819,34 +1016,47 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
       );
     }
 
-    // WEEKLY_PLAN
-    const rawDays: MealDayPayload[] = Array.isArray(parsed?.days) ? parsed.days : [];
-    const sanitizedDays: MealDayPayload[] = [];
-    const allViolations: string[] = [];
+    // WEEKLY_PLAN (med 1 automatisk retry hvis en dag avvises)
+    const validateWeek = (p: any) => {
+      const rawDays: MealDayPayload[] = Array.isArray(p?.days) ? p.days : [];
+      const sanitizedDays: MealDayPayload[] = [];
+      const allViolations: string[] = [];
 
-    for (let i = 0; i < rawDays.length; i++) {
-      const fallbackNum = (i % 5) + 1;
-      const fallbackName = DAY_NAMES[fallbackNum - 1];
-      const check = validateAndSanitizeDay(rawDays[i], fallbackNum, fallbackName);
-      if (check.valid && check.sanitized) {
-        if (chefModes?.quickMealsOnly && (check.sanitized.prepTimeMinutes || 25) > 20) {
-          check.sanitized.prepTimeMinutes = 20;
+      for (let i = 0; i < rawDays.length; i++) {
+        const fallbackNum = (i % 5) + 1;
+        const fallbackName = DAY_NAMES[fallbackNum - 1];
+        const check = validateAndSanitizeDay(rawDays[i], fallbackNum, fallbackName, servings, minProtein);
+        if (check.valid && check.sanitized) {
+          if (chefModes?.quickMealsOnly && (check.sanitized.prepTimeMinutes || 25) > 20) {
+            check.sanitized.prepTimeMinutes = 20;
+          }
+          sanitizedDays.push({
+            ...check.sanitized,
+            dayNumber: fallbackNum as 1 | 2 | 3 | 4 | 5,
+            dayName: fallbackName,
+          });
+        } else {
+          allViolations.push(...check.violations);
         }
-        sanitizedDays.push({
-          ...check.sanitized,
-          dayNumber: fallbackNum as 1 | 2 | 3 | 4 | 5,
-          dayName: fallbackName,
-        });
-      } else {
-        allViolations.push(...check.violations);
+      }
+      return { sanitizedDays, allViolations };
+    };
+
+    let weekResult = validateWeek(parsed);
+    if (weekResult.sanitizedDays.length < 5 && weekResult.allViolations.length > 0) {
+      console.warn('[generate-mealplan] Første WEEKLY_PLAN-forsøk avvist, prøver 1 gang til:', weekResult.allViolations);
+      const retryPrompt = `${systemPrompt}\n\nVIKTIG KORREKSJON — FORRIGE UKEPLAN BLE AVVIST FORDI:\n- ${weekResult.allViolations.join('\n- ')}\nGenerer 5 salte veganske middager med ekte proteinkilder i store nok mengder til at hver rett faktisk har ${minProtein}-${maxProtein}g utregnet protein per person.`;
+      const secondAttempt = await callGeminiOnce(retryPrompt);
+      if (!secondAttempt.errorResponse) {
+        weekResult = validateWeek(secondAttempt.parsed);
       }
     }
 
-    if (sanitizedDays.length < 5) {
+    if (weekResult.sanitizedDays.length < 5) {
       return jsonResponse(
         {
-          error: 'Sikkerhetsfilter avviste en eller flere retter fra KI-kokken',
-          violations: allViolations,
+          error: 'En eller flere retter fra KI-kokken oppfylte ikke allergi- eller proteinkravet',
+          violations: weekResult.allViolations,
         },
         422,
         corsHeaders
@@ -857,7 +1067,7 @@ Skriv all tekst på naturlig norsk. Returner KUN gyldig JSON i henhold til skjem
       {
         mode: 'WEEKLY_PLAN',
         servingsPerMeal: servings,
-        days: sanitizedDays.slice(0, 5),
+        days: weekResult.sanitizedDays.slice(0, 5),
       },
       200,
       corsHeaders

@@ -33,8 +33,11 @@ import {
   CHEF_CATALOG_RECIPES,
   NEUTRAL_OFFER_RECIPES,
   cleanSlug,
+  computeRealRecipeMacros,
   getAlternativeRecipeForDay,
-  scaleMealPlanToMacroTargets
+  isDinnerSuitableOffer,
+  scaleMealPlanToMacroTargets,
+  validateDinnerProteinQuality
 } from './dynamicMacroScaler';
 
 export interface GenerateWeeklyPlanOptions {
@@ -184,6 +187,8 @@ export function normalizeMealPlanDay(
     };
   });
 
+  const servings = Math.max(1, macroTargets.servings || 2);
+  const realMacros = computeRealRecipeMacros(normalizedIngredients, servings, inventory);
   const minPlant = Math.max(6, macroTargets.minPlantCount || 6);
   const prepTime = chefModes?.quickMealsOnly
     ? Math.min(20, Math.max(5, Math.round(Number(rawDay.prepTimeMinutes) || 20)))
@@ -215,17 +220,14 @@ export function normalizeMealPlanDay(
         rawDay.allergenSafety?.nutFreeAlternativeUsed || 'Tahini og solsikkekjerner'
     },
     macros: {
-      proteinGramsPerPerson: Math.round(
-        Number(rawDay.macros?.proteinGramsPerPerson) ||
-          Math.round((macroTargets.minProteinGrams + macroTargets.maxProteinGrams) / 2)
-      ),
-      kcalPerPerson: Math.min(
-        macroTargets.maxKcal || 800,
-        Math.round(Number(rawDay.macros?.kcalPerPerson) || macroTargets.maxKcal || 740)
-      ),
-      carbsGramsPerPerson: Math.round(Number(rawDay.macros?.carbsGramsPerPerson) || 82),
-      fatGramsPerPerson: Math.round(Number(rawDay.macros?.fatGramsPerPerson) || 19),
-      plantCount: Math.max(minPlant, Math.round(Number(rawDay.macros?.plantCount) || minPlant))
+      proteinGramsPerPerson: realMacros.proteinGramsPerPerson,
+      kcalPerPerson: realMacros.kcalPerPerson,
+      carbsGramsPerPerson: realMacros.carbsGramsPerPerson,
+      fatGramsPerPerson: realMacros.fatGramsPerPerson,
+      plantCount: Math.max(
+        realMacros.plantCount,
+        Math.min(normalizedIngredients.length, Math.round(Number(rawDay.macros?.plantCount) || Math.max(minPlant, realMacros.plantCount)))
+      )
     },
     ingredients: normalizedIngredients,
     steps: Array.isArray(rawDay.steps) ? rawDay.steps.map(String) : [],
@@ -391,7 +393,7 @@ export async function generatePersonalWeeklyPlanWithAi(
       body: JSON.stringify({
         mode: 'WEEKLY_PLAN',
         inventory,
-        offers: offers.filter((o) => o.isVeganSafe).slice(0, 60),
+        offers: offers.filter((o) => isDinnerSuitableOffer(o)).slice(0, 60),
         macroTargets,
         chefModes,
         customPrompt: customPrompt?.trim() || undefined
@@ -412,13 +414,49 @@ export async function generatePersonalWeeklyPlanWithAi(
       throw new Error('Ugyldig svarformat fra KI-kokken (mangler days)');
     }
 
-    const normalized = buildNormalizedWeeklyPlan(
+    const initialNormalized = buildNormalizedWeeklyPlan(
       data.days as MealPlanDay[],
       inventory,
       offers,
       macroTargets,
       chefModes
     );
+
+    const minProtein = macroTargets.minProteinGrams || 40;
+    const usedTitles = new Set<string>(initialNormalized.plan.days.map((d) => d.title));
+    let hadQualityReplacements = false;
+
+    const verifiedDays: MealPlanDay[] = initialNormalized.plan.days.map((day) => {
+      const check = validateDinnerProteinQuality(day, day.macros, minProtein, inventory);
+      if (check.valid) {
+        return day;
+      }
+
+      hadQualityReplacements = true;
+      console.warn(`[aiChefClient] Avviste svak KI-rett på Dag ${day.dayNumber} ("${day.title}"): ${check.reason}`);
+      const alt = getAlternativeRecipeForDay(
+        day.title,
+        day.dayNumber,
+        chefModes,
+        inventory,
+        offers,
+        Array.from(usedTitles)
+      );
+      if (!alt) return day;
+
+      usedTitles.add(alt.title);
+      const scaledSingle = scaleMealPlanToMacroTargets([alt], macroTargets, inventory, offers, undefined);
+      const chosen = scaledSingle.days[0] || alt;
+      return {
+        ...chosen,
+        dayNumber: day.dayNumber,
+        dayName: day.dayName
+      };
+    });
+
+    const normalized = hadQualityReplacements
+      ? buildNormalizedWeeklyPlan(verifiedDays, inventory, offers, macroTargets, chefModes)
+      : initialNormalized;
 
     return {
       plan: normalized.plan,
@@ -476,7 +514,7 @@ export async function swapSingleDayRecipeWithAi(
       body: JSON.stringify({
         mode: 'SINGLE_DAY',
         inventory,
-        offers: offers.filter((o) => o.isVeganSafe).slice(0, 60),
+        offers: offers.filter((o) => isDinnerSuitableOffer(o)).slice(0, 60),
         macroTargets,
         chefModes,
         dayNumber,
@@ -508,6 +546,16 @@ export async function swapSingleDayRecipeWithAi(
       macroTargets,
       chefModes
     );
+
+    const quality = validateDinnerProteinQuality(
+      normalizedDay,
+      normalizedDay.macros,
+      macroTargets.minProteinGrams || 40,
+      inventory
+    );
+    if (!quality.valid) {
+      throw new Error(quality.reason || 'KI-retten oppfylte ikke protein- eller middagskravet');
+    }
 
     return {
       day: normalizedDay,

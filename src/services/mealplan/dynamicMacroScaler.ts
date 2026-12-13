@@ -53,23 +53,61 @@ const INGREDIENT_MACROS: Record<
   'fast tofu': { protein: 15, kcal: 135, carbs: 2, fat: 8, isProteinCore: true },
   'myk tofu (silken)': { protein: 7, kcal: 58, carbs: 2, fat: 3, isProteinCore: true },
   tempeh: { protein: 19, kcal: 195, carbs: 8, fat: 11, isProteinCore: true },
+  tofu: { protein: 15, kcal: 135, carbs: 2, fat: 8, isProteinCore: true },
+  seitan: { protein: 25, kcal: 140, carbs: 5, fat: 1.5, isProteinCore: true },
+  'bønnepasta': { protein: 22, kcal: 345, carbs: 46, fat: 3, isProteinCore: true },
+  'linsepasta': { protein: 22, kcal: 345, carbs: 46, fat: 3, isProteinCore: true },
+  'vegansk kjøttdeig': { protein: 18, kcal: 170, carbs: 6, fat: 7, isProteinCore: true },
+  'vegansk farse': { protein: 18, kcal: 170, carbs: 6, fat: 7, isProteinCore: true },
+  'soyafarse': { protein: 18, kcal: 170, carbs: 6, fat: 7, isProteinCore: true },
+  'grønne erter': { protein: 5.4, kcal: 81, carbs: 14, fat: 0.4, isProteinCore: true },
   'soya chunks (tørre)': { protein: 52, kcal: 345, carbs: 30, fat: 1.5, isProteinCore: true },
   'trs soya mince (tørr)': { protein: 52, kcal: 345, carbs: 30, fat: 1.5, isProteinCore: true },
   'røde linser (tørre)': { protein: 25, kcal: 340, carbs: 53, fat: 1.5, isProteinCore: true },
   'grønne linser (tørre)': { protein: 24, kcal: 330, carbs: 50, fat: 1.5, isProteinCore: true },
+  belugalinser: { protein: 24, kcal: 330, carbs: 50, fat: 1.5, isProteinCore: true },
+  'brune linser': { protein: 24, kcal: 330, carbs: 50, fat: 1.5, isProteinCore: true },
+  linser: { protein: 9, kcal: 116, carbs: 20, fat: 0.4, isProteinCore: true },
   edamamebønner: { protein: 12, kcal: 130, carbs: 8, fat: 5, isProteinCore: true },
   kikerter: { protein: 9, kcal: 140, carbs: 20, fat: 2.5, isProteinCore: true },
   'svarte bønner': { protein: 9, kcal: 120, carbs: 18, fat: 1, isProteinCore: true },
   'hvite bønner': { protein: 9, kcal: 125, carbs: 19, fat: 1, isProteinCore: true },
-  'kidneybønner': { protein: 9, kcal: 125, carbs: 18, fat: 1, isProteinCore: true },
+  kidneybønner: { protein: 9, kcal: 125, carbs: 18, fat: 1, isProteinCore: true },
+  bønner: { protein: 9, kcal: 125, carbs: 19, fat: 1, isProteinCore: true },
   kikertfusilli: { protein: 20, kcal: 350, carbs: 53, fat: 6, isProteinCore: true },
   quinoa: { protein: 14, kcal: 370, carbs: 64, fat: 6, isProteinCore: true },
   næringsgjær: { protein: 50, kcal: 380, carbs: 30, fat: 5, isProteinCore: true },
+  soyadrikk: { protein: 3.3, kcal: 40, carbs: 2.5, fat: 1.8 },
+  soyamelk: { protein: 3.3, kcal: 40, carbs: 2.5, fat: 1.8 },
+  havredrikk: { protein: 1, kcal: 42, carbs: 6.5, fat: 1.5 },
+  havremelk: { protein: 1, kcal: 42, carbs: 6.5, fat: 1.5 },
+  mandeldrikk: { protein: 1, kcal: 42, carbs: 6.5, fat: 1.5 },
+  mandelmelk: { protein: 1, kcal: 42, carbs: 6.5, fat: 1.5 },
+  plantedrikk: { protein: 1, kcal: 42, carbs: 6.5, fat: 1.5 },
   basmatiris: { protein: 8, kcal: 350, carbs: 77, fat: 0.6 },
   jasminris: { protein: 7, kcal: 350, carbs: 78, fat: 0.6 },
   'glutenrik ris': { protein: 7, kcal: 350, carbs: 78, fat: 0.5 },
+  grøtris: { protein: 6.8, kcal: 350, carbs: 78, fat: 0.6 },
+  risgrøt: { protein: 6.8, kcal: 350, carbs: 78, fat: 0.6 },
+  pasta: { protein: 12, kcal: 350, carbs: 70, fat: 1.5 },
+  spaghetti: { protein: 12, kcal: 350, carbs: 70, fat: 1.5 },
+  nudler: { protein: 10, kcal: 350, carbs: 71, fat: 1.5 },
+  couscous: { protein: 12, kcal: 360, carbs: 72, fat: 1.2 },
+  bulgur: { protein: 12, kcal: 345, carbs: 70, fat: 1.3 },
+  havregryn: { protein: 13, kcal: 375, carbs: 60, fat: 7 },
+  melis: { protein: 0, kcal: 400, carbs: 99, fat: 0 },
+  vaniljesukker: { protein: 0, kcal: 400, carbs: 99, fat: 0 },
+  sukker: { protein: 0, kcal: 400, carbs: 99, fat: 0 },
+  klementin: { protein: 0.9, kcal: 47, carbs: 10.5, fat: 0.2 },
+  klementiner: { protein: 0.9, kcal: 47, carbs: 10.5, fat: 0.2 },
+  appelsin: { protein: 0.9, kcal: 47, carbs: 10.5, fat: 0.2 },
+  eple: { protein: 0.3, kcal: 52, carbs: 13.8, fat: 0.2 },
+  banan: { protein: 1.1, kcal: 89, carbs: 22.8, fat: 0.3 },
   poteter: { protein: 2, kcal: 80, carbs: 17, fat: 0.1 },
   søtpotet: { protein: 2, kcal: 86, carbs: 20, fat: 0.1 },
+  olivenolje: { protein: 0, kcal: 884, carbs: 0, fat: 100 },
+  rapsolje: { protein: 0, kcal: 884, carbs: 0, fat: 100 },
+  solsikkeolje: { protein: 0, kcal: 884, carbs: 0, fat: 100 },
   tahini: { protein: 18, kcal: 620, carbs: 12, fat: 54 },
   cashewnøtter: { protein: 18, kcal: 550, carbs: 30, fat: 44 },
   solsikkekjerner: { protein: 21, kcal: 580, carbs: 15, fat: 51 },
@@ -109,8 +147,27 @@ export function getIngredientNutritionPer100g(
 ): { protein: number; kcal: number; carbs: number; fat: number; isProteinCore: boolean } {
   const slug = cleanSlug(name);
 
+  // 1. Eksakt treff først
   for (const [key, val] of Object.entries(INGREDIENT_MACROS)) {
-    if (slug === cleanSlug(key) || slug.includes(cleanSlug(key)) || cleanSlug(key).includes(slug)) {
+    if (slug === cleanSlug(key)) {
+      return { ...val, isProteinCore: !!val.isProteinCore };
+    }
+  }
+
+  // 2. Lengste nøkkel der råvarenavnet inneholder tabellnøkkelen (f.eks. "røde linser (tørre)" før "linser",
+  //    og "anglamark plantedrikk" før noe annet)
+  const entriesByLen = Object.entries(INGREDIENT_MACROS)
+    .map(([key, val]) => ({ keySlug: cleanSlug(key), val }))
+    .sort((a, b) => b.keySlug.length - a.keySlug.length);
+
+  for (const { keySlug, val } of entriesByLen) {
+    if (keySlug.length >= 3 && slug.includes(keySlug)) {
+      return { ...val, isProteinCore: !!val.isProteinCore };
+    }
+  }
+
+  for (const { keySlug, val } of entriesByLen) {
+    if (slug.length >= 3 && keySlug.includes(slug)) {
       return { ...val, isProteinCore: !!val.isProteinCore };
     }
   }
@@ -120,7 +177,10 @@ export function getIngredientNutritionPer100g(
   );
 
   if (invMatch) {
-    const isProteinCore = invMatch.proteinPer100g >= 12 || /tofu|tempeh|soya|linser|kikert|bønner|bonner/i.test(invMatch.name);
+    const isLiquidOrSweet = /drikk|melk|saus|olje|eddik|sukker|melis/i.test(invMatch.name);
+    const isProteinCore =
+      !isLiquidOrSweet &&
+      (invMatch.proteinPer100g >= 12 || /tofu|tempeh|soya|linser|kikert|bønner|bonner|seitan/i.test(invMatch.name));
     return {
       protein: invMatch.proteinPer100g,
       kcal: invMatch.kcalPer100g,
@@ -130,14 +190,167 @@ export function getIngredientNutritionPer100g(
     };
   }
 
-  const isProtein = /tofu|tempeh|soya|linser|bønner|kikerter|mince|chunks/i.test(slug);
+  const isLiquidOrSweet = /drikk|melk|saus|olje|eddik|sukker|melis|vann/i.test(slug);
+  const isProtein = !isLiquidOrSweet && /tofu|tempeh|soya|linser|bønner|bonner|kikerter|mince|chunks|seitan|farse/i.test(slug);
   return {
-    protein: isProtein ? 20 : 2,
-    kcal: isProtein ? 180 : 40,
+    protein: isProtein ? 18 : 2,
+    kcal: isProtein ? 170 : 40,
     carbs: 10,
     fat: 2,
     isProteinCore: isProtein
   };
+}
+
+const NON_DINNER_OFFER_PATTERNS = [
+  'melis',
+  'sukker',
+  'vaniljesukker',
+  'bakepulver',
+  'kokesjokolade',
+  'sjokolade',
+  'marsipan',
+  'kake',
+  'kjeks',
+  'pepperkake',
+  'dessert',
+  'iskrem',
+  'godteri',
+  'chips',
+  'potetgull',
+  'snacks',
+  'julebrus',
+  'brus',
+  'cola',
+  'pepsi',
+  'fanta',
+  'energidrikk',
+  'battery',
+  'gatorade',
+  'saft',
+  'juice',
+  'gløgg',
+  'kaffe',
+  'kakao',
+  'grøtris',
+  'risgrøt',
+  'syltetøy',
+  'såpe',
+  'toalettpapir',
+  'vaskemiddel',
+  'tannkrem',
+  'pinnekjøttpinner'
+];
+
+/**
+ * Filtrerer bort søtsaker, bakst, brus, kaffe, grøtris og non-food slik at KI-kokken
+ * kun bygger middager på faktiske middagsvarer.
+ */
+export function isDinnerSuitableOffer(
+  offer: Pick<NormalizedOffer, 'productName' | 'category' | 'isVeganSafe'>
+): boolean {
+  if (!offer?.isVeganSafe || !offer.productName) return false;
+  const lower = offer.productName.toLowerCase();
+  for (const term of NON_DINNER_OFFER_PATTERNS) {
+    if (lower.includes(term)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+const NON_PLANT_POINT_TERMS = ['sukker', 'melis', 'vaniljesukker', 'olivenolje', 'rapsolje', 'solsikkeolje', 'salt', 'vann'];
+
+/**
+ * Regner ut reelle makrotall per person direkte fra ingredienslisten og antall porsjoner.
+ */
+export function computeRealRecipeMacros(
+  ingredients: RecipeIngredient[],
+  servings: number,
+  inventory: InventoryItem[] = []
+): NutritionMacros {
+  const effectiveServings = Math.max(1, servings || 2);
+  let totalProtein = 0;
+  let totalKcal = 0;
+  let totalCarbs = 0;
+  let totalFat = 0;
+  const uniquePlantSlugs = new Set<string>();
+
+  for (const ing of ingredients) {
+    const amount = Math.max(0, Number(ing.amountGrams) || 0);
+    const ratio = amount / 100;
+    const nut = getIngredientNutritionPer100g(ing.name, inventory);
+    totalProtein += nut.protein * ratio;
+    totalKcal += nut.kcal * ratio;
+    totalCarbs += nut.carbs * ratio;
+    totalFat += nut.fat * ratio;
+
+    const lowerName = (ing.name || '').toLowerCase();
+    const isNonPlant = NON_PLANT_POINT_TERMS.some((t) => lowerName.includes(t));
+    if (!isNonPlant) {
+      const slug = cleanSlug(ing.name.split('(')[0].trim());
+      if (slug) uniquePlantSlugs.add(slug);
+    }
+  }
+
+  return {
+    proteinGramsPerPerson: Math.round(totalProtein / effectiveServings),
+    kcalPerPerson: Math.round(totalKcal / effectiveServings),
+    carbsGramsPerPerson: Math.round(totalCarbs / effectiveServings),
+    fatGramsPerPerson: Math.round(totalFat / effectiveServings),
+    plantCount: uniquePlantSlugs.size
+  };
+}
+
+const DESSERT_OR_SWEET_WORDS = [
+  'risgrøt',
+  'grøtris',
+  'melis',
+  'vaniljesukker',
+  'kake',
+  'dessert',
+  'smoothie',
+  'vafler',
+  'pannekake'
+];
+
+/**
+ * Validerer at retten faktisk er en salt middag med ekte vegansk proteinkjerne og reelt nok protein.
+ */
+export function validateDinnerProteinQuality(
+  day: Pick<MealPlanDay, 'title' | 'ingredients'>,
+  realMacros: NutritionMacros,
+  minProteinTarget: number = 40,
+  inventory: InventoryItem[] = []
+): { valid: boolean; reason?: string } {
+  const combinedLower = `${day.title || ''} ${(day.ingredients || []).map((i) => i.name).join(' ')}`.toLowerCase();
+  for (const badWord of DESSERT_OR_SWEET_WORDS) {
+    if (combinedLower.includes(badWord)) {
+      return {
+        valid: false,
+        reason: `Retten inneholder grøt/dessert-vare ("${badWord}") i stedet for en salt middag.`
+      };
+    }
+  }
+
+  const hasProteinCore = (day.ingredients || []).some(
+    (ing) => getIngredientNutritionPer100g(ing.name, inventory).isProteinCore
+  );
+  if (!hasProteinCore) {
+    return {
+      valid: false,
+      reason: 'Retten mangler en ekte vegansk hovedproteinkilde (tofu, tempeh, linser, kikerter, bønner, soya).'
+    };
+  }
+
+  const minAllowed = Math.max(28, minProteinTarget - 10);
+  if (realMacros.proteinGramsPerPerson < minAllowed) {
+    return {
+      valid: false,
+      reason: `Reelt beregnet protein (${realMacros.proteinGramsPerPerson}g/pers) er under minstekravet (${minAllowed}g/pers).`
+    };
+  }
+
+  return { valid: true };
 }
 
 /**
@@ -720,22 +933,23 @@ export const NEUTRAL_OFFER_RECIPES: MealPlanDay[] = [
     title: '15-min Hurtigpotet med Hvite Bønner, Solmodne Tomater og Urter',
     cuisine: 'Nøytral (Stats & Tilbud)',
     carbBase: { name: 'Poteter', dryWeightGramsPerPerson: 75 },
-    proteinSources: ['Hvite bønner (160g)', 'Næringsgjær (12g)'],
-    gutHealthHighlights: ['Poteter', 'Hvite bønner', 'Tomatantioksidanter', 'Spinat'],
+    proteinSources: ['Hvite bønner (225g)', 'Solsikkekjerner (20g)', 'Næringsgjær (15g)'],
+    gutHealthHighlights: ['Poteter', 'Hvite bønner', 'Tomatantioksidanter', 'Spinat', 'Solsikkekjerner'],
     allergenSafety: { isVegan: true, isPeanutFree: true, nutFreeAlternativeUsed: 'Solsikkekjerner' },
-    macros: { proteinGramsPerPerson: 45, kcalPerPerson: 720, carbsGramsPerPerson: 86, fatGramsPerPerson: 16, plantCount: 7 },
+    macros: { proteinGramsPerPerson: 40, kcalPerPerson: 660, carbsGramsPerPerson: 96, fatGramsPerPerson: 14, plantCount: 7 },
     ingredients: [
       { name: 'Poteter', amountGrams: 500, displayAmount: '500g kokefaste poteter', inStock: true, category: 'Tørrvarer/Belgvekster' },
-      { name: 'Hvite bønner', amountGrams: 320, displayAmount: '320g kokte bønner', inStock: true, category: 'Tørrvarer/Belgvekster' },
+      { name: 'Hvite bønner', amountGrams: 450, displayAmount: '450g kokte bønner', inStock: true, category: 'Tørrvarer/Belgvekster' },
       { name: 'Hakkede tomater', amountGrams: 240, displayAmount: '240g tomater', inStock: false, category: 'Krydder/Sauser' },
       { name: 'Spinat', amountGrams: 100, displayAmount: '100g spinat', inStock: false, category: 'Frukt & Grønt' },
       { name: 'Løk', amountGrams: 80, displayAmount: '80g løk', inStock: false, category: 'Frukt & Grønt' },
-      { name: 'Næringsgjær', amountGrams: 24, displayAmount: '24g', inStock: true, category: 'Krydder/Sauser' }
+      { name: 'Solsikkekjerner', amountGrams: 40, displayAmount: '40g ristede solsikkekjerner', inStock: true, category: 'Tørrvarer/Belgvekster' },
+      { name: 'Næringsgjær', amountGrams: 30, displayAmount: '30g', inStock: true, category: 'Krydder/Sauser' }
     ],
     steps: [
       'Skjær poteter i tynne skiver og damp/kok i 10 minutter.',
       'Varm bønner, løk og tomater i panne i 4 minutter.',
-      'Vend inn potetskiver og spinat, dryss med næringsgjær og server.'
+      'Vend inn potetskiver og spinat, dryss over solsikkekjerner og næringsgjær og server.'
     ],
     prepTimeMinutes: 15
   }
