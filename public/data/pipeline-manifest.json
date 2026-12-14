@@ -1,8 +1,8 @@
 {
-  "pipelineRunId": "run-1797159932095-ptsh3w",
-  "startedAt": "2026-12-13T11:05:32.095Z",
-  "completedAt": "2026-12-13T11:05:34.144Z",
-  "trigger": "MANUAL_DISPATCH",
+  "pipelineRunId": "run-1797291593707-rzql8m",
+  "startedAt": "2026-12-14T23:39:53.707Z",
+  "completedAt": "2026-12-14T23:47:59.375Z",
+  "trigger": "CRON_SCHEDULE",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
     "maxProteinGrams": 50,
@@ -22,13 +22,13 @@
       "JOKER",
       "ODA"
     ],
-    "pagesScannedCount": 166,
-    "totalFlyerPages": 166,
+    "pagesScannedCount": 172,
+    "totalFlyerPages": 172,
     "unscannedPagesCount": 0,
     "stoppedDueToQuota": false,
-    "geminiBatchCallsMade": 0,
-    "totalOffersExtracted": 192,
-    "rejectedUnsafeItems": 249,
+    "geminiBatchCallsMade": 31,
+    "totalOffersExtracted": 391,
+    "rejectedUnsafeItems": 156,
     "outputPath": "public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {
@@ -43,12 +43,7 @@
     "storesEvaluatedCount": 12,
     "bestSingleStoreName": "KIWI Grünerløkka",
     "bestSingleStoreAddress": "Thorvald Meyers gate 38, 0555 Oslo",
-    "bestSingleStoreSavingsNok": 13.5,
-    "bestComboStores": [
-      "KIWI Grünerløkka",
-      "EXTRA Markveien"
-    ],
-    "bestComboSavingsNok": 19.7,
+    "bestSingleStoreSavingsNok": 4.5,
     "outputPath": "public/data/routes-cache.json"
   }
 }

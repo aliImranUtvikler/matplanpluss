@@ -1,0 +1,788 @@
+{
+  "chain": "MENY",
+  "weekKey": "2026-W51",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "meny_2026-W51_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Nystekt ribbe",
+          "offerPrice": 29.9,
+          "regularPrice": 33.9,
+          "unitDescription": "pr kg",
+          "unitPrice": 299
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Fiskeloins",
+          "offerPrice": 0,
+          "unitDescription": "180-650g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Pizza Grandiosa",
+          "offerPrice": 0,
+          "unitDescription": "430g-1kg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Coca-Cola Zero",
+          "offerPrice": 119,
+          "regularPrice": 155,
+          "unitDescription": "8x1,5l",
+          "unitPrice": 9.92
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "meny_2026-W51_page-2.webp",
+      "items": [
+        {
+          "rawId": "gemini-p2-1",
+          "productName": "Egg frittgående",
+          "offerPrice": 49.9,
+          "unitDescription": "15stk",
+          "unitPrice": 3.33
+        },
+        {
+          "rawId": "gemini-p2-2",
+          "productName": "Tynnskåret spekeskinke",
+          "offerPrice": 34.9,
+          "unitDescription": "40-80g",
+          "unitPrice": 872.5
+        },
+        {
+          "rawId": "gemini-p2-3",
+          "productName": "Nyskåret pastrami",
+          "offerPrice": 41.9,
+          "unitDescription": "pr hg",
+          "unitPrice": 419
+        },
+        {
+          "rawId": "gemini-p2-4",
+          "productName": "Nyskåret roastbiff",
+          "offerPrice": 51.9,
+          "unitDescription": "pr hg",
+          "unitPrice": 519
+        },
+        {
+          "rawId": "gemini-p2-5",
+          "productName": "Nypresset appelsinjuice",
+          "offerPrice": 89,
+          "unitDescription": "1l",
+          "unitPrice": 89
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "meny_2026-W51_page-3.webp",
+      "items": [
+        {
+          "rawId": "gemini-p3-1",
+          "productName": "Røkt laks/ørret",
+          "offerPrice": 99,
+          "unitDescription": "100g",
+          "unitPrice": 495
+        },
+        {
+          "rawId": "gemini-p3-2",
+          "productName": "Garnviks laks",
+          "offerPrice": 129,
+          "regularPrice": 165,
+          "unitDescription": "200g",
+          "unitPrice": 645
+        },
+        {
+          "rawId": "gemini-p3-3",
+          "productName": "Camembert",
+          "offerPrice": 99,
+          "regularPrice": 125,
+          "unitDescription": "200g",
+          "unitPrice": 495
+        },
+        {
+          "rawId": "gemini-p3-4",
+          "productName": "Nystekt grovt fransk solsikkebrød",
+          "offerPrice": 35,
+          "regularPrice": 49.9,
+          "unitDescription": "700g",
+          "unitPrice": 50
+        },
+        {
+          "rawId": "gemini-p3-5",
+          "productName": "Vacherin Mont d'Or",
+          "offerPrice": 199,
+          "regularPrice": 279,
+          "unitDescription": "400g",
+          "unitPrice": 497.5
+        },
+        {
+          "rawId": "gemini-p3-6",
+          "productName": "Gilde kjøttpålegg",
+          "offerPrice": 32.9,
+          "regularPrice": 41.9,
+          "unitDescription": "100g",
+          "unitPrice": 329
+        },
+        {
+          "rawId": "gemini-p3-7",
+          "productName": "Gräddost",
+          "offerPrice": 119,
+          "regularPrice": 159,
+          "unitDescription": "ca 830g",
+          "unitPrice": 119
+        },
+        {
+          "rawId": "gemini-p3-8",
+          "productName": "Kjøttpålegg",
+          "offerPrice": 54.9,
+          "unitDescription": "250g",
+          "unitPrice": 219.6
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "meny_2026-W51_page-4.webp",
+      "items": [
+        {
+          "rawId": "gemini-p4-1",
+          "productName": "Mandelpotet",
+          "offerPrice": 29.9,
+          "unitDescription": "1kg",
+          "unitPrice": 29.9
+        },
+        {
+          "rawId": "gemini-p4-2",
+          "productName": "Gilde julepølse",
+          "offerPrice": 34.9,
+          "regularPrice": 54.9,
+          "unitDescription": "400g",
+          "unitPrice": 87.25
+        },
+        {
+          "rawId": "gemini-p4-3",
+          "productName": "Grove rå medisterkaker",
+          "offerPrice": 44.9,
+          "regularPrice": 61.9,
+          "unitDescription": "390g",
+          "unitPrice": 115.13
+        },
+        {
+          "rawId": "gemini-p4-4",
+          "productName": "Nykvernet medisterdeig",
+          "offerPrice": 89,
+          "regularPrice": 145,
+          "unitDescription": "pr kg",
+          "unitPrice": 89
+        },
+        {
+          "rawId": "gemini-p4-5",
+          "productName": "Nystekt ribbe",
+          "offerPrice": 29.9,
+          "regularPrice": 33.9,
+          "unitDescription": "pr hg",
+          "unitPrice": 299
+        },
+        {
+          "rawId": "gemini-p4-6",
+          "productName": "Ribbe Jæren Smak",
+          "offerPrice": 229,
+          "regularPrice": 269,
+          "unitDescription": "ca 3kg",
+          "unitPrice": 229
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "meny_2026-W51_page-5.webp",
+      "items": [
+        {
+          "rawId": "gemini-p5-1",
+          "productName": "Fiskeloins",
+          "offerPrice": 0,
+          "unitDescription": "180-650g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p5-2",
+          "productName": "Lutefisk fra Værøy",
+          "offerPrice": 269,
+          "regularPrice": 349,
+          "unitDescription": "pr kg",
+          "unitPrice": 269
+        },
+        {
+          "rawId": "gemini-p5-3",
+          "productName": "Lutefisk midtstykke",
+          "offerPrice": 239,
+          "regularPrice": 289,
+          "unitDescription": "ca 800g",
+          "unitPrice": 239
+        },
+        {
+          "rawId": "gemini-p5-4",
+          "productName": "Medisterkaker",
+          "offerPrice": 74.9,
+          "regularPrice": 107,
+          "unitDescription": "800g",
+          "unitPrice": 93.63
+        },
+        {
+          "rawId": "gemini-p5-5",
+          "productName": "Bjertnæs & Hoel poteter",
+          "offerPrice": 29.9,
+          "unitDescription": "500-1500g",
+          "unitPrice": 19.93
+        },
+        {
+          "rawId": "gemini-p5-6",
+          "productName": "Røkt juleskinke",
+          "offerPrice": 199,
+          "regularPrice": 289,
+          "unitDescription": "ca 1,1kg",
+          "unitPrice": 199
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "meny_2026-W51_page-6.webp",
+      "items": [
+        {
+          "rawId": "gemini-p6-1",
+          "productName": "Askim/Rørosbakeren",
+          "offerPrice": 299,
+          "unitDescription": "4pk",
+          "unitPrice": 299
+        },
+        {
+          "rawId": "gemini-p6-2",
+          "productName": "Sjokoladefryyd, juletre",
+          "offerPrice": 149,
+          "unitDescription": "85g",
+          "unitPrice": 1752.94
+        },
+        {
+          "rawId": "gemini-p6-3",
+          "productName": "Frisider",
+          "offerPrice": 229,
+          "unitDescription": "2x0,75l",
+          "unitPrice": 152.67
+        },
+        {
+          "rawId": "gemini-p6-4",
+          "productName": "Inderøy 64°",
+          "offerPrice": 119,
+          "unitDescription": "2x250g",
+          "unitPrice": 238
+        },
+        {
+          "rawId": "gemini-p6-5",
+          "productName": "Røyland Gård & Inderøy Slakteri",
+          "offerPrice": 319,
+          "unitDescription": "570g, 3pk",
+          "unitPrice": 559.65
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "meny_2026-W51_page-7.webp",
+      "items": [
+        {
+          "rawId": "gemini-p7-1",
+          "productName": "Musserende drikke",
+          "offerPrice": 69.9,
+          "regularPrice": 79.9,
+          "unitDescription": "0,75l",
+          "unitPrice": 93.2
+        },
+        {
+          "rawId": "gemini-p7-2",
+          "productName": "Musserende drikke",
+          "offerPrice": 69.9,
+          "regularPrice": 89,
+          "unitDescription": "0,75l",
+          "unitPrice": 93.2
+        },
+        {
+          "rawId": "gemini-p7-3",
+          "productName": "Coffee of the World",
+          "offerPrice": 0,
+          "unitDescription": "340-700g"
+        },
+        {
+          "rawId": "gemini-p7-4",
+          "productName": "Sjokoladefryd, 15 biter",
+          "offerPrice": 299,
+          "regularPrice": 359,
+          "unitDescription": "180g",
+          "unitPrice": 1661.11
+        },
+        {
+          "rawId": "gemini-p7-5",
+          "productName": "Julepinner",
+          "offerPrice": 49.9,
+          "regularPrice": 79.9,
+          "unitDescription": "160g",
+          "unitPrice": 311.88
+        },
+        {
+          "rawId": "gemini-p7-6",
+          "productName": "Pukka te",
+          "offerPrice": 0,
+          "unitDescription": "20 poser"
+        },
+        {
+          "rawId": "gemini-p7-7",
+          "productName": "Sjokoladefryd, 6 biter",
+          "offerPrice": 139,
+          "regularPrice": 159,
+          "unitDescription": "65g",
+          "unitPrice": 2138.46
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "meny_2026-W51_page-8.webp",
+      "items": [
+        {
+          "rawId": "gemini-p8-1",
+          "productName": "VARM ANGUSBURGER",
+          "offerPrice": 64.9,
+          "unitDescription": "CA 195G",
+          "unitPrice": 332.82
+        },
+        {
+          "rawId": "gemini-p8-2",
+          "productName": "FERSKE FISKEKAKER",
+          "offerPrice": 17.9,
+          "unitDescription": "95g",
+          "unitPrice": 188.42
+        },
+        {
+          "rawId": "gemini-p8-3",
+          "productName": "BIFF STROGANOFF",
+          "offerPrice": 22.9,
+          "unitDescription": "PR HG",
+          "unitPrice": 229
+        },
+        {
+          "rawId": "gemini-p8-4",
+          "productName": "FERSK ANGUSBURGER",
+          "offerPrice": 29.9,
+          "regularPrice": 36.9,
+          "unitDescription": "130g",
+          "unitPrice": 230
+        },
+        {
+          "rawId": "gemini-p8-5",
+          "productName": "LASAGNE",
+          "offerPrice": 24.9,
+          "unitDescription": "PR HG",
+          "unitPrice": 249
+        },
+        {
+          "rawId": "gemini-p8-6",
+          "productName": "KREMET FISKESUPPE",
+          "offerPrice": 84,
+          "unitDescription": "CA 4DL",
+          "unitPrice": 210
+        },
+        {
+          "rawId": "gemini-p8-7",
+          "productName": "THAI KYLLINGSUPPE",
+          "offerPrice": 84,
+          "unitDescription": "CA 4DL",
+          "unitPrice": 210
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "meny_2026-W51_page-9.webp",
+      "items": [
+        {
+          "rawId": "gemini-p9-1",
+          "productName": "Conference pærer",
+          "offerPrice": 29.9,
+          "unitDescription": "PR KG"
+        },
+        {
+          "rawId": "gemini-p9-2",
+          "productName": "Epler",
+          "offerPrice": 29.9,
+          "unitDescription": "PR KG"
+        },
+        {
+          "rawId": "gemini-p9-3",
+          "productName": "CEVITA KLEMENTINER",
+          "offerPrice": 19.9,
+          "unitDescription": "PR KG"
+        },
+        {
+          "rawId": "gemini-p9-4",
+          "productName": "Eplemost",
+          "offerPrice": 129,
+          "unitDescription": "3l",
+          "unitPrice": 43
+        },
+        {
+          "rawId": "gemini-p9-5",
+          "productName": "Cevita blåbær",
+          "offerPrice": 59.9,
+          "unitDescription": "400g",
+          "unitPrice": 149.75
+        },
+        {
+          "rawId": "gemini-p9-6",
+          "productName": "Salatbar plukk&miks",
+          "offerPrice": 21.9,
+          "unitDescription": "PR HG",
+          "unitPrice": 219
+        },
+        {
+          "rawId": "gemini-p9-7",
+          "productName": "Friske urter",
+          "offerPrice": 0,
+          "unitDescription": "6,5-12cm"
+        },
+        {
+          "rawId": "gemini-p9-8",
+          "productName": "Cevita juice",
+          "offerPrice": 0,
+          "unitDescription": "1l"
+        },
+        {
+          "rawId": "gemini-p9-9",
+          "productName": "Ertestuing",
+          "offerPrice": 24.9,
+          "unitDescription": "400g",
+          "unitPrice": 62.25
+        },
+        {
+          "rawId": "gemini-p9-10",
+          "productName": "Mandelpoteter sous vide",
+          "offerPrice": 29.9,
+          "unitDescription": "1kg"
+        },
+        {
+          "rawId": "gemini-p9-11",
+          "productName": "Fløtepoteter med hvitløk",
+          "offerPrice": 59.9,
+          "unitDescription": "1,2kg",
+          "unitPrice": 49.92
+        },
+        {
+          "rawId": "gemini-p9-12",
+          "productName": "Kålrotstappe",
+          "offerPrice": 39.9,
+          "unitDescription": "1kg"
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "meny_2026-W51_page-10.webp",
+      "items": [
+        {
+          "rawId": "gemini-p10-1",
+          "productName": "Crispy sticks kylling",
+          "offerPrice": 59.9,
+          "regularPrice": 72.9,
+          "unitDescription": "230g",
+          "unitPrice": 260.44
+        },
+        {
+          "rawId": "gemini-p10-2",
+          "productName": "Kyllingfilet strimler",
+          "offerPrice": 69.9,
+          "regularPrice": 92,
+          "unitDescription": "400g",
+          "unitPrice": 174.75
+        },
+        {
+          "rawId": "gemini-p10-3",
+          "productName": "Surkål/Rødkål",
+          "offerPrice": 14.9,
+          "regularPrice": 23.9,
+          "unitDescription": "450g",
+          "unitPrice": 33.11
+        },
+        {
+          "rawId": "gemini-p10-4",
+          "productName": "Pariseragurker",
+          "offerPrice": 19.9,
+          "regularPrice": 39.9,
+          "unitDescription": "580g",
+          "unitPrice": 71.07
+        },
+        {
+          "rawId": "gemini-p10-5",
+          "productName": "Sjokoladeplater",
+          "offerPrice": 34.9,
+          "regularPrice": 49.9,
+          "unitDescription": "150-200g"
+        },
+        {
+          "rawId": "gemini-p10-6",
+          "productName": "Sjokoladeplater",
+          "offerPrice": 34.9,
+          "regularPrice": 49.9,
+          "unitDescription": "150-185g"
+        },
+        {
+          "rawId": "gemini-p10-7",
+          "productName": "Kremfløte",
+          "offerPrice": 49.9,
+          "regularPrice": 66.9,
+          "unitDescription": "0,75l",
+          "unitPrice": 66.53
+        },
+        {
+          "rawId": "gemini-p10-8",
+          "productName": "Frosne fristelser",
+          "offerPrice": 99,
+          "regularPrice": 149,
+          "unitDescription": "160g",
+          "unitPrice": 618.75
+        },
+        {
+          "rawId": "gemini-p10-9",
+          "productName": "Premium fløteis",
+          "offerPrice": 69.9,
+          "regularPrice": 99,
+          "unitDescription": "0,8-0,85l"
+        },
+        {
+          "rawId": "gemini-p10-10",
+          "productName": "Sjokoladekake",
+          "offerPrice": 64.9,
+          "regularPrice": 91,
+          "unitDescription": "2pk, 320g",
+          "unitPrice": 202.81
+        },
+        {
+          "rawId": "gemini-p10-11",
+          "productName": "Smågodt",
+          "offerPrice": 12.9,
+          "regularPrice": 17.9,
+          "unitDescription": "PR HG",
+          "unitPrice": 129
+        },
+        {
+          "rawId": "gemini-p10-12",
+          "productName": "Sørlandschips",
+          "offerPrice": 24.9,
+          "regularPrice": 39.9,
+          "unitDescription": "180-200g"
+        },
+        {
+          "rawId": "gemini-p10-13",
+          "productName": "Maarud potetgull",
+          "offerPrice": 29.9,
+          "regularPrice": 45.9,
+          "unitDescription": "240-250g"
+        },
+        {
+          "rawId": "gemini-p10-14",
+          "productName": "Cheez doodles",
+          "offerPrice": 22.9,
+          "regularPrice": 28.9,
+          "unitDescription": "120g",
+          "unitPrice": 190.83
+        },
+        {
+          "rawId": "gemini-p10-15",
+          "productName": "Fripa",
+          "offerPrice": 19.9,
+          "regularPrice": 24.9,
+          "unitDescription": "0,33l",
+          "unitPrice": 60.3
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "meny_2026-W51_page-11.webp",
+      "items": [
+        {
+          "rawId": "gemini-p11-1",
+          "productName": "Rørte tyttebær",
+          "offerPrice": 59.9,
+          "regularPrice": 79.9,
+          "unitDescription": "360g",
+          "unitPrice": 166.39
+        },
+        {
+          "rawId": "gemini-p11-2",
+          "productName": "Ville blåbær/tyttebær",
+          "offerPrice": 99,
+          "regularPrice": 125,
+          "unitDescription": "400g",
+          "unitPrice": 247.5
+        },
+        {
+          "rawId": "gemini-p11-3",
+          "productName": "Oatly",
+          "offerPrice": 0,
+          "unitDescription": "alle varianter"
+        },
+        {
+          "rawId": "gemini-p11-4",
+          "productName": "Alle lyspærer og batterier",
+          "offerPrice": 0,
+          "unitDescription": "stort utvalg"
+        },
+        {
+          "rawId": "gemini-p11-5",
+          "productName": "Risgrøt",
+          "offerPrice": 39.9,
+          "regularPrice": 61.9,
+          "unitDescription": "970g",
+          "unitPrice": 41.13
+        },
+        {
+          "rawId": "gemini-p11-6",
+          "productName": "Kyllingbryst/kjøttkaker",
+          "offerPrice": 79.9,
+          "regularPrice": 89,
+          "unitDescription": "490-605g"
+        },
+        {
+          "rawId": "gemini-p11-7",
+          "productName": "Alle lys og servietter",
+          "offerPrice": 0,
+          "unitDescription": "stort utvalg"
+        },
+        {
+          "rawId": "gemini-p11-8",
+          "productName": "Coca-Cola Zero",
+          "offerPrice": 119,
+          "regularPrice": 155,
+          "unitDescription": "8x1,5l",
+          "unitPrice": 9.92
+        },
+        {
+          "rawId": "gemini-p11-9",
+          "productName": "4pk brus på boks",
+          "offerPrice": 0,
+          "unitDescription": "4x0,33l"
+        },
+        {
+          "rawId": "gemini-p11-10",
+          "productName": "Tørkeruller",
+          "offerPrice": 64.9,
+          "unitDescription": "8 ruller",
+          "unitPrice": 65.96
+        },
+        {
+          "rawId": "gemini-p11-11",
+          "productName": "Toalettpapir",
+          "offerPrice": 79.9,
+          "unitDescription": "18 ruller",
+          "unitPrice": 20.74
+        },
+        {
+          "rawId": "gemini-p11-12",
+          "productName": "Farris/Bris/Frus",
+          "offerPrice": 0,
+          "unitDescription": "1,5l"
+        },
+        {
+          "rawId": "gemini-p11-13",
+          "productName": "Barnegrøt og barnematglass",
+          "offerPrice": 0,
+          "unitDescription": "stort utvalg"
+        },
+        {
+          "rawId": "gemini-p11-14",
+          "productName": "Alle bleier",
+          "offerPrice": 0,
+          "unitDescription": "Libero/Pampers/Vilje"
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "meny_2026-W51_page-12.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "meny_2026-W51_page-13.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "meny_2026-W51_page-14.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "meny_2026-W51_page-15.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "meny_2026-W51_page-16.webp",
+      "items": [
+        {
+          "rawId": "gemini-p16-1",
+          "productName": "PIZZADEIG ITALIENSK TYPE",
+          "offerPrice": 30,
+          "regularPrice": 30,
+          "unitDescription": "230g",
+          "unitPrice": 130.43
+        },
+        {
+          "rawId": "gemini-p16-2",
+          "productName": "TYNNSKÅRET SPEKESKINKE",
+          "offerPrice": 34.9,
+          "regularPrice": 34.9,
+          "unitDescription": "40-80g",
+          "unitPrice": 436.25
+        }
+      ]
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "meny_2026-W51_page-17.webp",
+      "items": [
+        {
+          "rawId": "gemini-p17-1",
+          "productName": "TØRKERULLER",
+          "offerPrice": 64.9,
+          "unitDescription": "8 ruller",
+          "unitPrice": 65.96
+        },
+        {
+          "rawId": "gemini-p17-2",
+          "productName": "TOALETTPAPIR",
+          "offerPrice": 79.9,
+          "unitDescription": "18 ruller",
+          "unitPrice": 20.74
+        },
+        {
+          "rawId": "gemini-p17-3",
+          "productName": "SMÅGODT I LØSWEKT",
+          "offerPrice": 12.9,
+          "regularPrice": 17.9,
+          "unitDescription": "pr hg",
+          "unitPrice": 129
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-14T23:45:12.373Z"
+}

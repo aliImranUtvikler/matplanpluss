@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:05:33.554Z",
+  "generatedAt": "2026-12-14T23:47:57.456Z",
   "servingsPerMeal": 2,
   "days": [
     {
@@ -641,33 +641,7 @@
         1,
         4
       ],
-      "matchedOffers": [
-        {
-          "id": "kiwi-vis-p30-2",
-          "productName": "BROKKOLITOPPER fryst Eldorado",
-          "normalizedTags": [
-            "brokkoli",
-            "brokkolitopper",
-            "grønnsaker",
-            "fryst"
-          ],
-          "chain": "KIWI",
-          "category": "Frukt & Grønt",
-          "offerPrice": 12.9,
-          "regularPrice": 21.9,
-          "discountAmountNok": 9,
-          "discountPercent": 41,
-          "unitDescription": "450 g",
-          "unitPrice": 28.67,
-          "validFrom": "2026-12-06T23:00:00+0000",
-          "validUntil": "2026-12-13T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
-          "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-30.webp",
-          "pageNumber": 30,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     },
     {
       "id": "kimchi",
@@ -817,77 +791,7 @@
       "usedOnDays": [
         5
       ],
-      "matchedOffers": [
-        {
-          "id": "coop_extra-vis-p9-2",
-          "productName": "Norsk kålrot",
-          "normalizedTags": [
-            "kålrot",
-            "rotgrønnsak",
-            "grønnsaker",
-            "jul",
-            "norsk"
-          ],
-          "chain": "COOP_EXTRA",
-          "category": "Frukt & Grønt",
-          "offerPrice": 8.9,
-          "unitDescription": "Pr kg",
-          "unitPrice": 8.9,
-          "validFrom": "2026-12-06T23:00:00+0000",
-          "validUntil": "2026-12-13T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
-          "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
-          "pageNumber": 9,
-          "isVeganSafe": true
-        },
-        {
-          "id": "spar-vis-p26-1",
-          "productName": "Kålrot",
-          "normalizedTags": [
-            "kålrot",
-            "rotgrønnsak",
-            "grønnsaker",
-            "julemat"
-          ],
-          "chain": "SPAR",
-          "category": "Frukt & Grønt",
-          "offerPrice": 9.9,
-          "unitDescription": "pr. kg",
-          "unitPrice": 9.9,
-          "validFrom": "2026-12-06T23:00:00+0000",
-          "validUntil": "2026-12-13T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W50/spar/spar_2026-W50_page-26.webp",
-          "flyerImageUrl": "/data/flyers/2026-W50/spar/spar_2026-W50_page-26.webp",
-          "pageNumber": 26,
-          "isVeganSafe": true
-        },
-        {
-          "id": "spar-vis-p6-1",
-          "productName": "Gulrot, Gartner",
-          "normalizedTags": [
-            "gulrot",
-            "grønnsaker",
-            "rotgrønnsak",
-            "gartner",
-            "gulrøtter",
-            "rotgrønnsaker"
-          ],
-          "chain": "SPAR",
-          "category": "Frukt & Grønt",
-          "offerPrice": 19.9,
-          "unitDescription": "750 g",
-          "unitPrice": 26.53,
-          "validFrom": "2026-12-06T23:00:00+0000",
-          "validUntil": "2026-12-13T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W50/spar/spar_2026-W50_page-6.webp",
-          "flyerImageUrl": "/data/flyers/2026-W50/spar/spar_2026-W50_page-6.webp",
-          "pageNumber": 6,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     },
     {
       "id": "kikerter",
@@ -909,31 +813,7 @@
       "usedOnDays": [
         5
       ],
-      "matchedOffers": [
-        {
-          "id": "coop_extra-vis-p9-4",
-          "productName": "Coop snackpaprika",
-          "normalizedTags": [
-            "snackpaprika",
-            "paprika",
-            "grønnsaker",
-            "coop",
-            "spisspaprika"
-          ],
-          "chain": "COOP_EXTRA",
-          "category": "Frukt & Grønt",
-          "offerPrice": 24.9,
-          "unitDescription": "300 g. Pr pk",
-          "unitPrice": 83,
-          "validFrom": "2026-12-06T23:00:00+0000",
-          "validUntil": "2026-12-13T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
-          "flyerImageUrl": "/data/flyers/2026-W50/extra/extra_2026-W50_page-9.webp",
-          "pageNumber": 9,
-          "isVeganSafe": true
-        }
-      ]
+      "matchedOffers": []
     },
     {
       "id": "agurk",
@@ -946,24 +826,22 @@
       ],
       "matchedOffers": [
         {
-          "id": "kiwi-vis-p24-4",
-          "productName": "RØDBETER/AGURK i skiver First Price",
+          "id": "kiwi-gemini-p24-4",
+          "productName": "Rødbeter/Agurk",
           "normalizedTags": [
             "rødbeter",
-            "sylteagurk",
-            "agurk",
-            "tilbehør",
-            "skiver"
+            "agurk"
           ],
           "chain": "KIWI",
           "category": "Frukt & Grønt",
           "offerPrice": 17.9,
-          "unitDescription": "Pr. glass (490 g)",
-          "validFrom": "2026-12-06T23:00:00+0000",
-          "validUntil": "2026-12-13T22:59:59+0000",
-          "source": "MATTILBUD_SCRAPER",
-          "imageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
-          "flyerImageUrl": "/data/flyers/2026-W50/kiwi/kiwi_2026-W50_page-24.webp",
+          "unitDescription": "490 g",
+          "unitPrice": 63.93,
+          "validFrom": "2026-12-13T23:00:00+0000",
+          "validUntil": "2026-12-20T22:59:59+0000",
+          "source": "MATTILBUD_OCR",
+          "imageUrl": "/data/flyers/2026-W51/kiwi/kiwi_2026-W51_page-24.webp",
+          "flyerImageUrl": "/data/flyers/2026-W51/kiwi/kiwi_2026-W51_page-24.webp",
           "pageNumber": 24,
           "isVeganSafe": true
         }

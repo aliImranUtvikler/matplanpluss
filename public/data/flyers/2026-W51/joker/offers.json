@@ -1,0 +1,691 @@
+{
+  "chain": "JOKER",
+  "weekKey": "2026-W51",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "joker_2026-W51_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Norvegia",
+          "offerPrice": 49.9,
+          "regularPrice": 89.9,
+          "unitDescription": "500 g",
+          "unitPrice": 99.8
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Rundstykker",
+          "offerPrice": 39.9,
+          "regularPrice": 47.9,
+          "unitDescription": "420-600 g",
+          "unitPrice": 66.5
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Fersk ribbe",
+          "offerPrice": 99,
+          "regularPrice": 159,
+          "unitDescription": "pr kg"
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Bacon",
+          "offerPrice": 0,
+          "regularPrice": 43.9,
+          "unitDescription": "120-250 g"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "joker_2026-W51_page-2.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "joker_2026-W51_page-3.webp",
+      "items": [
+        {
+          "rawId": "gemini-p3-1",
+          "productName": "Biola",
+          "offerPrice": 29.9,
+          "regularPrice": 38.9,
+          "unitDescription": "1 l"
+        },
+        {
+          "rawId": "gemini-p3-2",
+          "productName": "Sjokomelk",
+          "offerPrice": 24.9,
+          "regularPrice": 31.9,
+          "unitDescription": "1 l"
+        },
+        {
+          "rawId": "gemini-p3-3",
+          "productName": "Mors grovbrød",
+          "offerPrice": 29.9,
+          "regularPrice": 49.9,
+          "unitDescription": "750 g",
+          "unitPrice": 39.87
+        },
+        {
+          "rawId": "gemini-p3-4",
+          "productName": "Knekkebrød",
+          "offerPrice": 39.9,
+          "regularPrice": 49.9,
+          "unitDescription": "220-235 g",
+          "unitPrice": 169.79
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "joker_2026-W51_page-4.webp",
+      "items": [
+        {
+          "rawId": "gemini-p4-1",
+          "productName": "Laks einerøkt",
+          "offerPrice": 99,
+          "regularPrice": 139,
+          "unitDescription": "220 g",
+          "unitPrice": 450
+        },
+        {
+          "rawId": "gemini-p4-2",
+          "productName": "Rundstykker",
+          "offerPrice": 39.9,
+          "regularPrice": 47.9,
+          "unitDescription": "420-600 g",
+          "unitPrice": 66.5
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "joker_2026-W51_page-5.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "joker_2026-W51_page-6.webp",
+      "items": [
+        {
+          "rawId": "gemini-p6-1",
+          "productName": "Coca-Cola",
+          "offerPrice": 99,
+          "unitDescription": "0,33 l x 10",
+          "unitPrice": 30
+        },
+        {
+          "rawId": "gemini-p6-2",
+          "productName": "Smultringer",
+          "offerPrice": 20,
+          "unitDescription": "3 stk",
+          "unitPrice": 6.67
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "joker_2026-W51_page-7.webp",
+      "items": [
+        {
+          "rawId": "gemini-p7-1",
+          "productName": "Epler, pærer og appelsiner losvekt",
+          "offerPrice": 0,
+          "unitDescription": "løsvekt",
+          "tags": [
+            "-30%"
+          ],
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p7-2",
+          "productName": "Småtomater",
+          "offerPrice": 49.9,
+          "unitDescription": "500 g",
+          "unitPrice": 99.8,
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p7-3",
+          "productName": "Klementiner Cevita",
+          "offerPrice": 19.9,
+          "unitDescription": "pr kg",
+          "tags": [
+            "FAST JULEPRIS"
+          ],
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p7-4",
+          "productName": "Poteter/Grønnsaker",
+          "offerPrice": 0,
+          "unitDescription": "400 g-2 kg",
+          "tags": [
+            "-30%",
+            "JULETILBEHØR"
+          ],
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p7-5",
+          "productName": "Ambrosia epler Cevita",
+          "offerPrice": 39.9,
+          "unitDescription": "6-pk.",
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p7-6",
+          "productName": "Et utvalg bær",
+          "offerPrice": 0,
+          "unitDescription": "250-400 g",
+          "tags": [
+            "-30%",
+            "JULEDESSERT"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "joker_2026-W51_page-8.webp",
+      "items": [
+        {
+          "rawId": "gemini-p8-1",
+          "productName": "Fersk ribbe Tynnribbe/Familieribbe, Folkets",
+          "offerPrice": 99,
+          "regularPrice": 159,
+          "unitDescription": "pr kg",
+          "allergens": [
+            "svin",
+            "kjøtt"
+          ]
+        },
+        {
+          "rawId": "gemini-p8-2",
+          "productName": "Kalkunfilet Salt & Pepper, Prior",
+          "offerPrice": 0,
+          "regularPrice": 239.9,
+          "unitDescription": "750 g",
+          "unitPrice": 198.67,
+          "allergens": [
+            "kylling",
+            "kjøtt"
+          ]
+        },
+        {
+          "rawId": "gemini-p8-3",
+          "productName": "Kalkunbryst frossen, marinert, Prior",
+          "offerPrice": 149,
+          "regularPrice": 249.9,
+          "unitDescription": "PR. KG",
+          "allergens": [
+            "kylling",
+            "kjøtt"
+          ]
+        },
+        {
+          "rawId": "gemini-p8-4",
+          "productName": "TORO-sauser",
+          "offerPrice": 0,
+          "regularPrice": 14.9,
+          "tags": [
+            "-30%"
+          ],
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p8-5",
+          "productName": "Fersk ribbe/skinke Folkets",
+          "offerPrice": 149,
+          "regularPrice": 159,
+          "unitDescription": "PR. KG",
+          "allergens": [
+            "svin",
+            "kjøtt"
+          ]
+        },
+        {
+          "rawId": "gemini-p8-6",
+          "productName": "Godt juletilbehør",
+          "offerPrice": 0,
+          "regularPrice": 24.9,
+          "tags": [
+            "-30%",
+            "JULETILBEHØR"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "joker_2026-W51_page-9.webp",
+      "items": [
+        {
+          "rawId": "gemini-p9-1",
+          "productName": "Julemiddager et utvalg, Fjordland",
+          "offerPrice": 79.9,
+          "regularPrice": 94.9,
+          "unitDescription": "500-665 g",
+          "unitPrice": 120.15,
+          "allergens": [
+            "kjøtt",
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p9-2",
+          "productName": "Medisterkaker/Karbonader Gilde",
+          "offerPrice": 69.9,
+          "regularPrice": 114.9,
+          "unitDescription": "800/720 g",
+          "unitPrice": 87.38,
+          "allergens": [
+            "kjøtt",
+            "svin",
+            "storfe"
+          ]
+        },
+        {
+          "rawId": "gemini-p9-3",
+          "productName": "Ferdigretter Findus/Eldorado",
+          "offerPrice": 59.9,
+          "regularPrice": 74.9,
+          "unitDescription": "390-600 g",
+          "allergens": [
+            "melk",
+            "egg",
+            "ost"
+          ]
+        },
+        {
+          "rawId": "gemini-p9-4",
+          "productName": "Godt til juledesserten",
+          "offerPrice": 0,
+          "regularPrice": 23.9,
+          "tags": [
+            "-30%",
+            "JULEDESSERT"
+          ],
+          "allergens": [
+            "melk",
+            "fløte",
+            "egg"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "joker_2026-W51_page-10.webp",
+      "items": [
+        {
+          "rawId": "gemini-p10-1",
+          "productName": "Maarud Potetgull",
+          "offerPrice": 0,
+          "unitDescription": "3 for 2",
+          "tags": [
+            "3 FOR 2"
+          ],
+          "allergens": [
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p10-2",
+          "productName": "Sjokoladeterapi Sætre",
+          "offerPrice": 49.9,
+          "regularPrice": 69.9,
+          "unitDescription": "200 g",
+          "unitPrice": 234.15,
+          "allergens": [
+            "melk",
+            "egg",
+            "smør"
+          ]
+        },
+        {
+          "rawId": "gemini-p10-3",
+          "productName": "Julekake Premium, Bakehuset",
+          "offerPrice": 39.9,
+          "regularPrice": 44.9,
+          "unitDescription": "600 g",
+          "unitPrice": 66.5,
+          "tags": [
+            "FAST JULEPRIS"
+          ],
+          "allergens": [
+            "melk",
+            "egg",
+            "smør"
+          ]
+        },
+        {
+          "rawId": "gemini-p10-4",
+          "productName": "Smultringer Bakehuset",
+          "offerPrice": 0,
+          "unitDescription": "34 g",
+          "tags": [
+            "FAST JULEPRIS",
+            "3 for 20"
+          ],
+          "allergens": [
+            "melk",
+            "egg"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "joker_2026-W51_page-11.webp",
+      "items": [
+        {
+          "rawId": "gemini-p11-1",
+          "productName": "Alt til juleoppvasken Zalo/Sun/Svint",
+          "offerPrice": 0,
+          "regularPrice": 42.9,
+          "tags": [
+            "-30%"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "joker_2026-W51_page-12.webp",
+      "items": [
+        {
+          "rawId": "gemini-p12-1",
+          "productName": "Tulipaner bukett",
+          "offerPrice": 189,
+          "unitDescription": "1 stk",
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "joker_2026-W51_page-13.webp",
+      "items": [
+        {
+          "rawId": "gemini-p13-1",
+          "productName": "Helgens Bukett",
+          "offerPrice": 159,
+          "unitDescription": "1 stk",
+          "tags": [
+            "fast pris"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "joker_2026-W51_page-14.webp",
+      "items": [
+        {
+          "rawId": "gemini-p14-1",
+          "productName": "Coca-Cola Zero/Zero Koffeinfri",
+          "offerPrice": 99,
+          "unitDescription": "0,33 l x 10",
+          "unitPrice": 30,
+          "tags": [
+            "fast pris"
+          ],
+          "allergens": []
+        },
+        {
+          "rawId": "gemini-p14-2",
+          "productName": "Alkoholfri drikke",
+          "offerPrice": 0,
+          "unitDescription": "0,33 l",
+          "tags": [
+            "-30%"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "joker_2026-W51_page-15.webp",
+      "items": [
+        {
+          "rawId": "gemini-p15-1",
+          "productName": "Et utvalg brus, snacks og godteri",
+          "offerPrice": 0,
+          "unitDescription": "3 stk",
+          "tags": [
+            "3 for 2",
+            "plukk & miks"
+          ],
+          "allergens": [
+            "melk",
+            "peanøtt"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "joker_2026-W51_page-16.webp",
+      "items": [
+        {
+          "rawId": "gemini-p16-1",
+          "productName": "Et utvalg brus, snacks og godteri",
+          "offerPrice": 0,
+          "unitDescription": "3 stk",
+          "tags": [
+            "3 for 2",
+            "plukk & miks"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "joker_2026-W51_page-17.webp",
+      "items": [
+        {
+          "rawId": "gemini-p17-1",
+          "productName": "Et utvalg brus, snacks og godteri",
+          "offerPrice": 0,
+          "unitDescription": "3 stk",
+          "tags": [
+            "3 for 2",
+            "plukk & miks"
+          ],
+          "allergens": [
+            "melk"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "joker_2026-W51_page-18.webp",
+      "items": [
+        {
+          "rawId": "gemini-p18-1",
+          "productName": "Et utvalg brus, snacks og godteri",
+          "offerPrice": 0,
+          "unitDescription": "3 stk",
+          "tags": [
+            "3 for 2",
+            "plukk & miks"
+          ],
+          "allergens": [
+            "melk",
+            "peanøtt"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "joker_2026-W51_page-19.webp",
+      "items": [
+        {
+          "rawId": "gemini-p19-1",
+          "productName": "Et utvalg brus, snacks og godteri",
+          "offerPrice": 0,
+          "unitDescription": "3 pk",
+          "tags": [
+            "3 for 2"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "joker_2026-W51_page-20.webp",
+      "items": [
+        {
+          "rawId": "gemini-p20-1",
+          "productName": "Julemiddager, Fjordland (Svinestek, Torsk, Pinnekjøtt, Kalkunbryst)",
+          "offerPrice": 79.9,
+          "regularPrice": 179,
+          "unitDescription": "500-665 g",
+          "unitPrice": 120.15
+        }
+      ]
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "joker_2026-W51_page-21.webp",
+      "items": [
+        {
+          "rawId": "gemini-p21-1",
+          "productName": "Medisterkaker / Karbonader",
+          "offerPrice": 69.9,
+          "regularPrice": 114.9,
+          "unitDescription": "800/720 g",
+          "unitPrice": 87.38
+        }
+      ]
+    },
+    {
+      "pageNumber": 22,
+      "imageFile": "joker_2026-W51_page-22.webp",
+      "items": [
+        {
+          "rawId": "gemini-p22-1",
+          "productName": "Kalkunfilet Salt & Pepper",
+          "offerPrice": 149,
+          "regularPrice": 239.9,
+          "unitDescription": "750 g",
+          "unitPrice": 198.67
+        }
+      ]
+    },
+    {
+      "pageNumber": 23,
+      "imageFile": "joker_2026-W51_page-23.webp",
+      "items": [
+        {
+          "rawId": "gemini-p23-1",
+          "productName": "Godt juletilbehør (grønnsaker, surkål, rødkål, saus, sennep m.m.)",
+          "offerPrice": 0,
+          "unitDescription": "94-750 g / 500 ml",
+          "tags": [
+            "-30%"
+          ],
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "pageNumber": 24,
+      "imageFile": "joker_2026-W51_page-24.webp",
+      "items": [
+        {
+          "rawId": "gemini-p24-1",
+          "productName": "Godt til juledesserten (is, dessert, sjokoladepudding, gele, frukt)",
+          "offerPrice": 0,
+          "unitDescription": "125-825 g / 250-800 ml",
+          "tags": [
+            "-30%"
+          ],
+          "allergens": [
+            "melk",
+            "egg"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 25,
+      "imageFile": "joker_2026-W51_page-25.webp",
+      "items": [
+        {
+          "rawId": "gemini-p25-1",
+          "productName": "Fersk ribbe/skinke",
+          "offerPrice": 149,
+          "regularPrice": 229,
+          "unitDescription": "pr kg",
+          "unitPrice": 149
+        }
+      ]
+    },
+    {
+      "pageNumber": 26,
+      "imageFile": "joker_2026-W51_page-26.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 27,
+      "imageFile": "joker_2026-W51_page-27.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 28,
+      "imageFile": "joker_2026-W51_page-28.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 29,
+      "imageFile": "joker_2026-W51_page-29.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 30,
+      "imageFile": "joker_2026-W51_page-30.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 31,
+      "imageFile": "joker_2026-W51_page-31.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 32,
+      "imageFile": "joker_2026-W51_page-32.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 33,
+      "imageFile": "joker_2026-W51_page-33.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 34,
+      "imageFile": "joker_2026-W51_page-34.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 35,
+      "imageFile": "joker_2026-W51_page-35.webp",
+      "items": []
+    }
+  ],
+  "updatedAt": "2026-12-14T23:42:24.253Z"
+}

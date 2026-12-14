@@ -1,0 +1,755 @@
+{
+  "chain": "SPAR",
+  "weekKey": "2026-W51",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "spar_2026-W51_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Tynnribbe",
+          "offerPrice": 109,
+          "regularPrice": 155,
+          "unitDescription": "Folkets, krydret, ca. 3 kg, pr. kg",
+          "unitPrice": 109
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Evergood",
+          "offerPrice": 0,
+          "regularPrice": 72.9,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Freia storplater",
+          "offerPrice": 28.9,
+          "regularPrice": 54.9,
+          "unitDescription": "et stort utvalg, 150-200 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Mandelpotet",
+          "offerPrice": 39.9,
+          "regularPrice": 0,
+          "unitDescription": "Gartner, 4 kg",
+          "unitPrice": 9.98
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "spar_2026-W51_page-2.webp",
+      "items": [
+        {
+          "rawId": "gemini-p2-1",
+          "productName": "Brus",
+          "offerPrice": 79.9,
+          "regularPrice": 0,
+          "unitDescription": "hele utvalget, 1,5 l + pant, plukk & miks",
+          "unitPrice": 13.32
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "spar_2026-W51_page-3.webp",
+      "items": [
+        {
+          "rawId": "gemini-p3-1",
+          "productName": "Jacobs Utvalgte",
+          "offerPrice": 0,
+          "regularPrice": 29.9,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-2",
+          "productName": "Croissanter",
+          "offerPrice": 39.13,
+          "regularPrice": 55.9,
+          "unitDescription": "6x60 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-3",
+          "productName": "Belgiske trøfler, m/kakaopulver",
+          "offerPrice": 41.93,
+          "regularPrice": 59.9,
+          "unitDescription": "200 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-4",
+          "productName": "Røkt ørret",
+          "offerPrice": 53.13,
+          "regularPrice": 75.9,
+          "unitDescription": "100 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-5",
+          "productName": "Syltetøy, fiken & honning",
+          "offerPrice": 20.93,
+          "regularPrice": 29.9,
+          "unitDescription": "110 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-6",
+          "productName": "Oksekraft",
+          "offerPrice": 39.13,
+          "regularPrice": 55.9,
+          "unitDescription": "250 ml",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-7",
+          "productName": "Grov sennep",
+          "offerPrice": 27.93,
+          "regularPrice": 39.9,
+          "unitDescription": "180 g",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "spar_2026-W51_page-4.webp",
+      "items": [
+        {
+          "rawId": "gemini-p4-1",
+          "productName": "Klementiner",
+          "offerPrice": 16.9,
+          "regularPrice": 0,
+          "unitDescription": "Cevita, løsvekt, pr. kg",
+          "unitPrice": 16.9
+        },
+        {
+          "rawId": "gemini-p4-2",
+          "productName": "Druer",
+          "offerPrice": 29.9,
+          "regularPrice": 0,
+          "unitDescription": "Cevita, stenfrie, røde/Autumn Crisp, 500 g",
+          "unitPrice": 59.8
+        },
+        {
+          "rawId": "gemini-p4-3",
+          "productName": "Avokado",
+          "offerPrice": 49.9,
+          "regularPrice": 0,
+          "unitDescription": "6-pk., Eat Me",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "spar_2026-W51_page-5.webp",
+      "items": [
+        {
+          "rawId": "gemini-p5-1",
+          "productName": "Blåbær",
+          "offerPrice": 59.9,
+          "regularPrice": 0,
+          "unitDescription": "Cevita, 400 g",
+          "unitPrice": 149.75
+        },
+        {
+          "rawId": "gemini-p5-2",
+          "productName": "Epler",
+          "offerPrice": 39.9,
+          "regularPrice": 0,
+          "unitDescription": "4-pk., Cevita, Kissabel",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p5-3",
+          "productName": "Epler",
+          "offerPrice": 39.9,
+          "regularPrice": 0,
+          "unitDescription": "6-pk., Cevita, Ambrosia",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p5-4",
+          "productName": "Pærer",
+          "offerPrice": 39.9,
+          "regularPrice": 0,
+          "unitDescription": "3-pk., Cevita, Eden Gold",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "spar_2026-W51_page-6.webp",
+      "items": [
+        {
+          "rawId": "gemini-p6-1",
+          "productName": "Miniplommetomater",
+          "offerPrice": 59.9,
+          "regularPrice": 0,
+          "unitDescription": "Azura, 1 kg",
+          "unitPrice": 59.9
+        },
+        {
+          "rawId": "gemini-p6-2",
+          "productName": "Gulrot",
+          "offerPrice": 19.9,
+          "regularPrice": 0,
+          "unitDescription": "Gartner, 750 g",
+          "unitPrice": 26.53
+        },
+        {
+          "rawId": "gemini-p6-3",
+          "productName": "Poteter",
+          "offerPrice": 29.9,
+          "regularPrice": 0,
+          "unitDescription": "Gartner/Bjertnæs & Hoel, et utvalg, 400-1500 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p6-4",
+          "productName": "Salat",
+          "offerPrice": 39.9,
+          "regularPrice": 0,
+          "unitDescription": "Onna, Big Butter/Kjekkas Grønn Ekeblad, 110 g",
+          "unitPrice": 362.73
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "spar_2026-W51_page-7.webp",
+      "items": [
+        {
+          "rawId": "gemini-p7-1",
+          "productName": "Medisterdeig",
+          "offerPrice": 39.9,
+          "regularPrice": 45.9,
+          "unitDescription": "400 g",
+          "unitPrice": 99.75000000000001
+        },
+        {
+          "rawId": "gemini-p7-2",
+          "productName": "Vossakorv",
+          "offerPrice": 42.9,
+          "regularPrice": 59.9,
+          "unitDescription": "300 g",
+          "unitPrice": 143
+        },
+        {
+          "rawId": "gemini-p7-3",
+          "productName": "Lutefisk",
+          "offerPrice": 189,
+          "unitDescription": "helside, m/skinn, pr kg",
+          "unitPrice": 189
+        },
+        {
+          "rawId": "gemini-p7-4",
+          "productName": "Lutefisk",
+          "offerPrice": 229,
+          "regularPrice": 269,
+          "unitDescription": "midtstykke, pr kg",
+          "unitPrice": 229
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "spar_2026-W51_page-8.webp",
+      "items": [
+        {
+          "rawId": "gemini-p8-1",
+          "productName": "Crème Fraîche",
+          "offerPrice": 26.9,
+          "regularPrice": 32.9,
+          "unitDescription": "300 g",
+          "unitPrice": 89.66666666666667
+        },
+        {
+          "rawId": "gemini-p8-2",
+          "productName": "TORO saus",
+          "offerPrice": 12.9,
+          "regularPrice": 15.9,
+          "unitDescription": "et utvalg",
+          "unitPrice": 12.9
+        },
+        {
+          "rawId": "gemini-p8-3",
+          "productName": "Grønn & Frisk tilbehør",
+          "offerPrice": 0,
+          "unitDescription": "350-1200 g"
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "spar_2026-W51_page-9.webp",
+      "items": [
+        {
+          "rawId": "gemini-p9-1",
+          "productName": "Coca-Cola/Fanta/Sprite",
+          "offerPrice": 9.9,
+          "regularPrice": 20.9,
+          "unitDescription": "0,33 l + pant",
+          "unitPrice": 30
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "spar_2026-W51_page-10.webp",
+      "items": [
+        {
+          "rawId": "gemini-p10-1",
+          "productName": "Nyrgrillet ribbe",
+          "offerPrice": 34.9,
+          "unitDescription": "pr. hg",
+          "unitPrice": 349
+        },
+        {
+          "rawId": "gemini-p10-2",
+          "productName": "Biffburger/kyllingburger",
+          "offerPrice": 64.9,
+          "unitDescription": "100-120 g, pr. stk.",
+          "unitPrice": 649
+        },
+        {
+          "rawId": "gemini-p10-3",
+          "productName": "Coca-Cola/Farris/Frus/Bris/Imsdal",
+          "offerPrice": 19.9,
+          "unitDescription": "0,5 l + pant",
+          "unitPrice": 39.8
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "spar_2026-W51_page-11.webp",
+      "items": [
+        {
+          "rawId": "gemini-p11-1",
+          "productName": "Julebakst",
+          "offerPrice": 30,
+          "unitDescription": "25-34 g",
+          "unitPrice": 7.5
+        },
+        {
+          "rawId": "gemini-p11-2",
+          "productName": "Julekake",
+          "offerPrice": 39.9,
+          "regularPrice": 54.9,
+          "unitDescription": "600 g",
+          "unitPrice": 66.5
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "spar_2026-W51_page-12.webp",
+      "items": [
+        {
+          "rawId": "gemini-p12-1",
+          "productName": "Laks",
+          "offerPrice": 94.5,
+          "regularPrice": 135,
+          "unitDescription": "2x110 g",
+          "unitPrice": 429.54545454545456
+        },
+        {
+          "rawId": "gemini-p12-2",
+          "productName": "Julens kjøttpålegg",
+          "offerPrice": 0,
+          "unitDescription": "et stort utvalg"
+        },
+        {
+          "rawId": "gemini-p12-3",
+          "productName": "Stranda",
+          "offerPrice": 0,
+          "unitDescription": "et stort utvalg"
+        },
+        {
+          "rawId": "gemini-p12-4",
+          "productName": "Helpølser",
+          "offerPrice": 199,
+          "regularPrice": 249,
+          "unitDescription": "3x240 g",
+          "unitPrice": 276.3888888888889
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "spar_2026-W51_page-13.webp",
+      "items": [
+        {
+          "rawId": "gemini-p13-1",
+          "productName": "Cevita juice",
+          "offerPrice": 0,
+          "regularPrice": 39.9,
+          "unitDescription": "1 l + pant",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p13-2",
+          "productName": "Potetgull",
+          "offerPrice": 34.9,
+          "regularPrice": 44.9,
+          "unitDescription": "240-250 g",
+          "unitPrice": 139.6
+        },
+        {
+          "rawId": "gemini-p13-3",
+          "productName": "Farris Bris/Frus",
+          "offerPrice": 8.9,
+          "regularPrice": 19.9,
+          "unitDescription": "0,33 l + pant",
+          "unitPrice": 26.97
+        }
+      ]
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "spar_2026-W51_page-14.webp",
+      "items": [
+        {
+          "rawId": "gemini-p14-1",
+          "productName": "Hennig-Olsen Premium",
+          "offerPrice": 59.94,
+          "regularPrice": 99.9,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "spar_2026-W51_page-15.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "spar_2026-W51_page-16.webp",
+      "items": [
+        {
+          "rawId": "gemini-p16-1",
+          "productName": "Julius Favorittbrød/Norsk Fjellbrød/Hverdagsgrovt",
+          "offerPrice": 29.9,
+          "unitDescription": "750 g",
+          "unitPrice": 39.87
+        }
+      ]
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "spar_2026-W51_page-17.webp",
+      "items": [
+        {
+          "rawId": "gemini-p17-1",
+          "productName": "Kålrot",
+          "offerPrice": 9.9,
+          "unitDescription": "pr. kg",
+          "unitPrice": 9.9
+        },
+        {
+          "rawId": "gemini-p17-2",
+          "productName": "Bananer",
+          "offerPrice": 29.9,
+          "unitDescription": "pr. kg",
+          "unitPrice": 29.9
+        }
+      ]
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "spar_2026-W51_page-18.webp",
+      "items": [
+        {
+          "rawId": "gemini-p18-1",
+          "productName": "Ali kaffe",
+          "offerPrice": 42.9,
+          "unitDescription": "250 g",
+          "unitPrice": 171.6
+        }
+      ]
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "spar_2026-W51_page-19.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "spar_2026-W51_page-20.webp",
+      "items": [
+        {
+          "rawId": "gemini-p20-1",
+          "productName": "Isklar",
+          "offerPrice": 0,
+          "unitDescription": "1,5 l + pant",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p20-2",
+          "productName": "Fun Light",
+          "offerPrice": 0,
+          "unitDescription": "0,8 l + pant",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p20-3",
+          "productName": "Sunn Snækk",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p20-4",
+          "productName": "Kuttet frukt",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p20-5",
+          "productName": "Bendit smoothie",
+          "offerPrice": 0,
+          "unitDescription": "250 ml + pant",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "spar_2026-W51_page-21.webp",
+      "items": [
+        {
+          "rawId": "gemini-p21-1",
+          "productName": "Protein-/energibar",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p21-2",
+          "productName": "Yoghurt",
+          "offerPrice": 0,
+          "unitDescription": "500 g",
+          "unitPrice": 0,
+          "allergens": [
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p21-3",
+          "productName": "Rett i koppen",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p21-4",
+          "productName": "Sandwich",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 22,
+      "imageFile": "spar_2026-W51_page-22.webp",
+      "items": [
+        {
+          "rawId": "gemini-p22-1",
+          "productName": "Clausthaler/Munkholm",
+          "offerPrice": 0,
+          "unitDescription": "0,33 l + pant",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p22-2",
+          "productName": "Extra tyggegummi",
+          "offerPrice": 0,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p22-3",
+          "productName": "Yoghurt",
+          "offerPrice": 0,
+          "unitDescription": "et stort utvalg",
+          "unitPrice": 0,
+          "allergens": [
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p22-4",
+          "productName": "Finsbråten",
+          "offerPrice": 0,
+          "unitDescription": "90 g",
+          "unitPrice": 0,
+          "allergens": [
+            "kjøtt",
+            "kylling",
+            "svin"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 23,
+      "imageFile": "spar_2026-W51_page-23.webp",
+      "items": [
+        {
+          "rawId": "gemini-p23-1",
+          "productName": "Oatly!",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p23-2",
+          "productName": "Skivet ost",
+          "offerPrice": 0,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0,
+          "allergens": [
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p23-3",
+          "productName": "Smaksrike oster",
+          "offerPrice": 0,
+          "unitDescription": "bit, et utvalg",
+          "unitPrice": 0,
+          "allergens": [
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p23-4",
+          "productName": "Farris/Bris/Frus",
+          "offerPrice": 0,
+          "unitDescription": "1,5 l + pant",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 24,
+      "imageFile": "spar_2026-W51_page-24.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 25,
+      "imageFile": "spar_2026-W51_page-25.webp",
+      "items": [
+        {
+          "rawId": "gemini-p25-1",
+          "productName": "Fever-Tree et utvalg",
+          "offerPrice": 0,
+          "unitDescription": "0,5 l",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p25-2",
+          "productName": "IsKaffe TINE et utvalg",
+          "offerPrice": 0,
+          "unitDescription": "330 ml",
+          "unitPrice": 0,
+          "allergens": [
+            "melk"
+          ]
+        },
+        {
+          "rawId": "gemini-p25-3",
+          "productName": "Kaffekapsler et stort utvalg",
+          "offerPrice": 0
+        },
+        {
+          "rawId": "gemini-p25-4",
+          "productName": "Klemmeposer/mellommåltid et stort utvalg",
+          "offerPrice": 0,
+          "allergens": [
+            "melk"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 26,
+      "imageFile": "spar_2026-W51_page-26.webp",
+      "items": [
+        {
+          "rawId": "gemini-p26-1",
+          "productName": "Makrell i tomat Lofoten et utvalg",
+          "offerPrice": 0,
+          "unitDescription": "110 g",
+          "unitPrice": 0,
+          "allergens": [
+            "fisk"
+          ]
+        },
+        {
+          "rawId": "gemini-p26-2",
+          "productName": "Boller/wienerbakst Bakehuset",
+          "offerPrice": 0,
+          "allergens": [
+            "melk",
+            "egg",
+            "gluten"
+          ]
+        },
+        {
+          "rawId": "gemini-p26-3",
+          "productName": "Fri for-produkter et stort utvalg",
+          "offerPrice": 0
+        },
+        {
+          "rawId": "gemini-p26-4",
+          "productName": "Nøtter fra Den Lille Nøttefabrikken et utvalg",
+          "offerPrice": 0,
+          "allergens": [
+            "nøtter",
+            "peanøtt"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 27,
+      "imageFile": "spar_2026-W51_page-27.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 28,
+      "imageFile": "spar_2026-W51_page-28.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 29,
+      "imageFile": "spar_2026-W51_page-29.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 30,
+      "imageFile": "spar_2026-W51_page-30.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 31,
+      "imageFile": "spar_2026-W51_page-31.webp",
+      "items": []
+    }
+  ],
+  "updatedAt": "2026-12-14T23:47:57.041Z"
+}
