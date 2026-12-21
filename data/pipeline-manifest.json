@@ -1,7 +1,7 @@
 {
-  "pipelineRunId": "run-1797291593707-rzql8m",
-  "startedAt": "2026-12-14T23:39:53.707Z",
-  "completedAt": "2026-12-14T23:47:59.375Z",
+  "pipelineRunId": "run-1797860358215-vljqzm",
+  "startedAt": "2026-12-21T13:39:18.215Z",
+  "completedAt": "2026-12-21T13:46:16.677Z",
   "trigger": "CRON_SCHEDULE",
   "macroTargetsUsed": {
     "minProteinGrams": 40,
@@ -22,13 +22,13 @@
       "JOKER",
       "ODA"
     ],
-    "pagesScannedCount": 172,
-    "totalFlyerPages": 172,
-    "unscannedPagesCount": 0,
+    "pagesScannedCount": 132,
+    "totalFlyerPages": 168,
+    "unscannedPagesCount": 36,
     "stoppedDueToQuota": false,
-    "geminiBatchCallsMade": 31,
-    "totalOffersExtracted": 391,
-    "rejectedUnsafeItems": 156,
+    "geminiBatchCallsMade": 30,
+    "totalOffersExtracted": 289,
+    "rejectedUnsafeItems": 93,
     "outputPath": "public/data/weekly-offers.json"
   },
   "stage2_mealPlanTask": {

@@ -1,0 +1,518 @@
+{
+  "chain": "JOKER",
+  "weekKey": "2026-W52",
+  "description": "Redigerbare tilbudsfunn fra ukens kundeavis. Legg til, fjern eller endre varer her.",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "imageFile": "joker_2026-W52_page-1.webp",
+      "items": [
+        {
+          "rawId": "gemini-p1-1",
+          "productName": "Brus fra Coca-Cola",
+          "offerPrice": 0,
+          "regularPrice": 22.9,
+          "unitDescription": "0,33 l",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-2",
+          "productName": "Lettvinte middager",
+          "offerPrice": 39.9,
+          "regularPrice": 42.9,
+          "unitDescription": "170-475 g",
+          "unitPrice": 84
+        },
+        {
+          "rawId": "gemini-p1-3",
+          "productName": "Fersk ribbe",
+          "offerPrice": 99,
+          "regularPrice": 159,
+          "unitDescription": "pr kg",
+          "unitPrice": 99
+        },
+        {
+          "rawId": "gemini-p1-4",
+          "productName": "Godt til juledesserten",
+          "offerPrice": 0,
+          "regularPrice": 23.9,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p1-5",
+          "productName": "Maarud Potetgull",
+          "offerPrice": 0,
+          "regularPrice": 0,
+          "unitDescription": "200-250 g",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "imageFile": "joker_2026-W52_page-2.webp",
+      "items": [
+        {
+          "rawId": "gemini-p2-1",
+          "productName": "Sjokolade/Godteri",
+          "offerPrice": 10,
+          "regularPrice": 12.9,
+          "unitDescription": "20-60 g",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "imageFile": "joker_2026-W52_page-3.webp",
+      "items": [
+        {
+          "rawId": "gemini-p3-1",
+          "productName": "Epler, pærer og appelsiner",
+          "offerPrice": 0,
+          "regularPrice": 0,
+          "unitDescription": "løsvekt",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-2",
+          "productName": "Småtomater",
+          "offerPrice": 49.9,
+          "regularPrice": 0,
+          "unitDescription": "500 g",
+          "unitPrice": 99.8
+        },
+        {
+          "rawId": "gemini-p3-3",
+          "productName": "Klementiner",
+          "offerPrice": 19.9,
+          "regularPrice": 0,
+          "unitDescription": "pr kg",
+          "unitPrice": 19.9
+        },
+        {
+          "rawId": "gemini-p3-4",
+          "productName": "Poteter/Grønnsaker",
+          "offerPrice": 0,
+          "regularPrice": 0,
+          "unitDescription": "400 g-2 kg",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-5",
+          "productName": "Ambrosia epler",
+          "offerPrice": 39.9,
+          "regularPrice": 0,
+          "unitDescription": "6-pk.",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p3-6",
+          "productName": "Et utvalg bær",
+          "offerPrice": 0,
+          "regularPrice": 0,
+          "unitDescription": "250-400 g",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "imageFile": "joker_2026-W52_page-4.webp",
+      "items": [
+        {
+          "rawId": "gemini-p4-1",
+          "productName": "Påleggssalater",
+          "offerPrice": 0,
+          "regularPrice": 34.9,
+          "unitDescription": "180-350 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p4-2",
+          "productName": "Stranda spekemat",
+          "offerPrice": 0,
+          "regularPrice": 54.9,
+          "unitDescription": "100-135 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p4-3",
+          "productName": "Gilde julepålegg",
+          "offerPrice": 0,
+          "regularPrice": 44.9,
+          "unitDescription": "100-350 g",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "imageFile": "joker_2026-W52_page-5.webp",
+      "items": [
+        {
+          "rawId": "gemini-p5-1",
+          "productName": "Nystekt Kornbrød",
+          "offerPrice": 39.9,
+          "regularPrice": 54.9,
+          "unitDescription": "680 g",
+          "unitPrice": 58.68
+        },
+        {
+          "rawId": "gemini-p5-2",
+          "productName": "Sunniva presset",
+          "offerPrice": 0,
+          "regularPrice": 43.9,
+          "unitDescription": "1 l",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p5-3",
+          "productName": "Knekkebrød",
+          "offerPrice": 39.9,
+          "regularPrice": 49.9,
+          "unitDescription": "220-235 g",
+          "unitPrice": 169.79
+        },
+        {
+          "rawId": "gemini-p5-4",
+          "productName": "Laks einerøkt",
+          "offerPrice": 99,
+          "regularPrice": 139,
+          "unitDescription": "220 g",
+          "unitPrice": 450
+        },
+        {
+          "rawId": "gemini-p5-5",
+          "productName": "Rundstykker",
+          "offerPrice": 39.9,
+          "regularPrice": 47.9,
+          "unitDescription": "420-600 g",
+          "unitPrice": 66.5
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "imageFile": "joker_2026-W52_page-6.webp",
+      "items": [
+        {
+          "rawId": "gemini-p6-1",
+          "productName": "Fersk ribbe",
+          "offerPrice": 99,
+          "regularPrice": 159,
+          "unitDescription": "pr kg",
+          "unitPrice": 99
+        },
+        {
+          "rawId": "gemini-p6-2",
+          "productName": "Kalkunfilet",
+          "offerPrice": 149,
+          "regularPrice": 239.9,
+          "unitDescription": "750 g",
+          "unitPrice": 198.67
+        },
+        {
+          "rawId": "gemini-p6-3",
+          "productName": "Fersk ribbe/skinke",
+          "offerPrice": 149,
+          "regularPrice": 159,
+          "unitDescription": "PR. KG",
+          "unitPrice": 149
+        },
+        {
+          "rawId": "gemini-p6-4",
+          "productName": "Waldorf",
+          "offerPrice": 0,
+          "regularPrice": 49.9,
+          "unitDescription": "350 g",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p6-5",
+          "productName": "Godt juletilbehør",
+          "offerPrice": 0,
+          "regularPrice": 24.9,
+          "unitDescription": "et utvalg",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "imageFile": "joker_2026-W52_page-7.webp",
+      "items": [
+        {
+          "rawId": "gemini-p7-1",
+          "productName": "Medisterkaker/Karbonader Gilde",
+          "offerPrice": 69.9,
+          "regularPrice": 119,
+          "unitDescription": "800/720 g",
+          "unitPrice": 87.38
+        },
+        {
+          "rawId": "gemini-p7-2",
+          "productName": "Lettvinte middager Stabburet/HOFF/Folkets/Findus",
+          "offerPrice": 39.9,
+          "regularPrice": 59.9,
+          "unitDescription": "170–475 g",
+          "unitPrice": 84
+        },
+        {
+          "rawId": "gemini-p7-3",
+          "productName": "Godt juletilbehør",
+          "offerPrice": 0,
+          "regularPrice": 79.9,
+          "unitDescription": "-30%",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p7-4",
+          "productName": "Farris/Frus/Bris",
+          "offerPrice": 0,
+          "regularPrice": 0,
+          "unitDescription": "1,5 l",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p7-5",
+          "productName": "Godt til juledesserten Hennig-Olsen/Freia/Fjordland/TINE/Eldorado/Nora",
+          "offerPrice": 0,
+          "regularPrice": 99.9,
+          "unitDescription": "125–825 g/250–800 ml/2 porsj.",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "imageFile": "joker_2026-W52_page-8.webp",
+      "items": [
+        {
+          "rawId": "gemini-p8-1",
+          "productName": "Maarud Potetgull et utvalg",
+          "offerPrice": 0,
+          "regularPrice": 0,
+          "unitDescription": "3 for 2",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p8-2",
+          "productName": "Julekake Premium, Bakehuset",
+          "offerPrice": 39.9,
+          "regularPrice": 44.9,
+          "unitDescription": "600 g",
+          "unitPrice": 66.5
+        },
+        {
+          "rawId": "gemini-p8-3",
+          "productName": "Smultringer Bakehuset",
+          "offerPrice": 20,
+          "regularPrice": 0,
+          "unitDescription": "3 stk, 34 g",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "imageFile": "joker_2026-W52_page-9.webp",
+      "items": [
+        {
+          "rawId": "gemini-p9-1",
+          "productName": "Brus fra Coca-Cola",
+          "offerPrice": 0,
+          "regularPrice": 64.9,
+          "unitDescription": "0,33 l",
+          "unitPrice": 0
+        },
+        {
+          "rawId": "gemini-p9-2",
+          "productName": "Alkoholfri drikke",
+          "offerPrice": 0,
+          "regularPrice": 29.9,
+          "unitDescription": "0,33 l",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "imageFile": "joker_2026-W52_page-10.webp",
+      "items": [
+        {
+          "rawId": "gemini-p10-1",
+          "productName": "Sunsilk og Define",
+          "offerPrice": 0,
+          "regularPrice": 99.9,
+          "unitDescription": "80–250 ml",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "imageFile": "joker_2026-W52_page-11.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 12,
+      "imageFile": "joker_2026-W52_page-12.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 13,
+      "imageFile": "joker_2026-W52_page-13.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 14,
+      "imageFile": "joker_2026-W52_page-14.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 15,
+      "imageFile": "joker_2026-W52_page-15.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 16,
+      "imageFile": "joker_2026-W52_page-16.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 17,
+      "imageFile": "joker_2026-W52_page-17.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 18,
+      "imageFile": "joker_2026-W52_page-18.webp",
+      "items": [
+        {
+          "rawId": "gemini-p18-1",
+          "productName": "Julemiddager Fjordland",
+          "offerPrice": 79.9,
+          "regularPrice": 94.9,
+          "unitDescription": "500-665 g",
+          "unitPrice": 159.8
+        }
+      ]
+    },
+    {
+      "pageNumber": 19,
+      "imageFile": "joker_2026-W52_page-19.webp",
+      "items": [
+        {
+          "rawId": "gemini-p19-1",
+          "productName": "Medisterkaker/Karbonader",
+          "offerPrice": 69.9,
+          "regularPrice": 114.9,
+          "unitDescription": "800/720 g",
+          "unitPrice": 87.38000000000001
+        }
+      ]
+    },
+    {
+      "pageNumber": 20,
+      "imageFile": "joker_2026-W52_page-20.webp",
+      "items": [
+        {
+          "rawId": "gemini-p20-1",
+          "productName": "Kalkunfilet",
+          "offerPrice": 149,
+          "regularPrice": 239.9,
+          "unitDescription": "750 g",
+          "unitPrice": 198.67
+        }
+      ]
+    },
+    {
+      "pageNumber": 21,
+      "imageFile": "joker_2026-W52_page-21.webp",
+      "items": [
+        {
+          "rawId": "gemini-p21-1",
+          "productName": "Godt juletilbehør",
+          "offerPrice": 0,
+          "unitDescription": "94-750 g/500 ml",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 22,
+      "imageFile": "joker_2026-W52_page-22.webp",
+      "items": [
+        {
+          "rawId": "gemini-p22-1",
+          "productName": "Godt til juledesserten",
+          "offerPrice": 0,
+          "unitDescription": "125-825 g/250-800 ml/2 porsj.",
+          "unitPrice": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 23,
+      "imageFile": "joker_2026-W52_page-23.webp",
+      "items": [
+        {
+          "rawId": "gemini-p23-1",
+          "productName": "Fersk ribbe/skinke",
+          "offerPrice": 149,
+          "regularPrice": 159,
+          "unitDescription": "pr kg",
+          "unitPrice": 149
+        }
+      ]
+    },
+    {
+      "pageNumber": 24,
+      "imageFile": "joker_2026-W52_page-24.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 25,
+      "imageFile": "joker_2026-W52_page-25.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 26,
+      "imageFile": "joker_2026-W52_page-26.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 27,
+      "imageFile": "joker_2026-W52_page-27.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 28,
+      "imageFile": "joker_2026-W52_page-28.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 29,
+      "imageFile": "joker_2026-W52_page-29.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 30,
+      "imageFile": "joker_2026-W52_page-30.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 31,
+      "imageFile": "joker_2026-W52_page-31.webp",
+      "items": []
+    },
+    {
+      "pageNumber": 32,
+      "imageFile": "joker_2026-W52_page-32.webp",
+      "items": []
+    }
+  ],
+  "updatedAt": "2026-12-21T13:41:48.691Z"
+}

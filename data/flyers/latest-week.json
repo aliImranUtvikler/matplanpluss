@@ -1,10 +1,10 @@
 {
-  "weekKey": "2026-W51",
+  "weekKey": "2026-W52",
   "year": 2026,
-  "weekNumber": 51,
-  "validFrom": "2026-12-14",
-  "validUntil": "2026-12-20",
-  "updatedAt": "2026-12-14T23:39:53.414Z",
-  "summaryPath": "data/flyers/2026-W51/download_summary.json",
-  "weekDir": "data/flyers/2026-W51"
+  "weekNumber": 52,
+  "validFrom": "2026-12-21",
+  "validUntil": "2026-12-27",
+  "updatedAt": "2026-12-21T13:39:17.946Z",
+  "summaryPath": "data/flyers/2026-W52/download_summary.json",
+  "weekDir": "data/flyers/2026-W52"
 }
